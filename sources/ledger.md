@@ -30,6 +30,13 @@ Checked 2026-12-08. Read: abstract and introduction.
 - "We model AI as a technology that converts computational resources into “AI agents” that operate autonomously (as co-workers and solvers/co-pilots) or non-autonomously (solely as co-pilots). Autonomous AI primarily benefits the most knowledgeable individuals; non-autonomous AI benefits the least knowledgeable. However, output is higher with autonomous AI."
 - Used for: a published model in which the same technology helps the most or the least knowledgeable depending on how it is used. Its mechanism is the organization of firms into workers and solvers, not the split of one result into steps.
 
+### [GaricanoLiWu26]
+Luis Garicano, Jin Li and Yanhui Wu. "Weak Bundle, Strong Bundle: How AI Redraws Job Boundaries." CEPR Discussion Paper 21453, 2026. https://ideas.repec.org/p/cpr/ceprdp/21453.html
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read.
+- "We build a two-task model in which AI can either assist one task inside a bundled job or supply that task autonomously while a human supplies the residual task."
+- "In strong-bundle occupations where tasks are not independently reallocable, AI improves performance inside the job, but does not remove the human from the bundle."
+- Used for: a published two-task model, found through the last search. By its abstract it is about occupations, employment and workers' share of revenue, and about when a task can be split off from a job at all. It does not compare two people of different skill. It bears on our assumption that a result can be split into steps.
+
 ### [Catalini26]
 Christian Catalini, Xiang Hui and Jane Wu. "Some Simple Economics of AGI." arXiv:2602.20946v2, 25 February 2026. https://arxiv.org/abs/2602.20946
 Checked 2026-12-08. Read: extended abstract.

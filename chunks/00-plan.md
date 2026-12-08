@@ -6,7 +6,7 @@ The author's question: "whether AI with current frontier models (assuming they a
 
 The author chose the evidence: a small formal model with its mathematics checked in Lean, and an analysis of public publication data with a notebook that reruns it.
 
-The difficulty is that "amplify" and "equalize" are used for at least three different comparisons, and they do not move together. One is the ratio of an expert's output to a newcomer's. One is the difference between them. One is whether the newcomer can contribute at all. A review of the evidence under the same two words found it "still fragmentary and inconclusive" [Bigoni25], and the experiments point both ways: AI help narrowed the gap between workers in [NoyZhang23], [Brynjolfsson25] and [DellAcqua23], and widened it in [Otis24].
+The difficulty is that "amplify" and "equalize" are used for at least three different comparisons, and they do not move together. One is the ratio of an expert's output to a newcomer's. One is the difference between them. One is whether the newcomer can contribute at all. A review of the evidence under the same two words found it "still fragmentary and inconclusive" [Bigoni25], and the studies point both ways. AI help narrowed the gap between workers in an experiment [NoyZhang23], in a staggered rollout [Brynjolfsson25] and, on tasks the AI handled well, in a second experiment [DellAcqua23]. It widened the gap in a third [Otis24].
 
 ## The one idea
 
@@ -19,13 +19,13 @@ One result (a paper, a proof) takes a person some time. We split that time in tw
 - The **lead** of one person over another is the ratio of their outputs. An AI *amplifies* expertise for a pair when the expert's lead widens, and *equalizes* when it narrows.
 - The **gap** is the difference of their outputs.
 - The **door**: a person *contributes* when one result fits in their time budget. The AI *opens the door* for someone who could not contribute before and can now.
-- **Reach** is how much a group's results are read and cited. The model does not cover it. The data do.
+- **Reach** is how much a group's results are read and cited. The model does not cover it. The data cover citations.
 
 Publication data can tell these apart. The door shows up as papers from people who were not publishing. A change in the lead shows up among people who already were, as faster growth for the more or the less experienced. So both of the author's pictures can hold at once, for different people, on different measures, or in different kinds of work where the AI takes different steps. The model says when.
 
 ## What is already proved
 
-The Lean project builds, and `lean/Audit.lean` checks that no theorem rests on an unproved step or an added axiom. Write x for the expert and y for the newcomer, although no theorem assumes who is faster.
+The Lean project builds, and `lean/Audit.lean` checks that no theorem rests on an unproved step or an added axiom. Write x for the expert and y for the newcomer, although the definitions do not assume who is faster, and any theorem that needs it states it.
 
 | Statement | Theorem |
 | --- | --- |
@@ -37,7 +37,7 @@ The Lean project builds, and `lean/Audit.lean` checks that no theorem rests on a
 | If the two need the same time on the steps left, the lead with the AI is 1, for every machine time m ≥ 0. | `leadAfter_eq_one_of_left_eq` |
 | If the two were equally fast on the taken steps, x is faster on the steps left, and the machine is faster than they were, then the lead widens and so does the gap. | `lead_widens_of_taken_eq`, `gap_widens_of_taken_eq` |
 | The gap can widen while the lead narrows. | `gap_widens_while_lead_narrows` |
-| Two people with the same time on the steps left get in together or not at all, whatever their times on the taken steps. A person whose steps left exceed the budget stays out for every machine time m ≥ 0. | `entry_ignores_taken`, `not_contributesAfter_of_left_gt` |
+| With the AI, two people with the same budget and the same time on the steps left both contribute or neither does, whatever their times on the taken steps. A person whose steps left exceed their budget cannot contribute, for every machine time m ≥ 0. | `entry_ignores_taken`, `not_contributesAfter_of_left_gt` |
 | The door can open for one person while the lead between two others widens. | `door_opens_and_lead_widens` |
 | With a machine that takes no time, N people like y together produce more than one person like x exactly when N is larger than x's lead over y on the steps left. | `collective_outproduces_iff`, `leadAfter_zero` |
 
@@ -53,18 +53,18 @@ The theorems hold for any split of the work. The premise, that the models can so
 
 A made-up example, in months, shows the three measures coming apart. An expert needs 6 months to solve and 2 to pose and check. A newcomer needs 120 and 9, and has a budget of 24. Before the AI the newcomer cannot finish one result. With an AI that solves at once, the newcomer finishes in 9 months and is in. The expert's lead falls from about 16 to 4.5. The gap rises from about 0.12 to 0.39 results a month. Lean checks these numbers (`example_numbers`). The inputs are invented, and nothing measures them.
 
-So under the premise the answer we will argue for is that both of the author's pictures come true together. With a machine fast enough to ignore, the lead narrows if newcomers were further behind on solving than on posing and checking (`lead_narrows_iff`). That is what "hard" suggests, and we found no measurement of it. Experts still produce more each, by the lead on posing and checking (`leadAfter_zero`), and the gap can widen (`lead_narrows_gap_widens_door_opens`). Hobbyists form a collective that out-produces an expert once their number exceeds that lead (`collective_outproduces_iff`), counting only those for whom posing and checking fit in the budget.
+So under the premise the answer we will argue for is that both of the author's pictures come true together. With a machine fast enough to ignore, the lead narrows if newcomers were further behind on solving than on posing and checking (`lead_narrows_iff`). That is what "hard" suggests, and we found no measurement of it. As long as experts remain faster at posing and checking, they still produce more each, by the lead on posing and checking (`leadAfter_zero`), and the gap can widen (`lead_narrows_gap_widens_door_opens`). Hobbyists form a collective that out-produces an expert once their number exceeds that lead (`collective_outproduces_iff`). That counts only those for whom posing and checking fit in the budget, and it assumes they do not repeat each other's results and lose no time coordinating.
 
-The nearest public case is the record of AI work on Erdős's open problems [TaoWiki]. Its maintainers describe both halves: "As long as problems and arguments are unambiguous, one can check whether an argument solves a problem" [ErdosCaveats], and to someone with an AI-found proof, "a valid Lean certificate will significantly increase the chance that your solution receives expert attention" [ErdosWhatToDo]. A news report names one person, a software engineer and startup founder, who got a full solution from a chat model and formalized it [TechCrunch26]. The same pages warn that "Working out what Erdős intended may require some expertise in the subject" [ErdosCaveats]. This is one field and a handful of cases, and it will be our weakest claim.
+The nearest public case is the record of AI work on Erdős's open problems [TaoWiki]. Its maintainers describe both halves: "As long as problems and arguments are unambiguous, one can check whether an argument solves a problem" [ErdosCaveats], and to someone with an AI-found proof, "a valid Lean certificate will significantly increase the chance that your solution receives expert attention" [ErdosWhatToDo]. A news report names one person, "a software engineer, former quant researcher, and a startup founder", who got a full solution from a chat model and "formalized it with a tool called Harmonic" [TechCrunch26]. The same pages warn that "Working out what Erdős intended may require some expertise in the subject" [ErdosCaveats]. This is one field and a handful of cases, and it will be our weakest claim.
 
 ## Claims
 
 | # | Claim | Evidence | What would show it false |
 | --- | --- | --- | --- |
 | 1 | With equal access and a machine that takes no time, the lead after is the lead on the steps left. It widens exactly when that is larger than the lead on the steps taken. | `leadAfter_zero`, `lead_widens_iff`, `lead_narrows_iff`, and the three counterexamples above | A proof cannot be refuted by data. Its use can: a pair of people with both step leads measured whose lead moved the other way, under equal access. |
-| 2 | Who gets in depends on the steps left and not on the steps taken, and the door can open while a lead widens. | `entry_ignores_taken`, `not_contributesAfter_of_left_gt`, `door_opens_and_lead_widens` | The same. |
+| 2 | With the AI, whether a person can contribute depends on their budget and their time on the steps left, and not on their time on the steps taken. The door can open for one person while the lead between two others widens. | `entry_ignores_taken`, `not_contributesAfter_of_left_gt`, `door_opens_and_lead_widens` | A proof cannot be refuted by data. Its use can: under equal access, two people with the same budget and the same time on the steps left of whom only one contributes, or a person who contributes although their steps left exceed their budget. |
 | 3 | Since 2023 a larger share of the record comes from people outside institutions, and they use the writing help more. | Measurements M1, M2, M3 and M6 of `analysis/plan.md`. Not yet run. | The thresholds of predictions D1 to D3 are missed. |
-| 4 | Their reach did not follow, and among people already publishing the tools did not favour the most published. | Measurements M4 and M5. Not yet run. | The thresholds of D4 and D5 are missed. |
+| 4 | Their reach did not follow, and among people already publishing the tools did not favour the most published. | Measurements M4 and M5. Not yet run. | The threshold of D4 is missed, or the ratio R of D5 is above 1.15. |
 | 5 | Under the premise, entry happens where a posed question has a machine-checkable answer, and experts keep the lead where checking needs them. | The Erdős record, read through claims 1 and 2 | A field with machine checking and open questions where outsiders still do not get in, or one without them where they do. |
 
 Claims 3 and 4 are written as we predicted them on 8 December 2026, before any data query. If the data say otherwise, the claim changes and the miss is reported.
@@ -85,7 +85,7 @@ If every step works, the write-up can say more than its results: that *amplifier
 - **Claims 3 and 4.** The closest are counts of single-author papers, which rose after late 2022 [SoloAuthor26] [SingleAuthor26], and studies of output after adopting AI for writing [Kusumegi25] [Filimonovic25]. [SoloAuthor26] reports that its rise "is not explained by the entry of new researchers". We found no count of papers from authors outside institutions before and after 2022, and none of how those papers are cited. We add those counts.
 - **Claim 5.** The closest are the maintainers' own pages [ErdosCaveats] [ErdosWhatToDo] and a laboratory's case study, which says of the problems its system resolved that their open status "can be attributed to obscurity rather than difficulty" [Aletheia26]. We add only the reading through claims 1 and 2.
 
-What we searched: fourteen web searches on 7 and 8 December 2026, listed word for word in `records/searches.md`. Seven were for papers and records we recalled or were pointed to, one for reviews under the words amplifier and equalizer, three for counts of papers by independent or unaffiliated authors before and after ChatGPT, and three for a model that states the two-person condition. We then read the papers these turned up. This is not a systematic review.
+What we searched: fifteen web searches on 7 and 8 December 2026, listed word for word in `records/searches.md`. One looked up how the publication database can be reached. Of the other fourteen, eight were for papers and records we recalled or were pointed to, one for reviews under the words amplifier and equalizer, three for counts of papers by independent or unaffiliated authors before and after ChatGPT, and two for a model that states the two-person condition. We then read the papers these turned up. The last search was for a two-task model named by an earlier result [GaricanoLiWu26]. We read only its abstract, by which it is about when AI can split a task off from a job, and not about two people of different skill. This is not a systematic review.
 
 ## The riskiest step, and the fallback
 
@@ -95,7 +95,7 @@ If it fails, the write-up falls back to claims 1, 2 and 5. The headline stays th
 
 ## Predictions so far
 
-`records/predictions.md` was committed before any search, query or proof. Of its eight statements about the model, all eight were proved. One needed a hypothesis the prediction left unsaid: A8, that the quality ratio never widens when steps multiply, holds when the expert is at least as good on the AI's steps, and fails without that (`quality_ratio_can_widen`). The predictions about sources and data are scored in the last chunk, with the misses kept.
+`records/predictions.md` was committed before any search, query or proof. Of its eight statements about the model, seven were proved as stated. The eighth, A8, said that the quality ratio never widens when steps multiply. That is false as stated. It holds when the expert is at least as good on the AI's steps (`quality_ratio_never_widens`), and it can fail without that (`quality_ratio_can_widen`). The predictions about sources and data are scored in the last chunk, with the misses kept.
 
 ## Chunks, and how the twelve parts map to them
 
@@ -119,6 +119,8 @@ The count works. Articles whose printed affiliation contains *independent resear
 The result is not the one we expected. Per 1,000 university articles the rate goes from 0.60 and 0.71 in 2018 and 2019 to 2.33 and 2.98 in 2024 and 2025. That is 4.06 times the earlier level, so prediction D1 holds by its own threshold of 1.5, and the rate is also above a straight line fitted to 2015–2022. But the rate had been growing by about 26% a year since 2015, long before the tools. A line of constant growth fitted to 2015–2022 gives 2.41 and 3.04 for 2024 and 2025, and the observed values sit just under it. So the two tests we registered were too easy: a series that grows by a steady proportion passes them with no change at all in 2023. We added the constant-growth comparison to the analysis plan as an amendment, marked as made after seeing these numbers.
 
 What this changes. Claim 3 cannot stand as written. The record does show more papers each year from people who call themselves independent researchers, but on this first count the years of the tools continue an older trend and do not speed it up. Chunk `02-record` will report it that way, and the measurements still to run (who uses the writing help, the fields, the newcomers, the reach) will say whether anything in that group changed with the tools. Claims 1, 2 and 5 do not depend on it.
+
+Since this section was written those measurements have been run, each after the amendment that names it (`analysis/plan.md`). They are reported in chunk `02-record` and are not part of this plan.
 
 ## What could sink it
 
