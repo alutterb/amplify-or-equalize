@@ -14,5 +14,13 @@
     "chunk": "chunks/01-model.md",
     "review": "reviews/01-model-round1.md",
     "rounds": 1
+  },
+  {
+    "date": "2026-12-08",
+    "title": "The record: a door that was already opening",
+    "summary": "Counts from a public database of publications show articles by self-described independent researchers growing about 26% a year against university articles since 2015, with no speed-up after chat models arrived. Their single-author articles doubled in 2025, and in a sample about half of the authors with a profile in the database had no earlier work there, but the counts cannot show what caused this or whether the work was read.",
+    "chunk": "chunks/02-record.md",
+    "review": "reviews/02-record-round2.md",
+    "rounds": 2
   }
 ]

@@ -28,9 +28,9 @@ Part of a rise like this could come from the database itself, if it more often l
 
 Some of these newcomers publish a lot at once. Of the sampled 2025 articles by newcomers, 24% have an author with five or more works in that same year, against 3% in 2019. In the control it is 7% against 3%. This counts articles, so a newcomer with many articles weighs more in it. The record does not show what brought them in.
 
-## Three measurements that could not tell
+## Four measurements that could not tell
 
-We had also registered measurements of writing help, of reach and of people already publishing. None gave a usable answer, and the appendix has their numbers. Abstracts with a marker word, one of ten words that language models overuse, are more common among independent than among university articles in 2024–2025, as predicted, and they were already more common before the tools. The share of independent articles among the most cited is moved in 2024 by sixteen journals, so we cannot read reach from it. The ratio that compares the growth of the most and the least published authors, which is 1 when the tools changed nothing between them, came out at 1.11 with an interval from 0.64 to 1.87, around a predicted band of 0.85 to 1.15. The comparison across fields had three fields.
+We had also registered measurements of writing help, of reach, of people already publishing and of differences across fields. None gave a usable answer, and the appendix has their numbers. Abstracts with a marker word, one of ten words that language models overuse, are more common among independent than among university articles in 2024–2025, as predicted, and they were already more common before the tools. The share of independent articles that are among the most cited is moved in 2024 by sixteen journals, so we cannot read reach from it. The ratio that compares the growth of the most and the least published authors, which is 1 when their relative growth did not change from an earlier cohort, came out at 1.11 with an interval from 0.64 to 1.87, around a predicted band of 0.85 to 1.15. The comparison across fields had three fields.
 
 ## Appendix: details of the measurements
 
