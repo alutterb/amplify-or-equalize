@@ -403,4 +403,13 @@ theorem expert_pay_rises_alone_iff {A ε E m : ℝ} (hA : 0 < A) (hε : 0 < ε) 
   · intro h
     exact Or.inl ⟨hfast, by linarith⟩
 
+/-- The room is more than one, so the field can carry more experts at the old pay, exactly when
+demand is elastic. This needs experts whom the AI makes faster. -/
+theorem room_gt_one_iff {g ε : ℝ} (hg : 1 < g) : 1 < g ^ (ε - 1) ↔ 1 < ε := by
+  rw [Real.one_lt_rpow_iff_of_pos (by linarith)]
+  constructor
+  · rintro (⟨-, h⟩ | ⟨h, -⟩) <;> linarith
+  · intro h
+    exact Or.inl ⟨hg, by linarith⟩
+
 end AmplifyOrEqualize

@@ -10,7 +10,7 @@ This plan is weaker than a plan written blind, and the reader should know how.
 
 - The tables of pay and of training time were opened while the sources were being collected, after the predictions were committed. Their values are in `sources/ledger.md`.
 - Some of the arithmetic was done by hand at that time. The plan chunk gives one premium (1.46), one break-even premium (1.17) and one margin (0.25). The writer also worked out roughly the other three margins of D1 and the premium in three rows of the occupation table. So the writer knew, before writing this plan, that D1 would very likely hold and that D2 would very likely hold.
-- Nothing was known of the database's counts for 2026 except the one number the predictions file discloses, a count of sole-author articles.
+- Of the database's counts for 2026 two numbers were known, both from a note of the first round that the predictions file discloses: 21,099 sole-author independent articles and 4,829,234 university articles. The count of all independent articles for 2026 had not been queried.
 - No lead of the worked example had been computed with the inputs fixed below. An earlier trial with different numbers had been.
 
 What this plan still does is fix the method before any code exists, so that the notebook cannot be tuned to a result. The predictions themselves were written before any table was opened.
@@ -103,4 +103,4 @@ For the contest for telescope time we report what the telescope's own pages say:
 
 ## Amendments
 
-None yet.
+**1. 8 December 2026, before any run.** The section on what was already seen said that one number of the 2026 counts was known. Two were, and the sentence now says so. The reviewer of the plan chunk pointed it out. No analysis code had been run and no query sent when this was corrected.

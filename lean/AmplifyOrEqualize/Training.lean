@@ -115,4 +115,28 @@ theorem career_repays_door_iff {b π r c ε : ℝ} (hb : 0 < b) (hπ : 0 < π) (
     rw [← Real.inv_rpow hpb.le, inv_div]
   rw [hstep, hinv, le_div_iff₀ h1, inv_mul_le_iff₀ hpbε, mul_comm]
 
+/-- The whole of the fixed-budget test in one statement. Research paid `π` times an outside job
+before the AI, and that job's pay `w` does not change. The budget `M` and the number of experts
+`E` are the same before and after, and `N` newcomers who were outside the door before now
+contribute. The trained career still repays exactly while the newcomers per expert are at most
+the lead with the AI times the margin. -/
+theorem career_repays_fixed_budget_door_iff {VT VW σ w π M E N m : ℝ} (hVW : 0 < VW)
+    (hw : 0 < w) (hb : 0 < breakEven VT VW σ) (hM : 0 < M) (hE : 0 < E) (hN : 0 ≤ N)
+    (hm : 0 ≤ m) (x y : Person) :
+    untrainedValue VT VW w ≤ trainedValue VT VW σ w
+        (π * (pay M E N (x.timeAfter m) (y.timeAfter m) / pay M E 0 x.timeBefore y.timeBefore) * w) ↔
+      N / E ≤ leadAfter m x y * (π / breakEven VT VW σ - 1) := by
+  rw [career_repays_iff hVW hw, fixed_budget_door hM hE hN hm x y]
+  exact tolerable_newcomers hb (div_nonneg hN hE.le)
+    (div_pos (y.timeAfter_pos hm) (x.timeAfter_pos hm))
+
+/-- The same with an AI that takes no time: the bound is the lead on the steps left. -/
+theorem career_repays_fixed_budget_door_zero_iff {VT VW σ w π M E N : ℝ} (hVW : 0 < VW)
+    (hw : 0 < w) (hb : 0 < breakEven VT VW σ) (hM : 0 < M) (hE : 0 < E) (hN : 0 ≤ N)
+    (x y : Person) :
+    untrainedValue VT VW w ≤ trainedValue VT VW σ w
+        (π * (pay M E N (x.timeAfter 0) (y.timeAfter 0) / pay M E 0 x.timeBefore y.timeBefore) * w) ↔
+      N / E ≤ leadLeft x y * (π / breakEven VT VW σ - 1) := by
+  rw [career_repays_fixed_budget_door_iff hVW hw hb hM hE hN le_rfl x y, leadAfter_zero]
+
 end AmplifyOrEqualize

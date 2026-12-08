@@ -1,0 +1,248 @@
+"""The numbers of the economics round, as fixed in analysis/plan-economics.md.
+
+Every published number is read from analysis/data/economics_inputs.csv, and every database count
+from a saved response under analysis/data/raw/. Each formula names the Lean theorem it comes from.
+Run from the repo root:  python3 analysis/economics.py
+"""
+import csv
+import datetime
+import json
+import math
+import pathlib
+
+DATA = pathlib.Path(__file__).parent / "data"
+
+# The first pair of paper.md (example_numbers, example_speedup).
+LEAD_BEFORE, LEAD_AFTER, SPEEDUP = 129 / 8, 9 / 2, 4
+CAREER = 40  # years from the start of training, an assumption
+# Discount rate a year, and the trainee's pay as a share of the comparison job's pay.
+COMBINATIONS = [(0.0, 0.0), (0.0, 0.5), (0.03, 0.0), (0.03, 0.5)]
+ELASTICITIES = [0.5, 1, 2]
+NEWCOMERS = [0, 0.005, 0.05, 0.5, 1, 2, 4.5, 13.5]
+OCCUPATIONS = {
+    "all": "All occupations",
+    "se": "S&E occupations",
+    "life": "Biological, agricultural and other life scientists",
+    "computing": "Computer and mathematical scientists",
+    "physical": "Physical and related scientists",
+    "social": "Social and related scientists",
+    "engineers": "Engineers",
+}
+SE_GROUPS = ["life", "computing", "physical", "social", "engineers"]
+PAPERS = ["Carnall23", "Glazebrook24", "deGraaff25", "Weibel25"]
+# The worked example, in months of full-time work: the expert's time on the steps the AI takes
+# and on the steps it leaves (posing 0.75 and checking 0.5), then the newcomer's multiples.
+EXPERT_TAKEN, EXPERT_LEFT = 1.5, 1.25
+SCENARIOS = {"The tools are the barrier": (20, 5), "Even": (10, 10), "Judgment is the barrier": (5, 20)}
+
+
+def inputs():
+    """Name -> value from the table of published inputs. Numbers become floats."""
+    table = {}
+    with open(DATA / "economics_inputs.csv", newline="") as file:
+        for row in csv.DictReader(file):
+            table[row["name"]] = row["value"] if row["unit"] == "date" else float(row["value"])
+    return table
+
+
+def value_of_years(start, end, rate):
+    """Value today of one dollar a year from year `start` to year `end`, discounted continuously."""
+    if rate == 0:
+        return end - start
+    return (math.exp(-rate * start) - math.exp(-rate * end)) / rate
+
+
+def break_even(training, career, rate, share):
+    """The premium at which training repays (breakEven, training_repays_iff)."""
+    return 1 + (1 - share) * value_of_years(0, training, rate) / value_of_years(training, career, rate)
+
+
+def margin(premium, b):
+    """How much crowding a premium can take before training stops repaying (fixed_budget_margin)."""
+    return premium / b - 1
+
+
+def pay_factor(newcomers, elasticity, lead=LEAD_AFTER, speedup=SPEEDUP):
+    """The expert's pay after over before, in the door case (expert_pay_change_door)."""
+    return (speedup ** (elasticity - 1) / (1 + newcomers / lead)) ** (1 / elasticity)
+
+
+def tolerable(premium, b, elasticity=1, lead=LEAD_AFTER, speedup=SPEEDUP):
+    """Newcomers per expert at which the career just repays (career_repays_door_iff)."""
+    return lead * (speedup ** (elasticity - 1) * (premium / b) ** elasticity - 1)
+
+
+def margins(premium, training, career=CAREER):
+    """The margin for each of the four combinations of discount rate and trainee's share."""
+    return [margin(premium, break_even(training, career, r, s)) for r, s in COMBINATIONS]
+
+
+def counts(name):
+    """Year -> count, from one saved response that is split by year."""
+    groups = json.loads((DATA / "raw" / f"{name}.json").read_text())["response"]["group_by"]
+    return {int(g["key"]): g["count"] for g in groups}
+
+
+def field_counts(name, field):
+    """Year -> count for one field, from a saved response split by year and field."""
+    groups = json.loads((DATA / "raw" / f"{name}.json").read_text())["response"]["group_by"]
+    return {
+        int(g["key"]): sum(f["count"] for f in g["groups"] if f["key_display_name"] == field)
+        for g in groups
+    }
+
+
+def report_margins():
+    """E1 to E3: the premium, the break-even premium and the margin, with prediction D1."""
+    x = inputs()
+    training = x["years_doctoral_program"]
+    over_bachelors = x["weekly_doctoral"] / x["weekly_bachelors"]
+    over_masters = x["weekly_doctoral"] / x["weekly_masters"]
+    print(f"E1. Premium of a doctorate over a bachelor's degree {over_bachelors:.3f}, over a master's {over_masters:.3f}")
+    print(f"E2 and E3. Training {training} years in a career of {CAREER}")
+    print("  discount  trainee's share  break-even  margin over bachelor's  margin over master's")
+    for (r, s), m_b, m_m in zip(COMBINATIONS, margins(over_bachelors, training), margins(over_masters, training)):
+        b = break_even(training, CAREER, r, s)
+        print(f"  {r:8.0%}  {s:15.1f}  {b:10.3f}  {m_b:21.3f}  {m_m:20.3f}")
+    main = margins(over_bachelors, training)
+    print(f"  D1 holds if all four margins over a bachelor's degree are between 0.05 and 0.45: "
+          f"{all(0.05 <= m <= 0.45 for m in main)} (they run from {min(main):.3f} to {max(main):.3f})")
+    print("  Margin over a bachelor's degree at no discount and no trainee pay, one input changed:")
+    for label, t, c in [
+        ("training 5.6 years (science and engineering)", x["years_doctoral_program_se"], CAREER),
+        ("training 7.3 years (from the start of graduate school)", x["years_graduate_school"], CAREER),
+        ("career 35 years", training, 35),
+        ("career 45 years", training, 45),
+    ]:
+        print(f"    {label}: {margin(over_bachelors, break_even(t, c, 0, 0)):.3f}")
+
+
+def report_occupations():
+    """E4: the same margins by kind of occupation, with prediction D2."""
+    x = inputs()
+    training = x["years_doctoral_program"]
+    print("E4. By kind of occupation: premium of a doctorate, and the lowest and highest of the four margins")
+    print(f"  {'':52s}  over bachelor's          over master's")
+    negative = []
+    for key, label in OCCUPATIONS.items():
+        over_b = x[f"salary_{key}_doctorate"] / x[f"salary_{key}_bachelors"]
+        over_m = x[f"salary_{key}_doctorate"] / x[f"salary_{key}_masters"]
+        m_b, m_m = margins(over_b, training), margins(over_m, training)
+        print(f"  {label:52s}  {over_b:.2f}  {min(m_b):+.2f} to {max(m_b):+.2f}   "
+              f"{over_m:.2f}  {min(m_m):+.2f} to {max(m_m):+.2f}")
+        if key in SE_GROUPS and max(m_b) < 0:
+            negative.append(label)
+    print(f"  D2 holds if all four margins over a bachelor's degree are negative in at least one of the "
+          f"five S&E groups: {bool(negative)} ({', '.join(negative) or 'none'})")
+
+
+def report_absorbed():
+    """E5: newcomers per expert a premium can absorb before training stops repaying."""
+    x = inputs()
+    training = x["years_doctoral_program"]
+    premium = x["weekly_doctoral"] / x["weekly_bachelors"]
+    print("E5. Newcomers per expert at which the career just repays, first pair")
+    print("  discount  trainee's share  fixed budget, lead 16.1  lead 4.5  elasticity 1/2  elasticity 2")
+    for r, s in COMBINATIONS:
+        b = break_even(training, CAREER, r, s)
+        print(f"  {r:8.0%}  {s:15.1f}  {tolerable(premium, b, lead=LEAD_BEFORE):23.2f}  {tolerable(premium, b):8.2f}"
+              f"  {tolerable(premium, b, 0.5):14.2f}  {tolerable(premium, b, 2):12.2f}")
+    print("  A negative number means the career no longer repays even with no newcomer.")
+
+
+def report_scenarios():
+    """E6: the expert's pay factor for the first pair, and where the career stops repaying."""
+    x = inputs()
+    training = x["years_doctoral_program"]
+    premium = x["weekly_doctoral"] / x["weekly_bachelors"]
+    print("E6. The expert's pay after over before, first pair, newcomers outside the door before")
+    print("  newcomers per expert  " + "  ".join(f"elasticity {e:>3}" for e in ELASTICITIES))
+    for n in NEWCOMERS:
+        print(f"  {n:20}  " + "  ".join(f"{pay_factor(n, e):14.3f}" for e in ELASTICITIES))
+    print("  room (experts the field can carry at the old pay, over before): "
+          + ", ".join(f"{SPEEDUP ** (e - 1):g} at elasticity {e}" for e in ELASTICITIES))
+    floors = [break_even(training, CAREER, r, s) / premium for r, s in COMBINATIONS]
+    print(f"  the career stops repaying when the factor falls below {min(floors):.3f} to {max(floors):.3f}, "
+          f"by combination: " + ", ".join(f"{f:.3f}" for f in floors))
+    print("  fixed budget, the same newcomers contributing before and after:")
+    for n in [0.5, 1, 2, 4.5]:
+        factor = (1 + n / LEAD_BEFORE) / (1 + n / LEAD_AFTER)
+        print(f"    {n} per expert: {factor:.3f}")
+
+
+def report_entrants(independent="e1_independent_2026", university="e1_university_2026"):
+    """E7: independent articles per 1,000 university articles, with prediction D3."""
+    x = inputs()
+    numerator, denominator = counts(independent), counts(university)
+    print(f"E7. {independent} per 1,000 of {university}")
+    print("  year  independent  university  per 1,000")
+    for year in sorted(numerator):
+        print(f"  {year}  {numerator[year]:11d}  {denominator[year]:10d}  {1000 * numerator[year] / denominator[year]:9.3f}")
+    rate = 1000 * numerator[2026] / denominator[2026]
+    print(f"  D3, first part, holds if the 2026 rate is between 5 and 9: {5 <= rate <= 9} ({rate:.3f})")
+    print(f"  D3, second part, holds if it is under 10: {rate < 10}")
+    main = margins(x["weekly_doctoral"] / x["weekly_bachelors"], x["years_doctoral_program"])
+    for year in (2025, 2026):
+        c = numerator[year] / denominator[year]
+        print(f"  {year}: crowding {c:.5f}, pay factor under a fixed budget {1 / (1 + c):.4f}; the entrants' output "
+              f"would have to grow {min(main) / c:.0f} to {max(main) / c:.0f} times to use up the margin")
+
+
+def report_field(field="Physics and Astronomy"):
+    """E7, last part: the same rate for one field."""
+    numerator = field_counts("e1_independent_field_2026", field)
+    denominator = field_counts("e1_university_field_2026", field)
+    print(f"E7. The field {field}")
+    print("  year  independent  university  per 1,000")
+    for year in sorted(numerator):
+        print(f"  {year}  {numerator[year]:11d}  {denominator[year]:10d}  {1000 * numerator[year] / denominator[year]:9.3f}")
+
+
+def days(paper):
+    """Days from the observation to the first posting of one paper."""
+    x = inputs()
+    observed, posted = (datetime.date.fromisoformat(x[f"{w}_{paper}"]) for w in ("observed", "posted"))
+    return (posted - observed).days
+
+
+def report_example():
+    """E8: the worked example."""
+    x = inputs()
+    print("E8. Days from the observation to the first posting: "
+          + ", ".join(f"{paper} {days(paper)}" for paper in PAPERS))
+    print(f"  one proposal: {x['proposal_hours']:.0f} hours, {x['proposal_hours'] / 160:.3f} months at 160 hours a month")
+    print(f"  telescope: {x['telescope_hours_requested']:.0f} hours asked for {x['telescope_hours_available']:.0f}, "
+          f"{x['telescope_hours_requested'] / x['telescope_hours_available']:.1f} times over; "
+          f"{x['telescope_proposals_accepted']:.0f} of {x['telescope_proposals_submitted']:.0f} proposals accepted; "
+          f"proposal hours for each one accepted {x['proposal_hours'] * x['telescope_proposals_per_acceptance']:.0f}")
+    expert = EXPERT_TAKEN + EXPERT_LEFT
+    print(f"  expert: {EXPERT_TAKEN} months on the steps taken, {EXPERT_LEFT} on the steps left, "
+          f"speed-up {expert / EXPERT_LEFT:.2f}")
+    print("  scenario                    newcomer's months before  after  lead before  lead after  newcomer's speed-up")
+    for label, (taken, left) in SCENARIOS.items():
+        before, after = taken * EXPERT_TAKEN + left * EXPERT_LEFT, left * EXPERT_LEFT
+        direction = "narrows" if left < taken else "widens" if left > taken else "unchanged"
+        print(f"  {label:26s}  {before:24.2f}  {after:5.2f}  {before / expert:11.2f}  {after / EXPERT_LEFT:10.2f}"
+              f"  {before / after:19.2f}  {direction}")
+    physical = x["salary_physical_doctorate"] / x["salary_physical_bachelors"]
+    m = margins(physical, x["years_doctoral_program"])
+    print(f"  physical and related scientists: premium over a bachelor's degree {physical:.2f}, "
+          f"margins {min(m):.2f} to {max(m):.2f}")
+    for label, (_, left) in SCENARIOS.items():
+        print(f"    {label}: a fixed budget absorbs {left * min(m):.1f} to {left * max(m):.1f} newcomers per expert")
+
+
+if __name__ == "__main__":
+    report_margins()
+    print()
+    report_occupations()
+    print()
+    report_absorbed()
+    print()
+    report_scenarios()
+    print()
+    report_entrants()
+    print()
+    report_field()
+    print()
+    report_example()

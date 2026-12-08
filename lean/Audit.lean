@@ -131,3 +131,6 @@ open AmplifyOrEqualize
 #print axioms career_repays_door_iff
 #print axioms pay_ratio_at_one_price
 #print axioms breakEven_undiscounted
+#print axioms room_gt_one_iff
+#print axioms career_repays_fixed_budget_door_iff
+#print axioms career_repays_fixed_budget_door_zero_iff
