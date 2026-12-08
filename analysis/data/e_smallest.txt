@@ -1,0 +1,35 @@
+The riskiest step of the economics round, as run on 8 December 2026 (analysis/plan-economics.md, order of work 1).
+Printed by report_margins() and report_entrants() of analysis/economics.py.
+
+E1. Premium of a doctorate over a bachelor's degree 1.462, over a master's 1.230
+E2 and E3. Training 5.7 years in a career of 40
+  discount  trainee's share  break-even  margin over bachelor's  margin over master's
+        0%              0.0       1.166                  0.254                 0.055
+        0%              0.5       1.083                  0.350                 0.135
+        3%              0.0       1.290                  0.133                -0.047
+        3%              0.5       1.145                  0.277                 0.074
+  D1 holds if all four margins over a bachelor's degree are between 0.05 and 0.45: True (they run from 0.133 to 0.350)
+  Margin over a bachelor's degree at no discount and no trainee pay, one input changed:
+    training 5.6 years (science and engineering): 0.257
+    training 7.3 years (from the start of graduate school): 0.195
+    career 35 years: 0.224
+    career 45 years: 0.277
+
+E7. e1_independent_2026 per 1,000 of e1_university_2026
+  year  independent  university  per 1,000
+  2015          697     2358042      0.296
+  2016          939     2447868      0.384
+  2017         1259     2610942      0.482
+  2018         1682     2814413      0.598
+  2019         2162     3045329      0.710
+  2020         3168     3437168      0.922
+  2021         4705     3679179      1.279
+  2022         5603     3765306      1.488
+  2023         7223     3964801      1.822
+  2024        10077     4343715      2.320
+  2025        14401     4850592      2.969
+  2026        30886     4829234      6.396
+  D3, first part, holds if the 2026 rate is between 5 and 9: True (6.396)
+  D3, second part, holds if it is under 10: True
+  2025: crowding 0.00297, pay factor under a fixed budget 0.9970; the entrants' output would have to grow 45 to 118 times to use up the margin
+  2026: crowding 0.00640, pay factor under a fixed budget 0.9936; the entrants' output would have to grow 21 to 55 times to use up the margin
