@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "title": "Breaking it: what each assumption carries",
-  "summary": "Dropping each of the model's three assumptions in the proof checker changes its answer: unequal access separates two identical people, a slow AI can narrow a lead that a fast one widens, and when step qualities multiply, an expert at least as good on the AI's steps does not pull further ahead. The publication counts cannot show that AI caused anything, and four planned measurements gave no usable answer.",
-  "chunk": "chunks/03-breaks.md",
-  "review": "reviews/03-breaks-round2.md",
-  "rounds": 2
+  "title": "The claims and how they fared",
+  "summary": "The write-up's summary parts passed review: five claims, each with what would show it false, the predictions made in advance with the one miss kept, and a draft forecast for 2026 that awaits the author. Two claims about the model are proved in Lean, two about publication data are partial or unsupported, one is a reading of a single field, and no person has tested any.",
+  "chunk": "chunks/04-frame.md",
+  "review": "reviews/04-frame-round1.md",
+  "rounds": 1
 }
