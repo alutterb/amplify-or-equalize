@@ -3,6 +3,6 @@
   "title": "Breaking it: what each assumption carries",
   "summary": "Dropping each of the model's three assumptions in the proof checker changes its answer: unequal access separates two identical people, a slow AI can narrow a lead that a fast one widens, and when step qualities multiply, an expert at least as good on the AI's steps does not pull further ahead. The publication counts cannot show that AI caused anything, and four planned measurements gave no usable answer.",
   "chunk": "chunks/03-breaks.md",
-  "review": "reviews/03-breaks-round1.md",
-  "rounds": 1
+  "review": "reviews/03-breaks-round2.md",
+  "rounds": 2
 }

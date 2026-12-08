@@ -43,6 +43,8 @@ The results.
   widen and the door open, all at once (`lead_narrows_gap_widens_door_opens`).
 * A collective of `N` people out-produces one expert exactly when `N` exceeds the expert's lead
   over one of them (`collective_outproduces_iff`).
+* A machine faster than a person was on its steps makes that person faster
+  (`timeAfter_lt_timeBefore`).
 -/
 
 @[expose] public section
@@ -74,6 +76,13 @@ theorem timeAfter_pos {m : ℝ} (hm : 0 ≤ m) (p : Person) : 0 < p.timeAfter m 
   add_pos_of_nonneg_of_pos hm p.left_pos
 
 end Person
+
+/-- With a machine faster than the person was on its steps, one result costs the person less time
+than before. In this model such an AI makes no one slower. -/
+theorem timeAfter_lt_timeBefore {m : ℝ} {p : Person} (h : m < p.taken) :
+    p.timeAfter m < p.timeBefore := by
+  unfold Person.timeAfter Person.timeBefore
+  linarith
 
 /-- The lead of `x` over `y` without the AI: `y`'s time for one result divided by `x`'s. -/
 noncomputable def leadBefore (x y : Person) : ℝ := y.timeBefore / x.timeBefore

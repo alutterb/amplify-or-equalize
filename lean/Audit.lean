@@ -49,6 +49,9 @@ elab "#assert_standard_axioms" : command => do
 
 open AmplifyOrEqualize
 
+-- The AI makes no one slower.
+#print axioms timeAfter_lt_timeBefore
+
 -- What the lead is, before and with the AI.
 #print axioms leadBefore_eq_output_ratio
 #print axioms leadAfter_eq_output_ratio
