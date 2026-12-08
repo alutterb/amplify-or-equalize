@@ -146,3 +146,4 @@ open AmplifyOrEqualize
 #print axioms line_demand_depends_on_size
 #print axioms career_repays_outside_iff
 #print axioms netPay_share
+#print axioms newcomer_living_iff

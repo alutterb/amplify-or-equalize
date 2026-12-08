@@ -147,4 +147,33 @@ theorem career_repays_outside_iff {VT VW σ w π ω M E N m : ℝ} (hVW : 0 < VW
   rw [training_repays_iff hVW (mul_pos hω hw), fixed_budget_door hM hE hN hm x y, key,
     tolerable_newcomers hb (div_nonneg hN hE.le) hL, div_div]
 
+/-! ### The newcomer's side -/
+
+/-- A newcomer's living under a fixed budget. Before the AI the experts alone shared the budget,
+and each was paid `π` times an outside job's pay `w`, which does not change. With the AI, `N`
+newcomers contribute and are paid from the same budget at the same price. One of them is paid at
+least the outside job's pay exactly when the lead with the AI plus the newcomers per expert is at
+most `π`. -/
+theorem newcomer_living_iff {w π M E N m : ℝ} (hw : 0 < w) (hE : 0 < E) (hN : 0 ≤ N)
+    (hm : 0 ≤ m) (x y : Person) (hπ : pay M E 0 x.timeBefore y.timeBefore = π * w) :
+    w ≤ pay M N E (y.timeAfter m) (x.timeAfter m) ↔ leadAfter m x y + N / E ≤ π := by
+  have hs' := x.timeAfter_pos hm
+  have ht' := y.timeAfter_pos hm
+  have hL : 0 < leadAfter m x y := div_pos ht' hs'
+  have hsum : 0 < leadAfter m x y + N / E := add_pos_of_pos_of_nonneg hL (div_nonneg hN hE.le)
+  rw [pay_ring_fenced hE x.timeBefore_pos y.timeBefore_pos] at hπ
+  have key : pay M N E (y.timeAfter m) (x.timeAfter m) = π * w / (leadAfter m x y + N / E) := by
+    rw [← hπ]
+    unfold pay results leadAfter
+    field_simp
+    ring
+  rw [key, le_div_iff₀ hsum]
+  constructor
+  · intro h
+    have h' : w * (leadAfter m x y + N / E) ≤ w * π := by linarith
+    exact le_of_mul_le_mul_left h' hw
+  · intro h
+    have h' : w * (leadAfter m x y + N / E) ≤ w * π := mul_le_mul_of_nonneg_left h hw.le
+    linarith
+
 end AmplifyOrEqualize

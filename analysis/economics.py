@@ -241,6 +241,19 @@ def report_checks():
           + f" (from {min(shares):.0%} to {max(shares):.0%})")
 
 
+def report_newcomer():
+    """Fourth amendment: a newcomer's pay from research over the outside job's pay, with few newcomers."""
+    x = inputs()
+    premium = x["weekly_doctoral"] / x["weekly_bachelors"]
+    physical = x["salary_physical_doctorate"] / x["salary_physical_bachelors"]
+    print("A newcomer's pay from research over the outside job's pay, under a fixed budget, "
+          "at most (newcomer_living_iff):")
+    for label, lead in (("the first pair before", LEAD_BEFORE), ("the first pair with the AI", LEAD_AFTER)):
+        print(f"  {label}, lead {lead:.3f}, premium {premium:.2f}: {premium / lead:.3f}")
+    for label, (_, left) in SCENARIOS.items():
+        print(f"  worked example, {label}, lead {left}, premium {physical:.2f}: {physical / left:.3f}")
+
+
 def days(paper):
     """Days from the observation to the first posting of one paper."""
     x = inputs()
@@ -299,3 +312,5 @@ if __name__ == "__main__":
     report_example()
     print()
     report_checks()
+    print()
+    report_newcomer()
