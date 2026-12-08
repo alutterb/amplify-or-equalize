@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-08",
+  "title": "Plan accepted",
+  "summary": "The plan splits research into the steps an AI takes over and the steps it leaves to people. A computer-checked proof shows that when everyone has the same AI, differences between people on the AI's steps stop mattering, so who pulls ahead and who gets in depends on the steps left; counts of published papers will then show whether people outside universities are getting in.",
+  "chunk": "chunks/00-plan.md",
+  "review": "reviews/00-plan-round1.md",
+  "rounds": 1
+}
