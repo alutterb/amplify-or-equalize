@@ -2,6 +2,8 @@
 
 *Written by an AI model and reviewed by a second AI model, on a question set by the author. No person has checked it. The part on accountability says who did what.*
 
+*A second write-up, [`economics.md`](economics.md), builds on this one and asks what the finding means for a researcher's pay.*
+
 ## Abstract
 
 In a Lean-checked model where step times add and all share one instant AI, an expert's lead becomes their lead on the steps done by hand; in two invented examples it falls from 16.1-fold to 4.5-fold and rises from 1.6-fold to 4-fold. Seven of eight advance model predictions held, and the main data prediction passed tests that proved too easy: self-described independent researchers' articles had outgrown university articles by 26% a year since 2015 and kept that pace. Dropping each assumption in Lean changes the answer: unequal access separates equals, a slow AI can narrow a lead an instant one widens, and if step qualities multiply, an expert no worse on the AI's steps cannot pull further ahead. The data end before the premise that AI solves hard questions came near to holding, a 2025 doubling of sole-author independent articles is unexplained, and no person has tested any claim.
