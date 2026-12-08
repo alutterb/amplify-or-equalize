@@ -95,3 +95,7 @@ The third means All is the wrong yardstick for M4. All holds a large number of r
 - F1: Independent articles of 2023, 2024 and 2025 counted by source (the journal or repository), with the percentage in the top tenth, to see whether a few sources account for the jumps. The same count for sole-author articles of 2024 and 2025, and for 2024 articles with a marker word.
 
 F1 is a look-up to explain surprises. It is not a test, and whatever it shows is reported as found afterwards.
+
+**8 December 2026, after F1.** One repository, Zenodo, holds about a seventh of the sole-author Independent articles of 2025 and almost none of 2024. To see whether that is a change in what the database takes in, we add two more look-ups, again not tests:
+
+- F2: all articles in that repository by year, and all articles with no matched institution by year.

@@ -1,0 +1,1108 @@
+{
+ "name": "f1_independent_solo_source_2025",
+ "oql": "get the count of articles from 2025 where raw affiliation has \"independent researcher\" and authors count is 1 by source",
+ "fetched": "2026-12-08T05:31:48Z",
+ "credits_used_today": "10",
+ "credits_remaining_today": "833",
+ "response": {
+  "meta": {
+   "count": 6872,
+   "db_response_time_ms": 28,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 2157,
+   "rows_count": 2157,
+   "more_groups": true,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "source",
+     "column_id": "primary_location.source.id",
+     "kind": "column",
+     "has_ids": true,
+     "key_order": "id"
+    }
+   ],
+   "es_calls": 1,
+   "elapsed_ms": 127,
+   "steps": [
+    {
+     "step": "calculating the groups",
+     "at_ms": 12
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 52
+    }
+   ],
+   "cost": {
+    "credits": 10,
+    "usd": 0.001,
+    "steps": [
+     {
+      "what": "the starting set (a search)",
+      "credits": 10
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count of articles from 2025 where raw affiliation has \"independent researcher\" and authors count is 1 by source",
+    "x_new_oql": "get the count of articles from 2025 where raw affiliation has \"independent researcher\" and authors count is 1 by source",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2025
+      },
+      {
+       "column_id": "raw_affiliation_strings.search.exact",
+       "value": "\"independent researcher\"",
+       "operator": "has"
+      },
+      {
+       "column_id": "authors_count",
+       "value": 1
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "primary_location.source.id"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      }
+     ]
+    },
+    "url": null,
+    "order": "most works first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 6872
+   }
+  },
+  "group_by": [
+   {
+    "key": "https://openalex.org/S4306400562",
+    "key_display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+    "count": 998
+   },
+   {
+    "key": "https://openalex.org/S4210180307",
+    "key_display_name": "Journal of Computer Science and Technology Studies",
+    "count": 260
+   },
+   {
+    "key": "https://openalex.org/S2737791640",
+    "key_display_name": "Journal of Information Systems Engineering & Management",
+    "count": 132
+   },
+   {
+    "key": "https://openalex.org/S4306402130",
+    "key_display_name": "PhilPapers (PhilPapers Foundation)",
+    "count": 114
+   },
+   {
+    "key": "https://openalex.org/S4210175354",
+    "key_display_name": "American Journal of Economics and Business Management",
+    "count": 106
+   },
+   {
+    "key": "https://openalex.org/S4210187448",
+    "key_display_name": "International Journal of Computational and Experimental Science and Engineering",
+    "count": 73
+   },
+   {
+    "key": "https://openalex.org/S4210239011",
+    "key_display_name": "World Journal of Advanced Engineering Technology and Sciences",
+    "count": 71
+   },
+   {
+    "key": "https://openalex.org/S23262349",
+    "key_display_name": "Journal of Computational Analysis and Applications",
+    "count": 67
+   },
+   {
+    "key": "https://openalex.org/S4387290326",
+    "key_display_name": "European Modern Studies Journal",
+    "count": 66
+   },
+   {
+    "key": "https://openalex.org/S4210223820",
+    "key_display_name": "World Journal of Advanced Research and Reviews",
+    "count": 63
+   },
+   {
+    "key": "https://openalex.org/S5407056374",
+    "key_display_name": "World Journal of Future Technologies in Computer Science and Engineering",
+    "count": 59
+   },
+   {
+    "key": "https://openalex.org/S4210172555",
+    "key_display_name": "Journal of International Crisis and Risk Communication Research",
+    "count": 58
+   },
+   {
+    "key": "https://openalex.org/S5407047514",
+    "key_display_name": "International Journal of Emerging Trends in Computer Science and Information Technology",
+    "count": 58
+   },
+   {
+    "key": "https://openalex.org/S5407017846",
+    "key_display_name": "Central Asian Journal of Innovations on Tourism Management and Finance",
+    "count": 56
+   },
+   {
+    "key": "https://openalex.org/S4387280628",
+    "key_display_name": "International Journal of Pedagogics",
+    "count": 48
+   },
+   {
+    "key": "https://openalex.org/S7407065825",
+    "key_display_name": "American Journal of Language, Literacy and Learning in STEM Education (2993-2769)",
+    "count": 41
+   },
+   {
+    "key": "https://openalex.org/S7407065883",
+    "key_display_name": "Journal of Intellectual Property and Human Rights",
+    "count": 37
+   },
+   {
+    "key": "https://openalex.org/S4210240710",
+    "key_display_name": "International Journal of Science and Research (IJSR)",
+    "count": 36
+   },
+   {
+    "key": "https://openalex.org/S5407047515",
+    "key_display_name": "International Journal of Artificial Intelligence Data Science and Machine Learning",
+    "count": 34
+   },
+   {
+    "key": "https://openalex.org/S5407054643",
+    "key_display_name": "American International Journal of Computer Science and Technology",
+    "count": 34
+   },
+   {
+    "key": "https://openalex.org/S4387283545",
+    "key_display_name": "Technix International Journal for Engineering Research",
+    "count": 31
+   },
+   {
+    "key": "https://openalex.org/S5406981817",
+    "key_display_name": "Ижтимоий-гуманитар фанларнинг долзарб муаммолари / Актуальные проблемы социально-гуманитарных наук / Actual Problems of Humanities and Social Sciences",
+    "count": 31
+   },
+   {
+    "key": "https://openalex.org/S4210204839",
+    "key_display_name": "International Journal of Science and Research Archive",
+    "count": 29
+   },
+   {
+    "key": "https://openalex.org/S7407075281",
+    "key_display_name": "Modern American Journal of Linguistics, Education, and Pedagogy",
+    "count": 28
+   },
+   {
+    "key": "https://openalex.org/S4210168180",
+    "key_display_name": "European Journal of Computer Science and Information Technology",
+    "count": 27
+   },
+   {
+    "key": "https://openalex.org/S4210206007",
+    "key_display_name": "International Journal of Computer Applications",
+    "count": 27
+   },
+   {
+    "key": "https://openalex.org/S4210207214",
+    "key_display_name": "International Journal For Multidisciplinary Research",
+    "count": 27
+   },
+   {
+    "key": "https://openalex.org/S4387279701",
+    "key_display_name": "American Journal Of Philological Sciences",
+    "count": 25
+   },
+   {
+    "key": "https://openalex.org/S5406981852",
+    "key_display_name": "Oriental Journal of History Politics and Law",
+    "count": 25
+   },
+   {
+    "key": "https://openalex.org/S5407047516",
+    "key_display_name": "International Journal of AI BigData Computational and Management Studies",
+    "count": 25
+   },
+   {
+    "key": "https://openalex.org/S7407056034",
+    "key_display_name": "International Journal of Advanced Research in Computer Science and Engineering",
+    "count": 25
+   },
+   {
+    "key": "https://openalex.org/S4210184657",
+    "key_display_name": "Religions",
+    "count": 24
+   },
+   {
+    "key": "https://openalex.org/S5407047513",
+    "key_display_name": "International Journal of Emerging Research in Engineering and Technology",
+    "count": 24
+   },
+   {
+    "key": "https://openalex.org/S7407075234",
+    "key_display_name": "EduVision: Journal of Innovations in Pedagogy and Educational Advancements",
+    "count": 24
+   },
+   {
+    "key": "https://openalex.org/S4210237898",
+    "key_display_name": "Journal of High Energy Physics Gravitation and Cosmology",
+    "count": 23
+   },
+   {
+    "key": "https://openalex.org/S5407022123",
+    "key_display_name": "Academic Journal of Digital Economics and Stability",
+    "count": 23
+   },
+   {
+    "key": "https://openalex.org/S5407053368",
+    "key_display_name": "American Journal of Business Practice",
+    "count": 22
+   },
+   {
+    "key": "https://openalex.org/S7407075259",
+    "key_display_name": "Educator Insights: Journal of Teaching Theory and Practice",
+    "count": 22
+   },
+   {
+    "key": "https://openalex.org/S4387280632",
+    "key_display_name": "International Journal Of Literature And Languages",
+    "count": 21
+   },
+   {
+    "key": "https://openalex.org/S7407075267",
+    "key_display_name": "Spanish Journal of Innovation and Integrity",
+    "count": 19
+   },
+   {
+    "key": "https://openalex.org/S4210200847",
+    "key_display_name": "International Journal of Scientific Research in Computer Science Engineering and Information Technology",
+    "count": 18
+   },
+   {
+    "key": "https://openalex.org/S4387279700",
+    "key_display_name": "American Journal Of Social Sciences And Humanity Research",
+    "count": 18
+   },
+   {
+    "key": "https://openalex.org/S4404663152",
+    "key_display_name": "American journal of social and humanitarian research.",
+    "count": 18
+   },
+   {
+    "key": "https://openalex.org/S7407066368",
+    "key_display_name": "E Global Congress",
+    "count": 18
+   },
+   {
+    "key": "https://openalex.org/S2764854603",
+    "key_display_name": "Prespacetime journal",
+    "count": 17
+   },
+   {
+    "key": "https://openalex.org/S4390648475",
+    "key_display_name": "European International Journal of Pedagogics",
+    "count": 17
+   },
+   {
+    "key": "https://openalex.org/S7407065835",
+    "key_display_name": "Excellencia: International Multi-disciplinary Journal of Education (2994-9521)",
+    "count": 17
+   },
+   {
+    "key": "https://openalex.org/S4210181739",
+    "key_display_name": "International Journal of Multidisciplinary Research and Growth Evaluation",
+    "count": 16
+   },
+   {
+    "key": "https://openalex.org/S5406981856",
+    "key_display_name": "Oriental Journal of Social Sciences",
+    "count": 16
+   },
+   {
+    "key": "https://openalex.org/S7407058975",
+    "key_display_name": "Journal for Civil and Criminal Law for Legislative Studies (JCCLLS)",
+    "count": 16
+   },
+   {
+    "key": "https://openalex.org/S2764566388",
+    "key_display_name": "International Journal for Research in Applied Science and Engineering Technology",
+    "count": 15
+   },
+   {
+    "key": "https://openalex.org/S4210203041",
+    "key_display_name": "Global Journal of Engineering and Technology Advances",
+    "count": 15
+   },
+   {
+    "key": "https://openalex.org/S4387286726",
+    "key_display_name": "International Journal of Computing and Engineering",
+    "count": 15
+   },
+   {
+    "key": "https://openalex.org/S4387292387",
+    "key_display_name": "JOURNAL OF ASIATIC SOCIETY FOR SOCIAL SCIENCE RESEARCH",
+    "count": 15
+   },
+   {
+    "key": "https://openalex.org/S7407065805",
+    "key_display_name": "Miasto Przyszłości",
+    "count": 15
+   },
+   {
+    "key": "https://openalex.org/S158429083",
+    "key_display_name": "Computer Fraud & Security",
+    "count": 14
+   },
+   {
+    "key": "https://openalex.org/S4387278439",
+    "key_display_name": "Journal of Physics & Optics Sciences",
+    "count": 14
+   },
+   {
+    "key": "https://openalex.org/S7407075258",
+    "key_display_name": "American Journal of Education and Evaluation Studies",
+    "count": 14
+   },
+   {
+    "key": "https://openalex.org/S7407075371",
+    "key_display_name": "TLEP – International Journal of Multidiscipline",
+    "count": 14
+   },
+   {
+    "key": "https://openalex.org/S2764580047",
+    "key_display_name": "Journal of Applied Mathematics and Physics",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S4210170903",
+    "key_display_name": "INTERNATIONAL JOURNAL OF RESEARCH AND ANALYTICAL REVIEWS",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S4210187940",
+    "key_display_name": "Общество и инновации",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S4210189830",
+    "key_display_name": "International Journal of Apllied Mathematics",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S4210201094",
+    "key_display_name": "International Journal of Advanced Research in Science Communication and Technology",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S4210209596",
+    "key_display_name": "International Journal of Social Science Research and Review",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S4306401541",
+    "key_display_name": "Knowledge Commons Works (Michigan State University)",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S4306511073",
+    "key_display_name": "Galaxy International Interdisciplinary Research Journal",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S5407036620",
+    "key_display_name": "Atiqot",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S5407051656",
+    "key_display_name": "Scientific Journal of Artificial Intelligence and Blockchain Technologies",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S7407065808",
+    "key_display_name": "Multidisciplinary Journal of Science and Technology",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S7407065864",
+    "key_display_name": "Web of Teachers: Inderscience Research",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S7407065865",
+    "key_display_name": "American Journal of Interdisciplinary Research and Development",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S7407066253",
+    "key_display_name": "Global Scientific Review",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S7407075215",
+    "key_display_name": "Journal of Multidisciplinary Sciences and Innovations",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S2764857185",
+    "key_display_name": "International Journal of Computer Trends and Technology",
+    "count": 12
+   },
+   {
+    "key": "https://openalex.org/S4210198394",
+    "key_display_name": "International Journal of Research and Innovation in Social Science",
+    "count": 12
+   },
+   {
+    "key": "https://openalex.org/S5406984700",
+    "key_display_name": "International Journal on Science and Technology",
+    "count": 12
+   },
+   {
+    "key": "https://openalex.org/S4210230666",
+    "key_display_name": "European Journal of Applied Physics",
+    "count": 11
+   },
+   {
+    "key": "https://openalex.org/S4210240841",
+    "key_display_name": "INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+    "count": 11
+   },
+   {
+    "key": "https://openalex.org/S4404661903",
+    "key_display_name": "UzMU xabarlari",
+    "count": 11
+   },
+   {
+    "key": "https://openalex.org/S4404670314",
+    "key_display_name": "Journal of Quantum Science and Technology.",
+    "count": 11
+   },
+   {
+    "key": "https://openalex.org/S5407043178",
+    "key_display_name": "Journal of Artificial Intelligence General science (JAIGS)",
+    "count": 11
+   },
+   {
+    "key": "https://openalex.org/S7407065813",
+    "key_display_name": "Journal of Applied Science and Social Science",
+    "count": 11
+   },
+   {
+    "key": "https://openalex.org/S112646816",
+    "key_display_name": "SHILAP Revista de lepidopterología",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S4210196516",
+    "key_display_name": "Humanities",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S5406985626",
+    "key_display_name": "International Journal of Computer Science and Engineering Research and Development",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S5407000573",
+    "key_display_name": "International Journal for Research Trends and Innovation",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S5407052348",
+    "key_display_name": "International Journal of Research Publications in Engineering Technology and Management",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S7407055263",
+    "key_display_name": "Neliti",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S7407065806",
+    "key_display_name": "Ethiopian International Journal of Multidisciplinary Research",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S7407065893",
+    "key_display_name": "World Economics and Finance Bulletin",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S2764474857",
+    "key_display_name": "International Journal of Scientific Research in Science Engineering and Technology",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S4210209250",
+    "key_display_name": "The American Journal of Political Science Law and Criminology",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S4210219720",
+    "key_display_name": "The American Journal of Engineering And Technology",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S4210227743",
+    "key_display_name": "Academia Open",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S4210230890",
+    "key_display_name": "Mental Enlightenment Scientific-Methodological Journal",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S4387280718",
+    "key_display_name": "International Journal Of Law And Criminology",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S4404675407",
+    "key_display_name": "International Journal of Scientific Research and Modern Technology.",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S5407000516",
+    "key_display_name": "International Journal of Humanities and Information Technology",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S5407047530",
+    "key_display_name": "Journal of International Ceramic Studies",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S7407066033",
+    "key_display_name": "International Journal of Scientific Trends",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S7407075313",
+    "key_display_name": "American Journal of Alternative Education",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S7407075626",
+    "key_display_name": "Manuscripts on the Pedagogical Research: Values and Modernity",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S4210203221",
+    "key_display_name": "CURRENT RESEARCH JOURNAL OF PEDAGOGICS",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S4210232029",
+    "key_display_name": "Arts",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S4210237078",
+    "key_display_name": "Global Prosperity",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S4220651630",
+    "key_display_name": "International Journal of Research Publication and Reviews",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S4387290557",
+    "key_display_name": "Зарубежная лингвистика и лингводидактика",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S4390648526",
+    "key_display_name": "European International Journal of Philological Sciences",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S4393918958",
+    "key_display_name": "European journal of applied sciences",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S4404674083",
+    "key_display_name": "International Journal of Leading Research Publication.",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S7407065890",
+    "key_display_name": "World Bulletin of Social Sciences",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S2784850370",
+    "key_display_name": "Open Journal of Social Sciences",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210176773",
+    "key_display_name": "The American Journal of Interdisciplinary Innovations and Research",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210192031",
+    "key_display_name": "Mathematics",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210192178",
+    "key_display_name": "Literatūra",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210198516",
+    "key_display_name": "Universal Journal of Pharmaceutical Research",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210200468",
+    "key_display_name": "Исторический журнал научные исследования",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210211760",
+    "key_display_name": "Культура и искусство",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210214273",
+    "key_display_name": "The Journal of Open Source Software",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210226059",
+    "key_display_name": "International Journal of Innovative Research in Engineering & Multidisciplinary Physical Sciences",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210236440",
+    "key_display_name": "International Journal of English Literature and Social Sciences",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4387280634",
+    "key_display_name": "Journal of Artificial Intelligence & Cloud Computing",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4387281250",
+    "key_display_name": "International Journal Of History And Political Sciences",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S5406942717",
+    "key_display_name": "Journal of Advances in Developmental Research",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S5407000120",
+    "key_display_name": "International Journal of Technology Management and Humanities",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S5407010578",
+    "key_display_name": "International Research Journal on Advanced Engineering Hub (IRJAEH)",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S5407010595",
+    "key_display_name": "International Research Journal on Advanced Engineering and Management (IRJAEM)",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S7407056036",
+    "key_display_name": "Global Trends in Science and Technology",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S7407065947",
+    "key_display_name": "Periodica Journal of Modern Philosophy, Social Sciences and Humanities",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S7407075447",
+    "key_display_name": "Modern American Journal of Social Sciences and Humanities",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S79849269",
+    "key_display_name": "Safundi",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S2765070342",
+    "key_display_name": "Open Journal of Philosophy",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4210174882",
+    "key_display_name": "Applied Physics Research",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4210183758",
+    "key_display_name": "IJIREEICE",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4210223377",
+    "key_display_name": "Genesis исторические исследования",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4210232881",
+    "key_display_name": "Journal of Engineering and Applied Sciences Technology",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4220651677",
+    "key_display_name": "Journal of Educational Research and Policies",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4387278898",
+    "key_display_name": "European International Journal of Multidisciplinary Research and Management Studies",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4387997664",
+    "key_display_name": "Journal of Artificial Intelligence Machine Learning and Data Science",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4389158016",
+    "key_display_name": "INTERNATIONAL JOURNAL OF CREATIVE RESEARCH THOUGHTS",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S5407056403",
+    "key_display_name": "International Journal of Advanced Engineering Science and Information Technology",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S7407055479",
+    "key_display_name": "International Journal of Creative and Open Research in Engineering and Management",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S7407065812",
+    "key_display_name": "International journal of scientific researchers ( IJSR ) INDEXING",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S7407065852",
+    "key_display_name": "European Journal of Interdisciplinary Research and Development",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S7407065930",
+    "key_display_name": "American Journal of Public Diplomacy and International Studies (2993-2157)",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S7407075715",
+    "key_display_name": "Manuscript on History and Humanities",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S190787756",
+    "key_display_name": "Symmetry",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S2764642385",
+    "key_display_name": "Beijing Law Review",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210170548",
+    "key_display_name": "Право и политика",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210172017",
+    "key_display_name": "International journal of research and scientific innovation",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210173132",
+    "key_display_name": "Axioms",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210187166",
+    "key_display_name": "IJARCCE",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210207970",
+    "key_display_name": "Asian Research Journal of Mathematics",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210212248",
+    "key_display_name": "International Journal of Latest Technology in Engineering Management & Applied Science",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210225229",
+    "key_display_name": "INTERNATIONAL JOURNAL OF COMPUTER ENGINEERING & TECHNOLOGY",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210226722",
+    "key_display_name": "Research Notes of the AAS",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210229589",
+    "key_display_name": "International Journal of Fundamental Physical Sciences",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210238948",
+    "key_display_name": "World Journal of Biology Pharmacy and Health Sciences",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210239957",
+    "key_display_name": "International Journal of Information and Electronics Engineering",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4387292478",
+    "key_display_name": "Neutrosophic Systems with Applications",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4390296878",
+    "key_display_name": "The Eastasouth Journal of Information System and Computer Science",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4404662022",
+    "key_display_name": "International journal of data science and machine learning.",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4404664348",
+    "key_display_name": "Applied sciences research periodicals.",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S5406981854",
+    "key_display_name": "Oriental Journal of Philology",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S5406984696",
+    "key_display_name": "International Journal of Environmental Sciences",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S5407010577",
+    "key_display_name": "Scientific Journal of Metaverse and Blockchain Technologies",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S5407042621",
+    "key_display_name": "Neutrosophic Optimization and Intelligent Systems",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S5407047197",
+    "key_display_name": "International Journal of Sciences and Innovation Engineering",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S5407049359",
+    "key_display_name": "Global Journal of Emerging AI and Computing",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S5407056237",
+    "key_display_name": "Journal of Science Technology and Social Transformation",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S7407075433",
+    "key_display_name": "World Bulletin of Education and Learning",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S7407076444",
+    "key_display_name": "International Journal of Unique and New Updates",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S7407076811",
+    "key_display_name": "IPHO-Journal of Advance Research in Science And Engineering",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S7407078687",
+    "key_display_name": "International Journal of Artificial Intelligence, Computer Science, Management and Technology",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S7407154414",
+    "key_display_name": "XXI Asr: Fan va ta’lim masalalari (XXI век: Вопросы науки и образования)",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S99347777",
+    "key_display_name": "Biosystems",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S112911512",
+    "key_display_name": "The Journal of Imperial & Commonwealth History",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S124550236",
+    "key_display_name": "Utilitas Mathematica",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S189917590",
+    "key_display_name": "AIP Advances",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S195231649",
+    "key_display_name": "Entropy",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S2485537415",
+    "key_display_name": "IEEE Access",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S2738274844",
+    "key_display_name": "Photonics",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S2764721748",
+    "key_display_name": "Journal of consciousness exploration & research",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S2764748552",
+    "key_display_name": "International Journal of Advanced Research in Computer Science",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S2764901351",
+    "key_display_name": "Open Journal of Geology",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210177224",
+    "key_display_name": "Litera",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210182976",
+    "key_display_name": "Voprosy literatury",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210186607",
+    "key_display_name": "Frontiers in Health Informatics",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210190945",
+    "key_display_name": "Филология научные исследования",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210204865",
+    "key_display_name": "International Research Journal on Advanced Science Hub",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210211996",
+    "key_display_name": "Quantum Reports",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210218358",
+    "key_display_name": "Международные отношения",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210219651",
+    "key_display_name": "Performance Philosophy",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210220602",
+    "key_display_name": "International Journal of Advances in Signal and Image Sciences",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210238425",
+    "key_display_name": "Czasopismo Prawno-Historyczne",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4306522307",
+    "key_display_name": "Peristil : zbornik radova za povijest umjetnosti",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4306539884",
+    "key_display_name": "Ойкумена. Регионоведческие исследования",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4387279486",
+    "key_display_name": "Journal of Social Sciences and Humanities Research Fundamentals",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4387280717",
+    "key_display_name": "International Journal Of Management And Economics Fundamental",
+    "count": 4
+   }
+  ],
+  "results": []
+ }
+}

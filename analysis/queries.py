@@ -63,4 +63,7 @@ FOLLOWUPS = {
     "f1_independent_marker_source_2024": (
         f"get the count of articles from 2024 where {INDEPENDENT} and abstract has {MARKERS} by source"
     ),
+    # Third amendment. S4306400562 is the repository Zenodo.
+    "f2_zenodo_all": f"get the count of articles where source is S4306400562 {YEARS}",
+    "f2_no_institution": f"get the count of articles where institution is unknown {YEARS}",
 }

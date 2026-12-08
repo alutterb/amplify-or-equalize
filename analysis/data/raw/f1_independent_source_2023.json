@@ -1,0 +1,1315 @@
+{
+ "name": "f1_independent_source_2023",
+ "oql": "get the count and percent top 10% cited of articles from 2023 where raw affiliation has \"independent researcher\" by source",
+ "fetched": "2026-12-08T05:31:42Z",
+ "credits_used_today": "10",
+ "credits_remaining_today": "873",
+ "response": {
+  "meta": {
+   "count": 7223,
+   "db_response_time_ms": 324,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 3408,
+   "rows_count": 3408,
+   "more_groups": true,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    },
+    {
+     "key": "percent_citation_normalized_percentile_is_in_top_10_percent",
+     "measure": "percent",
+     "column_id": "citation_normalized_percentile.is_in_top_10_percent",
+     "oql": "percent top 10% cited"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "source",
+     "column_id": "primary_location.source.id",
+     "kind": "column",
+     "has_ids": true,
+     "key_order": "id"
+    }
+   ],
+   "es_calls": 1,
+   "elapsed_ms": 451,
+   "steps": [
+    {
+     "step": "calculating the groups",
+     "at_ms": 0
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 333
+    }
+   ],
+   "cost": {
+    "credits": 10,
+    "usd": 0.001,
+    "steps": [
+     {
+      "what": "the starting set (a search)",
+      "credits": 10
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count and percent top 10% cited of articles from 2023 where raw affiliation has \"independent researcher\" by source",
+    "x_new_oql": "get the count and percent top 10% cited of articles from 2023 where raw affiliation has \"independent researcher\" by source",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2023
+      },
+      {
+       "column_id": "raw_affiliation_strings.search.exact",
+       "value": "\"independent researcher\"",
+       "operator": "has"
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "primary_location.source.id"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      },
+      {
+       "measure": "percent",
+       "column_id": "citation_normalized_percentile.is_in_top_10_percent"
+      }
+     ]
+    },
+    "url": null,
+    "order": "most works first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 7223,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 18.8703
+   }
+  },
+  "group_by": [
+   {
+    "key": "https://openalex.org/S4306400562",
+    "key_display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+    "count": 379,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 32.19
+   },
+   {
+    "key": "https://openalex.org/S5407010209",
+    "key_display_name": "International Journal of Advanced Multidisciplinary Research and Studies",
+    "count": 96,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 41.6667
+   },
+   {
+    "key": "https://openalex.org/S4210181739",
+    "key_display_name": "International Journal of Multidisciplinary Research and Growth Evaluation",
+    "count": 86,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 31.3953
+   },
+   {
+    "key": "https://openalex.org/S4210218052",
+    "key_display_name": "Wellcome Open Research",
+    "count": 75,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S10134376",
+    "key_display_name": "Sustainability",
+    "count": 56,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.9286
+   },
+   {
+    "key": "https://openalex.org/S4210223820",
+    "key_display_name": "World Journal of Advanced Research and Reviews",
+    "count": 49,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 55.102
+   },
+   {
+    "key": "https://openalex.org/S4210205812",
+    "key_display_name": "Applied Sciences",
+    "count": 40,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 17.5
+   },
+   {
+    "key": "https://openalex.org/S5407047514",
+    "key_display_name": "International Journal of Emerging Trends in Computer Science and Information Technology",
+    "count": 35,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 25.7143
+   },
+   {
+    "key": "https://openalex.org/S101949793",
+    "key_display_name": "Sensors",
+    "count": 34,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 8.8235
+   },
+   {
+    "key": "https://openalex.org/S5407047521",
+    "key_display_name": "Journal of Frontiers in Multidisciplinary Research",
+    "count": 31,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 25.8065
+   },
+   {
+    "key": "https://openalex.org/S2737969411",
+    "key_display_name": "Journal of Clinical Medicine",
+    "count": 30,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 23.3333
+   },
+   {
+    "key": "https://openalex.org/S15239247",
+    "key_display_name": "International Journal of Environmental Research and Public Health",
+    "count": 29,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 41.3793
+   },
+   {
+    "key": "https://openalex.org/S202381698",
+    "key_display_name": "PLoS ONE",
+    "count": 28,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 28.5714
+   },
+   {
+    "key": "https://openalex.org/S4210168508",
+    "key_display_name": "Animals",
+    "count": 26,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 19.2308
+   },
+   {
+    "key": "https://openalex.org/S4210184657",
+    "key_display_name": "Religions",
+    "count": 26,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 19.2308
+   },
+   {
+    "key": "https://openalex.org/S4387288744",
+    "key_display_name": "Eximia",
+    "count": 26,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407051005",
+    "key_display_name": "Central Asian Journal of Literature Philosophy and Culture",
+    "count": 26,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 3.8462
+   },
+   {
+    "key": "https://openalex.org/S4210200847",
+    "key_display_name": "International Journal of Scientific Research in Computer Science Engineering and Information Technology",
+    "count": 25,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 44.0
+   },
+   {
+    "key": "https://openalex.org/S4387290804",
+    "key_display_name": "International Journal of Management and Organizational Research",
+    "count": 25,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 40.0
+   },
+   {
+    "key": "https://openalex.org/S4210201094",
+    "key_display_name": "International Journal of Advanced Research in Science Communication and Technology",
+    "count": 24,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.8333
+   },
+   {
+    "key": "https://openalex.org/S4210204839",
+    "key_display_name": "International Journal of Science and Research Archive",
+    "count": 24,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.8333
+   },
+   {
+    "key": "https://openalex.org/S4393918123",
+    "key_display_name": "The Black Sea Journal of Psychology",
+    "count": 24,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407047513",
+    "key_display_name": "International Journal of Emerging Research in Engineering and Technology",
+    "count": 24,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S2738397068",
+    "key_display_name": "Land",
+    "count": 22,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 18.1818
+   },
+   {
+    "key": "https://openalex.org/S2764854603",
+    "key_display_name": "Prespacetime journal",
+    "count": 22,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S9692511",
+    "key_display_name": "Frontiers in Psychology",
+    "count": 22,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 45.4545
+   },
+   {
+    "key": "https://openalex.org/S4387291060",
+    "key_display_name": "Innovative Research Thoughts",
+    "count": 21,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 66.6667
+   },
+   {
+    "key": "https://openalex.org/S4210208655",
+    "key_display_name": "Technium Social Sciences Journal",
+    "count": 20,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210213362",
+    "key_display_name": "Journal of law research",
+    "count": 20,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387291108",
+    "key_display_name": "Universal Research Reports",
+    "count": 20,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 80.0
+   },
+   {
+    "key": "https://openalex.org/S4387292725",
+    "key_display_name": "International Journal of Social Science Exceptional Research",
+    "count": 20,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 35.0
+   },
+   {
+    "key": "https://openalex.org/S130273055",
+    "key_display_name": "Diversity",
+    "count": 19,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 10.5263
+   },
+   {
+    "key": "https://openalex.org/S4210170982",
+    "key_display_name": "Engineering Science & Technology Journal",
+    "count": 19,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 89.4737
+   },
+   {
+    "key": "https://openalex.org/S4210214273",
+    "key_display_name": "The Journal of Open Source Software",
+    "count": 19,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 26.3158
+   },
+   {
+    "key": "https://openalex.org/S4306511073",
+    "key_display_name": "Galaxy International Interdisciplinary Research Journal",
+    "count": 19,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 5.2632
+   },
+   {
+    "key": "https://openalex.org/S198098182",
+    "key_display_name": "Energies",
+    "count": 18,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 16.6667
+   },
+   {
+    "key": "https://openalex.org/S28057480",
+    "key_display_name": "Insects",
+    "count": 18,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 5.5556
+   },
+   {
+    "key": "https://openalex.org/S4210193368",
+    "key_display_name": "International Journal of Management & Entrepreneurship Research",
+    "count": 18,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 66.6667
+   },
+   {
+    "key": "https://openalex.org/S4210204792",
+    "key_display_name": "International Journal of Applied Research in Social Sciences",
+    "count": 17,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 58.8235
+   },
+   {
+    "key": "https://openalex.org/S4210209509",
+    "key_display_name": "Computer Science & IT Research Journal",
+    "count": 17,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 82.3529
+   },
+   {
+    "key": "https://openalex.org/S4210214101",
+    "key_display_name": "Healthcare",
+    "count": 17,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 47.0588
+   },
+   {
+    "key": "https://openalex.org/S4387290985",
+    "key_display_name": "International Journal for Research Publication and Seminars",
+    "count": 17,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 29.4118
+   },
+   {
+    "key": "https://openalex.org/S4390296878",
+    "key_display_name": "The Eastasouth Journal of Information System and Computer Science",
+    "count": 17,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210209250",
+    "key_display_name": "The American Journal of Political Science Law and Criminology",
+    "count": 16,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407047515",
+    "key_display_name": "International Journal of Artificial Intelligence Data Science and Machine Learning",
+    "count": 16,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 18.75
+   },
+   {
+    "key": "https://openalex.org/S7407065921",
+    "key_display_name": "American Journal of Pedagogical and Educational Research",
+    "count": 16,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 6.25
+   },
+   {
+    "key": "https://openalex.org/S4210192031",
+    "key_display_name": "Mathematics",
+    "count": 15,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S4210200765",
+    "key_display_name": "Life",
+    "count": 15,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210230202",
+    "key_display_name": "Plants",
+    "count": 15,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 26.6667
+   },
+   {
+    "key": "https://openalex.org/S4210237898",
+    "key_display_name": "Journal of High Energy Physics Gravitation and Cosmology",
+    "count": 15,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387278439",
+    "key_display_name": "Journal of Physics & Optics Sciences",
+    "count": 15,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407066116",
+    "key_display_name": "BULLET : Jurnal Multidisiplin Ilmu",
+    "count": 15,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 6.6667
+   },
+   {
+    "key": "https://openalex.org/S10623703",
+    "key_display_name": "International Journal of Molecular Sciences",
+    "count": 14,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 21.4286
+   },
+   {
+    "key": "https://openalex.org/S4210209596",
+    "key_display_name": "International Journal of Social Science Research and Review",
+    "count": 14,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 7.1429
+   },
+   {
+    "key": "https://openalex.org/S4210240710",
+    "key_display_name": "International Journal of Science and Research (IJSR)",
+    "count": 14,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 14.2857
+   },
+   {
+    "key": "https://openalex.org/S5407047516",
+    "key_display_name": "International Journal of AI BigData Computational and Management Studies",
+    "count": 14,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 28.5714
+   },
+   {
+    "key": "https://openalex.org/S18714766",
+    "key_display_name": "Materials",
+    "count": 13,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 23.0769
+   },
+   {
+    "key": "https://openalex.org/S4210230666",
+    "key_display_name": "European Journal of Applied Physics",
+    "count": 13,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4386621756",
+    "key_display_name": "Magna Scientia Advanced Research and Reviews",
+    "count": 13,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 38.4615
+   },
+   {
+    "key": "https://openalex.org/S5407053630",
+    "key_display_name": "International Journal of Engineering & Extended Technologies Research",
+    "count": 13,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 7.6923
+   },
+   {
+    "key": "https://openalex.org/S7407065893",
+    "key_display_name": "World Economics and Finance Bulletin",
+    "count": 13,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S173880072",
+    "key_display_name": "Antiquity",
+    "count": 12,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 50.0
+   },
+   {
+    "key": "https://openalex.org/S2898612692",
+    "key_display_name": "Heliyon",
+    "count": 12,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 8.3333
+   },
+   {
+    "key": "https://openalex.org/S4210232029",
+    "key_display_name": "Arts",
+    "count": 12,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S5407052348",
+    "key_display_name": "International Journal of Research Publications in Engineering Technology and Management",
+    "count": 12,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407065974",
+    "key_display_name": "Web of Synergy: International Interdisciplinary Research Journal",
+    "count": 12,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S195231649",
+    "key_display_name": "Entropy",
+    "count": 11,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 9.0909
+   },
+   {
+    "key": "https://openalex.org/S2738008561",
+    "key_display_name": "Education Sciences",
+    "count": 11,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 18.1818
+   },
+   {
+    "key": "https://openalex.org/S4210172076",
+    "key_display_name": "Diagnostics",
+    "count": 11,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 27.2727
+   },
+   {
+    "key": "https://openalex.org/S4210234514",
+    "key_display_name": "Heritage",
+    "count": 11,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 36.3636
+   },
+   {
+    "key": "https://openalex.org/S4387282417",
+    "key_display_name": "International Journal of Multidisciplinary Sciences and Arts",
+    "count": 11,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 27.2727
+   },
+   {
+    "key": "https://openalex.org/S5407052349",
+    "key_display_name": "International Journal of Research and Applied Innovations",
+    "count": 11,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407065930",
+    "key_display_name": "American Journal of Public Diplomacy and International Studies (2993-2157)",
+    "count": 11,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S187260366",
+    "key_display_name": "Journal of Modern Physics",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S196734849",
+    "key_display_name": "Scientific Reports",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 40.0
+   },
+   {
+    "key": "https://openalex.org/S2485537415",
+    "key_display_name": "IEEE Access",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 40.0
+   },
+   {
+    "key": "https://openalex.org/S2595931848",
+    "key_display_name": "Frontiers in Public Health",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 50.0
+   },
+   {
+    "key": "https://openalex.org/S2737005842",
+    "key_display_name": "Biomedicines",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 30.0
+   },
+   {
+    "key": "https://openalex.org/S2764809588",
+    "key_display_name": "Journal of Propulsion Technology",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 40.0
+   },
+   {
+    "key": "https://openalex.org/S2765070342",
+    "key_display_name": "Open Journal of Philosophy",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S4210202585",
+    "key_display_name": "Agriculture",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 30.0
+   },
+   {
+    "key": "https://openalex.org/S4210205874",
+    "key_display_name": "International Journal of Scientific Research in Civil Engineering",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 80.0
+   },
+   {
+    "key": "https://openalex.org/S4387997664",
+    "key_display_name": "Journal of Artificial Intelligence Machine Learning and Data Science",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5406981817",
+    "key_display_name": "Ижтимоий-гуманитар фанларнинг долзарб муаммолари / Актуальные проблемы социально-гуманитарных наук / Actual Problems of Humanities and Social Sciences",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407051899",
+    "key_display_name": "International Journal of Computer Technology and Electronics Communication",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407053888",
+    "key_display_name": "International Journal of Science Research and Technology",
+    "count": 10,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S100787194",
+    "key_display_name": "Phytotaxa",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S108911230",
+    "key_display_name": "Molecules",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 11.1111
+   },
+   {
+    "key": "https://openalex.org/S110785341",
+    "key_display_name": "Nutrients",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 44.4444
+   },
+   {
+    "key": "https://openalex.org/S134216166",
+    "key_display_name": "Water",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2736895435",
+    "key_display_name": "Children",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 55.5556
+   },
+   {
+    "key": "https://openalex.org/S2737939966",
+    "key_display_name": "Foods",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 22.2222
+   },
+   {
+    "key": "https://openalex.org/S2764474857",
+    "key_display_name": "International Journal of Scientific Research in Science Engineering and Technology",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2764743818",
+    "key_display_name": "Journal of Archaeological Science Reports",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 44.4444
+   },
+   {
+    "key": "https://openalex.org/S4210168464",
+    "key_display_name": "Social Sciences",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S4210231120",
+    "key_display_name": "Istoriya",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387278655",
+    "key_display_name": "Economics and education",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4394736608",
+    "key_display_name": "Ingeniería Química y Desarrollo",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4404663152",
+    "key_display_name": "American journal of social and humanitarian research.",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407000120",
+    "key_display_name": "International Journal of Technology Management and Humanities",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 11.1111
+   },
+   {
+    "key": "https://openalex.org/S5407000516",
+    "key_display_name": "International Journal of Humanities and Information Technology",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407043549",
+    "key_display_name": "Business Organizations and Society",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S71324801",
+    "key_display_name": "Forests",
+    "count": 9,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2596539584",
+    "key_display_name": "Frontiers in Marine Science",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 12.5
+   },
+   {
+    "key": "https://openalex.org/S2898418539",
+    "key_display_name": "International Journal of Innovation Studies",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 12.5
+   },
+   {
+    "key": "https://openalex.org/S4210187448",
+    "key_display_name": "International Journal of Computational and Experimental Science and Engineering",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210194648",
+    "key_display_name": "Open Access Research Journal of Multidisciplinary Studies",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 12.5
+   },
+   {
+    "key": "https://openalex.org/S43295729",
+    "key_display_name": "Remote Sensing",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 25.0
+   },
+   {
+    "key": "https://openalex.org/S4387280634",
+    "key_display_name": "Journal of Artificial Intelligence & Cloud Computing",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387281926",
+    "key_display_name": "Journal for Research in Applied Sciences and Biotechnology",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 37.5
+   },
+   {
+    "key": "https://openalex.org/S4387286662",
+    "key_display_name": "SWorldJournal",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407034460",
+    "key_display_name": "Economic Growth and Environment Sustainability",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 37.5
+   },
+   {
+    "key": "https://openalex.org/S7407055263",
+    "key_display_name": "Neliti",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407063665",
+    "key_display_name": "Horizon Journal of Humanity and Artificial Intelligence",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 12.5
+   },
+   {
+    "key": "https://openalex.org/S87202933",
+    "key_display_name": "Alternative Law Journal",
+    "count": 8,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 12.5
+   },
+   {
+    "key": "https://openalex.org/S2738486533",
+    "key_display_name": "International Journal of Multicultural and Multireligious Understanding",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2764369013",
+    "key_display_name": "Asia Pacific journal of marketing and management review",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2764449849",
+    "key_display_name": "Dentistry Journal",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 28.5714
+   },
+   {
+    "key": "https://openalex.org/S2764580047",
+    "key_display_name": "Journal of Applied Mathematics and Physics",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S29676049",
+    "key_display_name": "Learned Publishing",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 28.5714
+   },
+   {
+    "key": "https://openalex.org/S4210173132",
+    "key_display_name": "Axioms",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 14.2857
+   },
+   {
+    "key": "https://openalex.org/S4210175354",
+    "key_display_name": "American Journal of Economics and Business Management",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210193686",
+    "key_display_name": "Gyanshauryam International Scientific Refereed Research Journal",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 100.0
+   },
+   {
+    "key": "https://openalex.org/S4210193723",
+    "key_display_name": "Genealogy",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210195483",
+    "key_display_name": "Finance & Accounting Research Journal",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 71.4286
+   },
+   {
+    "key": "https://openalex.org/S4210212157",
+    "key_display_name": "Frontiers in Sustainable Food Systems",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 71.4286
+   },
+   {
+    "key": "https://openalex.org/S4210218169",
+    "key_display_name": "Australian Journal of Human Rights",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210220424",
+    "key_display_name": "Društvene i humanističke studije",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4306514080",
+    "key_display_name": "International Journal on Integrated Education",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387282162",
+    "key_display_name": "ESP Journal of Engineering & Technology Advancements",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387284462",
+    "key_display_name": "Journal of Research in Social Science and Humanities",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4393918958",
+    "key_display_name": "European journal of applied sciences",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4404664332",
+    "key_display_name": "Corporate Sustainable Management Journal (CSMJ)",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 57.1429
+   },
+   {
+    "key": "https://openalex.org/S5407010487",
+    "key_display_name": "ESP International Journal of Advancements in Computational Technology",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407030505",
+    "key_display_name": "SOCIO ECONOMY AND POLICY STUDIES",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407054643",
+    "key_display_name": "American International Journal of Computer Science and Technology",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 14.2857
+   },
+   {
+    "key": "https://openalex.org/S7407065440",
+    "key_display_name": "International journal of economic perspectives",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407065899",
+    "key_display_name": "Spectrum Journal of Innovation, Reforms and Development",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407066000",
+    "key_display_name": "American Journal of Research in Humanities and Social Sciences",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S79054089",
+    "key_display_name": "BMJ Open",
+    "count": 7,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S1038286569",
+    "key_display_name": "Check List",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S123288148",
+    "key_display_name": "Polymers",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S153489431",
+    "key_display_name": "Biology",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S173884034",
+    "key_display_name": "Oryx",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 16.6667
+   },
+   {
+    "key": "https://openalex.org/S2484704948",
+    "key_display_name": "Frontiers in Microbiology",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S2737241975",
+    "key_display_name": "Horticulturae",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 16.6667
+   },
+   {
+    "key": "https://openalex.org/S2737336974",
+    "key_display_name": "Minerals",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2764638019",
+    "key_display_name": "Biomedical Journal of Scientific & Technical Research",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210179121",
+    "key_display_name": "Bioengineering",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 50.0
+   },
+   {
+    "key": "https://openalex.org/S4210201879",
+    "key_display_name": "Processes",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210207214",
+    "key_display_name": "International Journal For Multidisciplinary Research",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210209791",
+    "key_display_name": "INFORMATION MANAGEMENT AND COMPUTER SCIENCE",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210214753",
+    "key_display_name": "International Journal of Computer Science and Engineering",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210224342",
+    "key_display_name": "International Journal of Advanced Economics",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 50.0
+   },
+   {
+    "key": "https://openalex.org/S4210226234",
+    "key_display_name": "Vaccines",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 16.6667
+   },
+   {
+    "key": "https://openalex.org/S4210235203",
+    "key_display_name": "International Journal of Computer Engineering in Research Trends",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S4210239011",
+    "key_display_name": "World Journal of Advanced Engineering Technology and Sciences",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387278899",
+    "key_display_name": "International Journal of Advance Scientific Research",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387279700",
+    "key_display_name": "American Journal Of Social Sciences And Humanity Research",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387280294",
+    "key_display_name": "International Journal of Economics and Innovative Technologies",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4387287039",
+    "key_display_name": "Eurasian Journal of Academic Research",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 16.6667
+   },
+   {
+    "key": "https://openalex.org/S5407027522",
+    "key_display_name": "Transactions on Engineering and Computing Sciences",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S5407047560",
+    "key_display_name": "International Journal of Multidisciplinary Evolutionary Research",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S7407059073",
+    "key_display_name": "Central Asian Journal of Social Sciences and History",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407065805",
+    "key_display_name": "Miasto Przyszłości",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 16.6667
+   },
+   {
+    "key": "https://openalex.org/S7407065825",
+    "key_display_name": "American Journal of Language, Literacy and Learning in STEM Education (2993-2769)",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407065865",
+    "key_display_name": "American Journal of Interdisciplinary Research and Development",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407065983",
+    "key_display_name": "JOURNAL OF SCIENCE, RESEARCH AND TEACHING",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407066088",
+    "key_display_name": "The Peerian Journal",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S7407075472",
+    "key_display_name": "Well Testing Journal",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S86852077",
+    "key_display_name": "The Science of The Total Environment",
+    "count": 6,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 33.3333
+   },
+   {
+    "key": "https://openalex.org/S1008817457",
+    "key_display_name": "Medicina",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 40.0
+   },
+   {
+    "key": "https://openalex.org/S12898181",
+    "key_display_name": "BMC Health Services Research",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S13144211",
+    "key_display_name": "Expert Systems with Applications",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 60.0
+   },
+   {
+    "key": "https://openalex.org/S173463841",
+    "key_display_name": "Journal of Dental Sciences",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S1824407",
+    "key_display_name": "Autism",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 60.0
+   },
+   {
+    "key": "https://openalex.org/S190629608",
+    "key_display_name": "Algorithms",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2493613807",
+    "key_display_name": "Frontiers in Plant Science",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2594976040",
+    "key_display_name": "Frontiers in Veterinary Science",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S2596068225",
+    "key_display_name": "Frontiers in Sociology",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S2737296559",
+    "key_display_name": "Economies",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 80.0
+   },
+   {
+    "key": "https://openalex.org/S2737379694",
+    "key_display_name": "Veterinary Sciences",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S2738950867",
+    "key_display_name": "Cureus",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2738977497",
+    "key_display_name": "Agronomy",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S2764360368",
+    "key_display_name": "International Journal of Intelligent Systems and Applications in Engineering",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 60.0
+   },
+   {
+    "key": "https://openalex.org/S2764480288",
+    "key_display_name": "Journal of Namibian Studies History Politics Culture",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S2764857185",
+    "key_display_name": "International Journal of Computer Trends and Technology",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210180255",
+    "key_display_name": "Frontiers in Sports and Active Living",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 40.0
+   },
+   {
+    "key": "https://openalex.org/S4210191137",
+    "key_display_name": "Buildings",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210195272",
+    "key_display_name": "International Medical Science Research Journal",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S4210196485",
+    "key_display_name": "Crystals",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210196802",
+    "key_display_name": "Materials and Corrosion Engineering Management",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210200519",
+    "key_display_name": "Papéis Avulsos de Zoologia",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210202905",
+    "key_display_name": "Electronics",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S4210209413",
+    "key_display_name": "GSC Advanced Research and Reviews",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 40.0
+   },
+   {
+    "key": "https://openalex.org/S4210222090",
+    "key_display_name": "Microorganisms",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S4210227612",
+    "key_display_name": "Asian Journal of Basic Science & Research",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210228911",
+    "key_display_name": "Voice of the Publisher",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   },
+   {
+    "key": "https://openalex.org/S4210229736",
+    "key_display_name": "Fishes",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 20.0
+   },
+   {
+    "key": "https://openalex.org/S4210231481",
+    "key_display_name": "Geosciences",
+    "count": 5,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 0.0
+   }
+  ],
+  "results": []
+ }
+}
