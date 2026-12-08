@@ -31,5 +31,5 @@ E7. e1_independent_2026 per 1,000 of e1_university_2026
   2026        30886     4829234      6.396
   D3, first part, holds if the 2026 rate is between 5 and 9: True (6.396)
   D3, second part, holds if it is under 10: True
-  2025: crowding 0.00297, pay factor under a fixed budget 0.9970; the entrants' output would have to grow 45 to 118 times to use up the margin
-  2026: crowding 0.00640, pay factor under a fixed budget 0.9936; the entrants' output would have to grow 21 to 55 times to use up the margin
+  2025: independent over university 0.00297, pay factor under a fixed budget 0.9970; the entrants' output would have to grow 45 to 118 times to use up the margin
+  2026: independent over university 0.00640, pay factor under a fixed budget 0.9936; the entrants' output would have to grow 21 to 55 times to use up the margin
