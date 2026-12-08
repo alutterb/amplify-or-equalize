@@ -327,6 +327,7 @@ Checked 2026-12-08. Read in full.
 - "there is evidence that the use of AI tools has enabled Principal Investigators to submit more than 40 distinct applications in a single application submission round"
 - "NIH will only accept six new, renewal, resubmission, or revision applications from an individual Principal Investigator/Program Director or Multiple Principal Investigator for all council rounds in a calendar year."
 - "The percentage of applications from Principal Investigators submitting an average of more than six applications per year is relatively low"
+- The reason given: "the rapid submission of large numbers of research applications from a single Principal Investigator may unfairly strain NIH’s application review processes"
 - Used for: a funder with a set budget meeting AI-written applications and answering with a cap on applications per person.
 
 ### [LLMFunding26]

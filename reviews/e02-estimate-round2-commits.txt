@@ -1,0 +1,29 @@
+5f8dbfc  2026-12-08 04:46 UTC  Initial commit
+26b8a9c  2026-12-08 13:29 UTC  feat: add the amplify-or-equalize write-up with its Lean model, OpenAlex analysis and review loop (#1)
+99f18c1  2026-12-08 14:22 UTC  docs: apply the author's decisions on title, forecasts and counterexample page (#2)
+58c6ff9  2026-12-08 17:35 UTC  Economics round: predictions written before any search, data query or proof
+82a1752  2026-12-08 18:26 UTC  Economics round: pay and training theorems in Lean
+446573a  2026-12-08 18:26 UTC  Economics round: the searches run and the sources read
+99d4e4e  2026-12-08 18:26 UTC  Economics round: reviewer instructions for this round's chunks and write-up
+493fa37  2026-12-08 18:26 UTC  Economics round: the plan, as sent to review round 1
+2656bd9  2026-12-08 18:32 UTC  Economics round: analysis plan, committed before any analysis code or new query
+4d88510  2026-12-08 18:35 UTC  Economics round: analysis code and input table, before any run; two lemmas the plan's review asked for
+d12e6de  2026-12-08 18:38 UTC  Economics round: review of the plan, round 1 (84)
+c4a0ab8  2026-12-08 18:38 UTC  Economics round: the riskiest step, run after the analysis plan
+fe9ddd9  2026-12-08 18:38 UTC  Economics round: the plan revised after review round 1, with the riskiest step's result
+edb3b7b  2026-12-08 18:44 UTC  Economics round: the plan passed review round 2 (94); its three qualifications applied
+ae345bf  2026-12-08 18:44 UTC  Milestone: the economics round's plan passed review in its second round (94)
+644c6db  2026-12-08 18:45 UTC  Economics round: second amendment of the analysis plan, before its three look-ups are run
+d6cccfe  2026-12-08 18:47 UTC  Economics round: the replication notebook, its figure and the amendment's three look-ups
+1e5aac9  2026-12-08 18:47 UTC  Economics round: the held-out read added to loop/review.sh
+f08f978  2026-12-08 18:55 UTC  Economics round: Lean lemmas for the sections still to be written
+dca11d6  2026-12-08 18:56 UTC  Economics round: chunk e01 (what a lead is worth) as sent to review round 1
+85e8739  2026-12-08 19:04 UTC  Economics round: third amendment of the analysis plan, before its two checks are run
+aff032c  2026-12-08 19:05 UTC  Economics round: the two checks of the third amendment, the worked example's months by step, and one lemma
+65d114b  2026-12-08 19:05 UTC  Economics round: chunk e01 (what a lead is worth) passed review round 1 (93); its four qualifications and two optional points applied
+d1456c9  2026-12-08 19:05 UTC  Milestone: chunk e01 (what a lead is worth) passed review in its first round (93)
+1ad0e4c  2026-12-08 19:06 UTC  Economics round: chunk e02 (what the premium can absorb) as sent to review round 1
+4e4b97c  2026-12-08 19:18 UTC  Economics round: fourth amendment of the analysis plan (the newcomer's side), before its check is run
+ec17138  2026-12-08 19:20 UTC  Economics round: review of chunk e02, round 1 (85)
+1a8573d  2026-12-08 19:20 UTC  Economics round: the newcomer's side, one theorem and the check of the fourth amendment
+5e58116  2026-12-08 19:21 UTC  Economics round: chunk e02 revised after round 1, as sent to review round 2
