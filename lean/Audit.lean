@@ -59,6 +59,7 @@ open AmplifyOrEqualize
 
 -- When the lead widens and when it narrows.
 #print axioms lead_widens_iff
+#print axioms lead_widens_iff_share
 #print axioms lead_narrows_iff
 #print axioms lead_same_iff
 #print axioms lead_widens_iff_of_machine_time

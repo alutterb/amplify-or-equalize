@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "title": "Plan accepted",
-  "summary": "The plan splits research into the steps an AI takes over and the steps it leaves to people. In a model where step times add up, a computer-checked proof shows that with the same AI for everyone, who is ahead no longer depends on how fast each person was on the AI's steps; a first count finds papers by self-described independent researchers rising since 2015, with no speed-up after 2022.",
-  "chunk": "chunks/00-plan.md",
-  "review": "reviews/00-plan-round2.md",
-  "rounds": 2
+  "title": "The model: the lead moves to the steps left",
+  "summary": "A computer-checked model, in which the times of the steps add up, splits a piece of research into the steps an AI takes over and the steps it leaves. When everyone has the same AI and it takes no time, an expert's lead over a newcomer (how many times more the expert produces) becomes the lead on the steps left, so the same AI narrows the lead for one pair of people and widens it for another.",
+  "chunk": "chunks/01-model.md",
+  "review": "reviews/01-model-round1.md",
+  "rounds": 1
 }

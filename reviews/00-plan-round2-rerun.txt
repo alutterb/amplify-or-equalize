@@ -1,16 +1,87 @@
 Rerun after the qualification of review round 2 was applied to chunks/00-plan.md.
+Written twice. In the first copy the anchors step could not find the Lean toolchain, so this
+copy replaces it. By then one theorem (lead_widens_iff_share) had been added to the Lean
+project for chunk 01, so the audit counts 116 declarations where the plan's review saw 115.
 
 ## lake build
-info: Audit.lean:46:0: axiom audit: 115 declarations checked, all depend only on [propext, Classical.choice, Quot.sound]
+info: Audit.lean:46:0: axiom audit: 116 declarations checked, all depend only on [propext, Classical.choice, Quot.sound]
 Build completed successfully (18259 jobs).
 
 ## quote check
 checked 17 passages, 0 not found, 2 too short to check
 
-## anchors
 ## Lean names cited in chunks/00-plan.md
 
-loop/anchors.sh: line 26: lake: command not found
+===== collective_outproduces_iff
+@collective_outproduces_iff : ∀ {m : ℝ},
+  0 ≤ m → ∀ (x y : Person) (N : ℝ), 1 / Person.timeAfter m x < N * (1 / Person.timeAfter m y) ↔ leadAfter m x y < N
+===== door_opens_and_lead_widens
+door_opens_and_lead_widens : ∃ x y z B,
+  contributesBefore B x ∧
+    contributesBefore B y ∧ ¬contributesBefore B z ∧ contributesAfter B 0 z ∧ leadBefore x y < leadAfter 0 x y
+===== entry_ignores_taken
+@entry_ignores_taken : ∀ {B m : ℝ} {p q : Person}, p.left = q.left → (contributesAfter B m p ↔ contributesAfter B m q)
+===== example_numbers
+example_numbers : contributesBefore 24 exampleExpert ∧
+  ¬contributesBefore 24 exampleNewcomer ∧
+    contributesAfter 24 0 exampleNewcomer ∧
+      leadBefore exampleExpert exampleNewcomer = 129 / 8 ∧
+        leadAfter 0 exampleExpert exampleNewcomer = 9 / 2 ∧
+          gapBefore exampleExpert exampleNewcomer = 121 / 1032 ∧ gapAfter 0 exampleExpert exampleNewcomer = 7 / 18
+===== gap_widens_of_taken_eq
+@gap_widens_of_taken_eq : ∀ {m : ℝ},
+  0 ≤ m → ∀ {x y : Person}, x.taken = y.taken → x.left < y.left → m < x.taken → gapBefore x y < gapAfter m x y
+===== gap_widens_while_lead_narrows
+gap_widens_while_lead_narrows : ∃ x y, leadAfter 0 x y < leadBefore x y ∧ gapBefore x y < gapAfter 0 x y
+===== leadAfter_eq_one_of_left_eq
+@leadAfter_eq_one_of_left_eq : ∀ {m : ℝ}, 0 ≤ m → ∀ {x y : Person}, x.left = y.left → leadAfter m x y = 1
+===== leadAfter_eq_weighted
+@leadAfter_eq_weighted : ∀ {m : ℝ},
+  0 ≤ m →
+    ∀ (x y : Person), leadAfter m x y = m / Person.timeAfter m x * 1 + x.left / Person.timeAfter m x * leadLeft x y
+===== leadAfter_zero
+leadAfter_zero : ∀ (x y : Person), leadAfter 0 x y = leadLeft x y
+===== leadBefore_eq_weighted
+leadBefore_eq_weighted : ∀ (x y : Person),
+  leadBefore x y = x.taken / x.timeBefore * leadTaken x y + x.left / x.timeBefore * leadLeft x y
+===== lead_narrows_gap_widens_door_opens
+lead_narrows_gap_widens_door_opens : ∃ x y B,
+  contributesBefore B x ∧
+    ¬contributesBefore B y ∧ contributesAfter B 0 y ∧ leadAfter 0 x y < leadBefore x y ∧ gapBefore x y < gapAfter 0 x y
+===== lead_narrows_iff
+lead_narrows_iff : ∀ (x y : Person), leadAfter 0 x y < leadBefore x y ↔ leadLeft x y < leadTaken x y
+===== lead_widens_iff
+lead_widens_iff : ∀ (x y : Person), leadBefore x y < leadAfter 0 x y ↔ leadTaken x y < leadLeft x y
+===== lead_widens_iff_of_machine_time
+@lead_widens_iff_of_machine_time : ∀ {m : ℝ},
+  0 ≤ m →
+    ∀ (x y : Person),
+      leadBefore x y < leadAfter m x y ↔ m * (y.timeBefore - x.timeBefore) < y.left * x.taken - y.taken * x.left
+===== lead_widens_of_less_machine_time
+@lead_widens_of_less_machine_time : ∀ {m m' : ℝ},
+  0 ≤ m' →
+    m' ≤ m →
+      ∀ (x y : Person),
+        x.timeBefore ≤ y.timeBefore → leadBefore x y < leadAfter m x y → leadBefore x y < leadAfter m' x y
+===== lead_widens_of_taken_eq
+@lead_widens_of_taken_eq : ∀ {m : ℝ},
+  0 ≤ m → ∀ {x y : Person}, x.taken = y.taken → x.left < y.left → m < x.taken → leadBefore x y < leadAfter m x y
+===== machine_time_can_reverse
+machine_time_can_reverse : ∃ x y m,
+  0 ≤ m ∧ leadTaken x y < leadLeft x y ∧ leadAfter m x y < leadBefore x y ∧ leadBefore x y < leadAfter 0 x y
+===== not_contributesAfter_of_left_gt
+@not_contributesAfter_of_left_gt : ∀ {B m : ℝ}, 0 ≤ m → ∀ {p : Person}, B < p.left → ¬contributesAfter B m p
+===== product_criterion_fails
+product_criterion_fails : ∃ qx qy lx ly f,
+  0 < qy ∧ qy ≤ qx ∧ 0 < lx ∧ 0 < ly ∧ qx / qy < lx / ly ∧ max qx f * lx / (max qy f * ly) < qx * lx / (qy * ly)
+===== quality_ratio_can_widen
+quality_ratio_can_widen : ∃ qx qy lx ly f,
+  0 < qx ∧ qx < qy ∧ 0 < lx ∧ 0 < ly ∧ 1 < qx * lx / (qy * ly) ∧ qx * lx / (qy * ly) < max qx f * lx / (max qy f * ly)
+===== quality_ratio_never_widens
+@quality_ratio_never_widens : ∀ {qx qy lx ly f : ℝ},
+  0 < qy → qy ≤ qx → 0 < lx → 0 < ly → max qx f * lx / (max qy f * ly) ≤ qx * lx / (qy * ly)
+===== unequal_access_makes_a_lead
+@unequal_access_makes_a_lead : ∀ {mx my : ℝ}, 0 ≤ mx → mx < my → ∀ (p : Person), 1 < leadAfterAccess mx my p p
 
 ## Ledger entries for the source keys cited in chunks/00-plan.md
 

@@ -26,7 +26,8 @@ The results.
   (`leadAfter_zero`).
 * So with free machine time the lead widens exactly when the lead on the steps left is larger
   than the lead on the steps taken (`lead_widens_iff`), and narrows exactly when it is smaller
-  (`lead_narrows_iff`). With machine time `m` the exact condition is
+  (`lead_narrows_iff`). In shares of time: it widens exactly when `x` was spending the larger
+  share of their time on the steps taken (`lead_widens_iff_share`). With machine time `m` the exact condition is
   `lead_widens_iff_of_machine_time`.
 * If the two need the same time on the steps left, the lead with the AI is 1
   (`leadAfter_eq_one_of_left_eq`).
@@ -174,6 +175,20 @@ theorem lead_widens_iff (x y : Person) :
   rw [lead_widens_iff_of_machine_time le_rfl]
   unfold leadTaken leadLeft
   rw [div_lt_div_iff₀ x.taken_pos x.left_pos]
+  constructor <;> intro h <;> nlinarith
+
+/-- The same condition in shares of time. The lead of `x` over `y` widens exactly when `x` was
+spending a larger share of their time on the steps the AI takes than `y` was. -/
+theorem lead_widens_iff_share (x y : Person) :
+    leadBefore x y < leadAfter 0 x y ↔ y.taken / y.timeBefore < x.taken / x.timeBefore := by
+  rw [lead_widens_iff]
+  have hx := x.taken_pos
+  have hxl := x.left_pos
+  have hTx := x.timeBefore_pos
+  have hTy := y.timeBefore_pos
+  unfold leadTaken leadLeft
+  rw [div_lt_div_iff₀ hx hxl, div_lt_div_iff₀ hTy hTx]
+  unfold Person.timeBefore
   constructor <;> intro h <;> nlinarith
 
 /-- With free machine time, the lead narrows exactly when the lead on the steps left is smaller
