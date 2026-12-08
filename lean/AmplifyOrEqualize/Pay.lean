@@ -33,6 +33,8 @@ The results.
 * Under a fixed budget the factor is `1 / (1 + N / E / leadAfter)` when the newcomers come in
   (`fixed_budget_door`), and `(1 + N / E / leadBefore) / (1 + N / E / leadAfter)` when they
   were already in (`fixed_budget_both_in`).
+* When results get cheaper the buyers spend more exactly when `ε > 1` and less exactly when
+  `ε < 1` (`spending_rises_iff`, `spending_falls_iff`).
 
 `PayExamples.lean` puts the write-up's two pairs through these theorems and shows that the
 direction of the lead does not fix the direction of pay. `Training.lean` asks whether the
@@ -411,5 +413,44 @@ theorem room_gt_one_iff {g ε : ℝ} (hg : 1 < g) : 1 < g ^ (ε - 1) ↔ 1 < ε 
   · rintro (⟨-, h⟩ | ⟨h, -⟩) <;> linarith
   · intro h
     exact Or.inl ⟨hg, by linarith⟩
+
+/-! ### What the buyers spend -/
+
+/-- What the buyers spend at price `p`: the price times the `A * p ^ (-ε)` results they want. -/
+noncomputable def spending (A ε p : ℝ) : ℝ := p * (A * p ^ (-ε))
+
+theorem spending_eq {A ε p : ℝ} (hp : 0 < p) : spending A ε p = A * p ^ (1 - ε) := by
+  unfold spending
+  rw [sub_eq_add_neg, Real.rpow_add hp, Real.rpow_one]
+  ring
+
+/-- When results get cheaper, from `p` to `p'`, the buyers spend more exactly when demand is
+elastic, `ε > 1`. -/
+theorem spending_rises_iff {A ε p p' : ℝ} (hA : 0 < A) (hp' : 0 < p') (h : p' < p) :
+    spending A ε p < spending A ε p' ↔ 1 < ε := by
+  rw [spending_eq (hp'.trans h), spending_eq hp']
+  constructor
+  · intro hlt
+    by_contra hε
+    have h1 : p' ^ (1 - ε) ≤ p ^ (1 - ε) :=
+      Real.rpow_le_rpow hp'.le h.le (by linarith [not_lt.mp hε])
+    have h2 := mul_le_mul_of_nonneg_left h1 hA.le
+    linarith
+  · intro hε
+    exact mul_lt_mul_of_pos_left (Real.rpow_lt_rpow_of_neg hp' h (by linarith)) hA
+
+/-- And they spend less exactly when demand is inelastic, `ε < 1`. -/
+theorem spending_falls_iff {A ε p p' : ℝ} (hA : 0 < A) (hp' : 0 < p') (h : p' < p) :
+    spending A ε p' < spending A ε p ↔ ε < 1 := by
+  rw [spending_eq (hp'.trans h), spending_eq hp']
+  constructor
+  · intro hlt
+    by_contra hε
+    have h1 : p ^ (1 - ε) ≤ p' ^ (1 - ε) :=
+      Real.rpow_le_rpow_of_nonpos hp' h.le (by linarith [not_lt.mp hε])
+    have h2 := mul_le_mul_of_nonneg_left h1 hA.le
+    linarith
+  · intro hε
+    exact mul_lt_mul_of_pos_left (Real.rpow_lt_rpow hp'.le h (by linarith)) hA
 
 end AmplifyOrEqualize
