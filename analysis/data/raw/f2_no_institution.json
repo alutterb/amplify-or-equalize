@@ -1,0 +1,164 @@
+{
+ "name": "f2_no_institution",
+ "oql": "get the count of articles where institution is unknown by year from 2015–2025",
+ "fetched": "2026-12-08T05:33:06Z",
+ "credits_used_today": "1",
+ "credits_remaining_today": "821",
+ "response": {
+  "meta": {
+   "count": 21296529,
+   "db_response_time_ms": 391,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 11,
+   "rows_count": 11,
+   "more_groups": false,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "year",
+     "column_id": "publication_year",
+     "kind": "column",
+     "has_ids": false,
+     "key_order": "year"
+    }
+   ],
+   "es_calls": 1,
+   "elapsed_ms": 406,
+   "steps": [
+    {
+     "step": "calculating the groups",
+     "at_ms": 1
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 405
+    }
+   ],
+   "cost": {
+    "credits": 1,
+    "usd": 0.0001,
+    "steps": [
+     {
+      "what": "the starting set",
+      "credits": 1
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count of articles where institution is unknown by year from 2015–2025",
+    "x_new_oql": "get the count of articles where institution is unknown by year from 2015–2025",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "authorships.institutions.lineage",
+       "value": null
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2015,
+       "operator": ">="
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2025,
+       "operator": "<="
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "publication_year"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      }
+     ]
+    },
+    "url": null,
+    "order": "oldest first",
+    "order_default": true
+   },
+   "cost_usd": 0.0001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 21296529
+   }
+  },
+  "group_by": [
+   {
+    "key": "2015",
+    "key_display_name": "2015",
+    "count": 2826505
+   },
+   {
+    "key": "2016",
+    "key_display_name": "2016",
+    "count": 2713574
+   },
+   {
+    "key": "2017",
+    "key_display_name": "2017",
+    "count": 2313221
+   },
+   {
+    "key": "2018",
+    "key_display_name": "2018",
+    "count": 2131815
+   },
+   {
+    "key": "2019",
+    "key_display_name": "2019",
+    "count": 2148939
+   },
+   {
+    "key": "2020",
+    "key_display_name": "2020",
+    "count": 2027245
+   },
+   {
+    "key": "2021",
+    "key_display_name": "2021",
+    "count": 1548617
+   },
+   {
+    "key": "2022",
+    "key_display_name": "2022",
+    "count": 1104556
+   },
+   {
+    "key": "2023",
+    "key_display_name": "2023",
+    "count": 1271429
+   },
+   {
+    "key": "2024",
+    "key_display_name": "2024",
+    "count": 1372161
+   },
+   {
+    "key": "2025",
+    "key_display_name": "2025",
+    "count": 1838467
+   }
+  ],
+  "results": []
+ }
+}

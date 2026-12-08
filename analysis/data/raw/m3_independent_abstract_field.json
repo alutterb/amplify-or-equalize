@@ -1,0 +1,1804 @@
+{
+ "name": "m3_independent_abstract_field",
+ "oql": "get the count of articles where raw affiliation has \"independent researcher\" and it has an abstract by year from 2015–2025 and field",
+ "fetched": "2026-12-08T05:30:24Z",
+ "credits_used_today": "10",
+ "credits_remaining_today": "895",
+ "response": {
+  "meta": {
+   "count": 48432,
+   "db_response_time_ms": 21,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 11,
+   "rows_count": 280,
+   "more_groups": false,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "year",
+     "column_id": "publication_year",
+     "kind": "column",
+     "has_ids": false,
+     "key_order": "year"
+    },
+    {
+     "oql": "field",
+     "column_id": "primary_topic.field.id",
+     "kind": "column",
+     "has_ids": true,
+     "key_order": "id"
+    }
+   ],
+   "es_calls": 2,
+   "elapsed_ms": 75,
+   "steps": [
+    {
+     "step": "counting the groups",
+     "at_ms": 0
+    },
+    {
+     "step": "calculating the groups",
+     "at_ms": 17
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 47
+    }
+   ],
+   "cost": {
+    "credits": 10,
+    "usd": 0.001,
+    "steps": [
+     {
+      "what": "the starting set (a search)",
+      "credits": 10
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count of articles where raw affiliation has \"independent researcher\" and it has an abstract by year from 2015–2025 and field",
+    "x_new_oql": "get the count of articles where raw affiliation has \"independent researcher\" and it has an abstract by year from 2015–2025 and field",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "raw_affiliation_strings.search.exact",
+       "value": "\"independent researcher\"",
+       "operator": "has"
+      },
+      {
+       "column_id": "has_abstract",
+       "value": true
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2015,
+       "operator": ">="
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2025,
+       "operator": "<="
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "publication_year"
+      },
+      {
+       "column_id": "primary_topic.field.id"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      }
+     ]
+    },
+    "url": null,
+    "order": "oldest first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 48432
+   },
+   "splits": [
+    {
+     "groups": [
+      {
+       "key": "2015",
+       "key_display_name": "2015",
+       "count": 611
+      },
+      {
+       "key": "2016",
+       "key_display_name": "2016",
+       "count": 808
+      },
+      {
+       "key": "2017",
+       "key_display_name": "2017",
+       "count": 1108
+      },
+      {
+       "key": "2018",
+       "key_display_name": "2018",
+       "count": 1489
+      },
+      {
+       "key": "2019",
+       "key_display_name": "2019",
+       "count": 1958
+      },
+      {
+       "key": "2020",
+       "key_display_name": "2020",
+       "count": 2870
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 4303
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 5212
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 6825
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 9583
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 13665
+      }
+     ],
+     "more_groups": false,
+     "groups_count": 11
+    },
+    {
+     "groups": [
+      {
+       "key": "https://openalex.org/fields/33",
+       "key_display_name": "Social Sciences",
+       "count": 10643
+      },
+      {
+       "key": "https://openalex.org/fields/12",
+       "key_display_name": "Arts and Humanities",
+       "count": 5473
+      },
+      {
+       "key": "https://openalex.org/fields/17",
+       "key_display_name": "Computer Science",
+       "count": 5038
+      },
+      {
+       "key": "https://openalex.org/fields/27",
+       "key_display_name": "Medicine",
+       "count": 4428
+      },
+      {
+       "key": "https://openalex.org/fields/14",
+       "key_display_name": "Business, Management and Accounting",
+       "count": 3674
+      },
+      {
+       "key": "https://openalex.org/fields/11",
+       "key_display_name": "Agricultural and Biological Sciences",
+       "count": 2278
+      },
+      {
+       "key": "https://openalex.org/fields/22",
+       "key_display_name": "Engineering",
+       "count": 2201
+      },
+      {
+       "key": "https://openalex.org/fields/23",
+       "key_display_name": "Environmental Science",
+       "count": 2174
+      },
+      {
+       "key": "https://openalex.org/fields/20",
+       "key_display_name": "Economics, Econometrics and Finance",
+       "count": 2094
+      },
+      {
+       "key": "https://openalex.org/fields/31",
+       "key_display_name": "Physics and Astronomy",
+       "count": 1911
+      },
+      {
+       "key": "https://openalex.org/fields/32",
+       "key_display_name": "Psychology",
+       "count": 1810
+      },
+      {
+       "key": "https://openalex.org/fields/13",
+       "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+       "count": 973
+      },
+      {
+       "key": "https://openalex.org/fields/26",
+       "key_display_name": "Mathematics",
+       "count": 955
+      },
+      {
+       "key": "https://openalex.org/fields/18",
+       "key_display_name": "Decision Sciences",
+       "count": 870
+      },
+      {
+       "key": "https://openalex.org/fields/19",
+       "key_display_name": "Earth and Planetary Sciences",
+       "count": 845
+      },
+      {
+       "key": "https://openalex.org/fields/36",
+       "key_display_name": "Health Professions",
+       "count": 678
+      },
+      {
+       "key": "https://openalex.org/fields/35",
+       "key_display_name": "Dentistry",
+       "count": 449
+      },
+      {
+       "key": "https://openalex.org/fields/28",
+       "key_display_name": "Neuroscience",
+       "count": 389
+      },
+      {
+       "key": "https://openalex.org/fields/21",
+       "key_display_name": "Energy",
+       "count": 355
+      },
+      {
+       "key": "https://openalex.org/fields/25",
+       "key_display_name": "Materials Science",
+       "count": 279
+      },
+      {
+       "key": "https://openalex.org/fields/29",
+       "key_display_name": "Nursing",
+       "count": 248
+      },
+      {
+       "key": "https://openalex.org/fields/24",
+       "key_display_name": "Immunology and Microbiology",
+       "count": 207
+      },
+      {
+       "key": "https://openalex.org/fields/16",
+       "key_display_name": "Chemistry",
+       "count": 154
+      },
+      {
+       "key": "https://openalex.org/fields/30",
+       "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+       "count": 133
+      },
+      {
+       "key": "https://openalex.org/fields/15",
+       "key_display_name": "Chemical Engineering",
+       "count": 91
+      },
+      {
+       "key": "https://openalex.org/fields/34",
+       "key_display_name": "Veterinary",
+       "count": 75
+      }
+     ],
+     "more_groups": false,
+     "groups_count": 26
+    }
+   ]
+  },
+  "group_by": [
+   {
+    "key": "2015",
+    "key_display_name": "2015",
+    "count": 611,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 205
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 141
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 41
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 32
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 31
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 26
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 22
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 22
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 16
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 15
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 11
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 10
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 10
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 8
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 4
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 4
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 3
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 3
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 2
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 1
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 1
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 1
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 1
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "key": "2016",
+    "key_display_name": "2016",
+    "count": 808,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 262
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 153
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 62
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 62
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 42
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 37
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 36
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 34
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 20
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 16
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 16
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 15
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 14
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 9
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 8
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 6
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 4
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 3
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 3
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 2
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 2
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 1
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "key": "2017",
+    "key_display_name": "2017",
+    "count": 1108,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 320
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 176
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 106
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 69
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 67
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 48
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 46
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 41
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 35
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 33
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 28
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 26
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 24
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 20
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 17
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 9
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 9
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 7
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 5
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 5
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 4
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 4
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 3
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 3
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "key": "2018",
+    "key_display_name": "2018",
+    "count": 1489,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 428
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 265
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 155
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 70
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 63
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 62
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 57
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 56
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 55
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 47
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 44
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 35
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 23
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 23
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 21
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 18
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 14
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 10
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 10
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 8
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 7
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 5
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 5
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 3
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 3
+     },
+     {
+      "key": "https://openalex.org/fields/34",
+      "key_display_name": "Veterinary",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "key": "2019",
+    "key_display_name": "2019",
+    "count": 1958,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 483
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 334
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 184
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 107
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 104
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 103
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 90
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 90
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 87
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 81
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 58
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 54
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 32
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 25
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 23
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 20
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 16
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 12
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 12
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 9
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 8
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 8
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 6
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 4
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 4
+     },
+     {
+      "key": "https://openalex.org/fields/34",
+      "key_display_name": "Veterinary",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "key": "2020",
+    "key_display_name": "2020",
+    "count": 2870,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 719
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 406
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 319
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 192
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 159
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 150
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 132
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 132
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 121
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 108
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 83
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 51
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 48
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 46
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 42
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 37
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 34
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 14
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 14
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 13
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 13
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 11
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 9
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 9
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 4
+     },
+     {
+      "key": "https://openalex.org/fields/34",
+      "key_display_name": "Veterinary",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "key": "2021",
+    "key_display_name": "2021",
+    "count": 4303,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 1059
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 514
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 410
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 303
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 286
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 247
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 235
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 195
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 192
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 155
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 96
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 87
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 76
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 72
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 69
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 64
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 60
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 34
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 31
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 24
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 22
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 20
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 18
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 14
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 12
+     },
+     {
+      "key": "https://openalex.org/fields/34",
+      "key_display_name": "Veterinary",
+      "count": 8
+     }
+    ]
+   },
+   {
+    "key": "2022",
+    "key_display_name": "2022",
+    "count": 5212,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 1118
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 563
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 522
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 473
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 402
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 306
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 272
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 227
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 211
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 200
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 138
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 112
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 103
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 99
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 91
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 72
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 72
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 43
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 39
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 36
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 32
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 27
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 20
+     },
+     {
+      "key": "https://openalex.org/fields/34",
+      "key_display_name": "Veterinary",
+      "count": 13
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 12
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 9
+     }
+    ]
+   },
+   {
+    "key": "2023",
+    "key_display_name": "2023",
+    "count": 6825,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 1448
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 701
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 657
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 574
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 558
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 358
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 343
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 321
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 318
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 250
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 230
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 210
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 163
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 136
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 100
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 91
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 87
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 58
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 55
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 42
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 36
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 26
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 22
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 21
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 9
+     },
+     {
+      "key": "https://openalex.org/fields/34",
+      "key_display_name": "Veterinary",
+      "count": 7
+     }
+    ]
+   },
+   {
+    "key": "2024",
+    "key_display_name": "2024",
+    "count": 9583,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 1915
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 1183
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 1009
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 920
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 783
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 505
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 485
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 415
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 405
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 338
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 249
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 220
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 211
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 169
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 156
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 121
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 120
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 77
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 75
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 57
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 43
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 36
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 25
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 24
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 22
+     },
+     {
+      "key": "https://openalex.org/fields/34",
+      "key_display_name": "Veterinary",
+      "count": 20
+     }
+    ]
+   },
+   {
+    "key": "2025",
+    "key_display_name": "2025",
+    "count": 13665,
+    "groups": [
+     {
+      "key": "https://openalex.org/fields/33",
+      "key_display_name": "Social Sciences",
+      "count": 2686
+     },
+     {
+      "key": "https://openalex.org/fields/17",
+      "key_display_name": "Computer Science",
+      "count": 2064
+     },
+     {
+      "key": "https://openalex.org/fields/12",
+      "key_display_name": "Arts and Humanities",
+      "count": 1437
+     },
+     {
+      "key": "https://openalex.org/fields/27",
+      "key_display_name": "Medicine",
+      "count": 1135
+     },
+     {
+      "key": "https://openalex.org/fields/14",
+      "key_display_name": "Business, Management and Accounting",
+      "count": 961
+     },
+     {
+      "key": "https://openalex.org/fields/31",
+      "key_display_name": "Physics and Astronomy",
+      "count": 861
+     },
+     {
+      "key": "https://openalex.org/fields/22",
+      "key_display_name": "Engineering",
+      "count": 599
+     },
+     {
+      "key": "https://openalex.org/fields/11",
+      "key_display_name": "Agricultural and Biological Sciences",
+      "count": 580
+     },
+     {
+      "key": "https://openalex.org/fields/20",
+      "key_display_name": "Economics, Econometrics and Finance",
+      "count": 574
+     },
+     {
+      "key": "https://openalex.org/fields/23",
+      "key_display_name": "Environmental Science",
+      "count": 495
+     },
+     {
+      "key": "https://openalex.org/fields/32",
+      "key_display_name": "Psychology",
+      "count": 491
+     },
+     {
+      "key": "https://openalex.org/fields/18",
+      "key_display_name": "Decision Sciences",
+      "count": 279
+     },
+     {
+      "key": "https://openalex.org/fields/13",
+      "key_display_name": "Biochemistry, Genetics and Molecular Biology",
+      "count": 265
+     },
+     {
+      "key": "https://openalex.org/fields/26",
+      "key_display_name": "Mathematics",
+      "count": 256
+     },
+     {
+      "key": "https://openalex.org/fields/19",
+      "key_display_name": "Earth and Planetary Sciences",
+      "count": 189
+     },
+     {
+      "key": "https://openalex.org/fields/36",
+      "key_display_name": "Health Professions",
+      "count": 179
+     },
+     {
+      "key": "https://openalex.org/fields/28",
+      "key_display_name": "Neuroscience",
+      "count": 116
+     },
+     {
+      "key": "https://openalex.org/fields/35",
+      "key_display_name": "Dentistry",
+      "count": 110
+     },
+     {
+      "key": "https://openalex.org/fields/25",
+      "key_display_name": "Materials Science",
+      "count": 79
+     },
+     {
+      "key": "https://openalex.org/fields/21",
+      "key_display_name": "Energy",
+      "count": 77
+     },
+     {
+      "key": "https://openalex.org/fields/29",
+      "key_display_name": "Nursing",
+      "count": 60
+     },
+     {
+      "key": "https://openalex.org/fields/24",
+      "key_display_name": "Immunology and Microbiology",
+      "count": 49
+     },
+     {
+      "key": "https://openalex.org/fields/16",
+      "key_display_name": "Chemistry",
+      "count": 48
+     },
+     {
+      "key": "https://openalex.org/fields/30",
+      "key_display_name": "Pharmacology, Toxicology and Pharmaceutics",
+      "count": 38
+     },
+     {
+      "key": "https://openalex.org/fields/34",
+      "key_display_name": "Veterinary",
+      "count": 18
+     },
+     {
+      "key": "https://openalex.org/fields/15",
+      "key_display_name": "Chemical Engineering",
+      "count": 17
+     }
+    ]
+   }
+  ],
+  "results": []
+ }
+}

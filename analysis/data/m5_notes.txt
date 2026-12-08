@@ -1,0 +1,2 @@
+cohort 2019: 3000 articles drawn, 140 with no author profile, 2860 authors picked, 2852 distinct, 2852 profiles read
+cohort 2013: 3000 articles drawn, 133 with no author profile, 2867 authors picked, 2863 distinct, 2863 profiles read

@@ -1,0 +1,248 @@
+Rerun after the qualification of review round 2 was applied to chunks/00-plan.md.
+Written twice. In the first copy the anchors step could not find the Lean toolchain, so this
+copy replaces it. By then one theorem (lead_widens_iff_share) had been added to the Lean
+project for chunk 01, so the audit counts 116 declarations where the plan's review saw 115.
+
+## lake build
+info: Audit.lean:46:0: axiom audit: 116 declarations checked, all depend only on [propext, Classical.choice, Quot.sound]
+Build completed successfully (18259 jobs).
+
+## quote check
+checked 17 passages, 0 not found, 2 too short to check
+
+## Lean names cited in chunks/00-plan.md
+
+===== collective_outproduces_iff
+@collective_outproduces_iff : ∀ {m : ℝ},
+  0 ≤ m → ∀ (x y : Person) (N : ℝ), 1 / Person.timeAfter m x < N * (1 / Person.timeAfter m y) ↔ leadAfter m x y < N
+===== door_opens_and_lead_widens
+door_opens_and_lead_widens : ∃ x y z B,
+  contributesBefore B x ∧
+    contributesBefore B y ∧ ¬contributesBefore B z ∧ contributesAfter B 0 z ∧ leadBefore x y < leadAfter 0 x y
+===== entry_ignores_taken
+@entry_ignores_taken : ∀ {B m : ℝ} {p q : Person}, p.left = q.left → (contributesAfter B m p ↔ contributesAfter B m q)
+===== example_numbers
+example_numbers : contributesBefore 24 exampleExpert ∧
+  ¬contributesBefore 24 exampleNewcomer ∧
+    contributesAfter 24 0 exampleNewcomer ∧
+      leadBefore exampleExpert exampleNewcomer = 129 / 8 ∧
+        leadAfter 0 exampleExpert exampleNewcomer = 9 / 2 ∧
+          gapBefore exampleExpert exampleNewcomer = 121 / 1032 ∧ gapAfter 0 exampleExpert exampleNewcomer = 7 / 18
+===== gap_widens_of_taken_eq
+@gap_widens_of_taken_eq : ∀ {m : ℝ},
+  0 ≤ m → ∀ {x y : Person}, x.taken = y.taken → x.left < y.left → m < x.taken → gapBefore x y < gapAfter m x y
+===== gap_widens_while_lead_narrows
+gap_widens_while_lead_narrows : ∃ x y, leadAfter 0 x y < leadBefore x y ∧ gapBefore x y < gapAfter 0 x y
+===== leadAfter_eq_one_of_left_eq
+@leadAfter_eq_one_of_left_eq : ∀ {m : ℝ}, 0 ≤ m → ∀ {x y : Person}, x.left = y.left → leadAfter m x y = 1
+===== leadAfter_eq_weighted
+@leadAfter_eq_weighted : ∀ {m : ℝ},
+  0 ≤ m →
+    ∀ (x y : Person), leadAfter m x y = m / Person.timeAfter m x * 1 + x.left / Person.timeAfter m x * leadLeft x y
+===== leadAfter_zero
+leadAfter_zero : ∀ (x y : Person), leadAfter 0 x y = leadLeft x y
+===== leadBefore_eq_weighted
+leadBefore_eq_weighted : ∀ (x y : Person),
+  leadBefore x y = x.taken / x.timeBefore * leadTaken x y + x.left / x.timeBefore * leadLeft x y
+===== lead_narrows_gap_widens_door_opens
+lead_narrows_gap_widens_door_opens : ∃ x y B,
+  contributesBefore B x ∧
+    ¬contributesBefore B y ∧ contributesAfter B 0 y ∧ leadAfter 0 x y < leadBefore x y ∧ gapBefore x y < gapAfter 0 x y
+===== lead_narrows_iff
+lead_narrows_iff : ∀ (x y : Person), leadAfter 0 x y < leadBefore x y ↔ leadLeft x y < leadTaken x y
+===== lead_widens_iff
+lead_widens_iff : ∀ (x y : Person), leadBefore x y < leadAfter 0 x y ↔ leadTaken x y < leadLeft x y
+===== lead_widens_iff_of_machine_time
+@lead_widens_iff_of_machine_time : ∀ {m : ℝ},
+  0 ≤ m →
+    ∀ (x y : Person),
+      leadBefore x y < leadAfter m x y ↔ m * (y.timeBefore - x.timeBefore) < y.left * x.taken - y.taken * x.left
+===== lead_widens_of_less_machine_time
+@lead_widens_of_less_machine_time : ∀ {m m' : ℝ},
+  0 ≤ m' →
+    m' ≤ m →
+      ∀ (x y : Person),
+        x.timeBefore ≤ y.timeBefore → leadBefore x y < leadAfter m x y → leadBefore x y < leadAfter m' x y
+===== lead_widens_of_taken_eq
+@lead_widens_of_taken_eq : ∀ {m : ℝ},
+  0 ≤ m → ∀ {x y : Person}, x.taken = y.taken → x.left < y.left → m < x.taken → leadBefore x y < leadAfter m x y
+===== machine_time_can_reverse
+machine_time_can_reverse : ∃ x y m,
+  0 ≤ m ∧ leadTaken x y < leadLeft x y ∧ leadAfter m x y < leadBefore x y ∧ leadBefore x y < leadAfter 0 x y
+===== not_contributesAfter_of_left_gt
+@not_contributesAfter_of_left_gt : ∀ {B m : ℝ}, 0 ≤ m → ∀ {p : Person}, B < p.left → ¬contributesAfter B m p
+===== product_criterion_fails
+product_criterion_fails : ∃ qx qy lx ly f,
+  0 < qy ∧ qy ≤ qx ∧ 0 < lx ∧ 0 < ly ∧ qx / qy < lx / ly ∧ max qx f * lx / (max qy f * ly) < qx * lx / (qy * ly)
+===== quality_ratio_can_widen
+quality_ratio_can_widen : ∃ qx qy lx ly f,
+  0 < qx ∧ qx < qy ∧ 0 < lx ∧ 0 < ly ∧ 1 < qx * lx / (qy * ly) ∧ qx * lx / (qy * ly) < max qx f * lx / (max qy f * ly)
+===== quality_ratio_never_widens
+@quality_ratio_never_widens : ∀ {qx qy lx ly f : ℝ},
+  0 < qy → qy ≤ qx → 0 < lx → 0 < ly → max qx f * lx / (max qy f * ly) ≤ qx * lx / (qy * ly)
+===== unequal_access_makes_a_lead
+@unequal_access_makes_a_lead : ∀ {mx my : ℝ}, 0 ≤ mx → mx < my → ∀ (p : Person), 1 < leadAfterAccess mx my p p
+
+## Ledger entries for the source keys cited in chunks/00-plan.md
+
+### [Aletheia26]
+Tony Feng, Trieu Trinh, Garrett Bingham and 21 others. "Semi-Autonomous Mathematics Discovery with Gemini: A Case Study on the Erdős Problems." arXiv:2601.22401v3, 5 February 2026. https://arxiv.org/abs/2601.22401
+Checked 2026-12-08. Read: abstract.
+- A case study using Gemini "to systematically evaluate 700 conjectures labeled ‘Open’ in Bloom's Erdős Problems database."
+- "AI-driven natural language verification to narrow the search space, followed by human expert evaluation to gauge correctness and novelty."
+- "We address 13 problems that were marked ‘Open’ in the database: 4 through seemingly novel autonomous solutions, and 9 through identification of previous solutions in the existing literature."
+- "Our findings suggest that the ‘Open’ status of the problems resolved by our AI agent can be attributed to obscurity rather than difficulty."
+- Used for: a laboratory's own account of the same record, with experts doing the checking.
+
+### [AutorThompson25]
+David Autor and Neil Thompson. "Expertise." Journal of the European Economic Association 23(4):1203–1271, 2025. https://doi.org/10.1093/jeea/jvaf023 (copy read: https://economics.mit.edu/sites/default/files/2026-03/Expertise.pdf)
+Checked 2026-12-08. Read: abstract and introduction.
+- The question: "When job tasks are automated, does this augment or diminish the value of labor in the tasks that remain? We argue the answer depends on whether removing tasks raises or reduces the expertise required for remaining non-automated tasks."
+- Both at once: "Since the same task may be relatively expert in one occupation and inexpert in another, automation can simultaneously replace experts in some occupations while augmenting expertise in others."
+- Entry: "automation that decreases expertise requirements reduces wages but permits the entry of less expert workers; automation that increases expertise requirements increases wages but reduces the set of qualified workers."
+- The lecture it grew from was titled "Does Automation Replace Experts or Complement Expertise? The Answer is Yes."
+- Used for: the closest published statement of the idea that what automation does to expertise depends on the tasks that remain. It is about occupations, wages and employment across four decades of automation. It does not compare two people's output, and it is not about research.
+
+### [Bigoni25]
+Maria Bigoni, Andrea Ichino, Aldo Rustichini and Giulio Zanella. "Equalizer or amplifier? How AI may reshape human cognitive differences." arXiv:2512.03902, 2 December 2025. https://arxiv.org/abs/2512.03902
+Checked 2026-12-08. Read in full.
+- "the evidence on whether AI equalizes the impact of cognitive ability—and, if so, in which direction—is still fragmentary and inconclusive."
+- "AI helps most when users can pose the right questions and verify the answers—skills that require both time and cognitive resources."
+- Used for: a recent review that poses the same question for cognitive ability and finds the evidence unsettled, and for the two skills it names: posing the question and verifying the answer.
+
+### [Brynjolfsson25]
+Erik Brynjolfsson, Danielle Li and Lindsey Raymond. "Generative AI at Work." arXiv:2304.11771v2, 6 November 2024 (published in the Quarterly Journal of Economics, 2025). https://arxiv.org/abs/2304.11771
+Checked 2026-12-08. Read: abstract.
+- "data from 5,172 customer support agents"
+- "Less experienced and lower-skilled workers improve both the speed and quality of their output while the most experienced and highest-skilled workers see small gains in speed and small declines in quality."
+- Used for: a staggered rollout where AI help narrowed the gap between less and more experienced workers.
+
+### [Catalini26]
+Christian Catalini, Xiang Hui and Jane Wu. "Some Simple Economics of AGI." arXiv:2602.20946v2, 25 February 2026. https://arxiv.org/abs/2602.20946
+Checked 2026-12-08. Read: extended abstract.
+- "the binding constraint on growth is no longer intelligence. It is human verification bandwidth: the scarce capacity to validate outcomes, audit behavior, and underwrite meaning and responsibility when execution is abundant."
+- "It also drives a shift from skill-biased to measurability-biased technical change"
+- Used for: a published statement that checking becomes the scarce step once machines do the doing.
+
+### [DellAcqua23]
+Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick and six others. "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality." Harvard Business School Working Paper 24-013, 2023. https://ssrn.com/abstract=4573321 (copy read: https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf)
+Checked 2026-12-08. Read: abstract and the results on skill levels.
+- Inside the frontier: "the average performance threshold increasing by 43% and those above increasing by 17% compared to their own scores."
+- "the bottomhalf-skill performers exhibited the most substantial surge in performance, 43%, compared to the top-half-skill subjects, 17%."
+- Used for: an experiment where, on tasks the AI handled well, the weaker half gained more than the stronger half.
+
+### [EarlierLoop]
+"Three receipts: evaluating research when results are cheap and understanding is not" (`paper.md`), the write-up of this project's earlier research loop, commit 31caa5e of 3 December 2026. https://github.com/alutterb/research-evaluation/blob/main/paper.md
+Checked 2026-12-08. Read: section 5, "How to work", which holds the part headed "Where expertise still pays".
+- Its two models: "The AI **replaces** what the person knows. The work is as good as the better of the two." "The AI **multiplies** what the person brings. The work is worth skill times capability."
+- "Which one describes a given kind of work has to be found out by measuring."
+- "No study we found measures experts pulling further ahead of novices on new problems when both have AI."
+- "That the expert's edge grows outside it is still the white paper's guess."
+- Used for: where the earlier loop left this question. It treated a whole piece of work as one of two kinds. This loop splits one result into steps, so one result can be both.
+
+### [ErdosCaveats]
+"Disclaimers and caveats." Wiki of the GitHub repository teorth/erdosproblems, page last edited 30 June 2026. https://github.com/teorth/erdosproblems/wiki/Disclaimers-and-caveats
+Checked 2026-12-08. Read in full.
+- "Absence of past progress may reflect obscurity rather than difficulty"
+- "Working out what Erdős intended may require some expertise in the subject."
+- On formal proofs: "This increases confidence in the argument and can incentivize experts to invest time into examining the argument. But note there are still possible exploits here." "Some common risks are: 1) introduction of unproved axioms; 2) misformalization of the problem statement."
+- "As long as problems and arguments are unambiguous, one can check whether an argument solves a problem."
+- "Such focus on problem solving may give the impression that this is the only, or primary, activity that mathematicians value in research. This is not the case. The complementary activity of theory building - construction of frameworks that naturally encapsulate mathematical phenomena - is no less essential but harder to quantify."
+- "A solution to an Erdős problem does not automatically qualify as publishable paper in a journal"
+- Used for: what the maintainers of that record say it does and does not show.
+
+### [ErdosWhatToDo]
+"What to do when I think I managed to get AI to solve an Erdős problem?" Wiki of the GitHub repository teorth/erdosproblems, page last edited 30 June 2026. https://github.com/teorth/erdosproblems/wiki/What-to-do-when-I-think-I-managed-to-get-AI-to-solve-an-Erd%C5%91s-problem%3F
+Checked 2026-12-08. Read in full.
+- "If you are in contact with a domain expert, running your proposed solution past them for comments is highly recommended, provided you stay respectful of their time."
+- "a valid Lean certificate will significantly increase the chance that your solution receives expert attention."
+- "it is best if the statement of the result is formalized by a human or a third party rather than by the AI doing the proof, as the latter can lead to misformalization."
+- "It has happened many times that an AI proof of an Erdős problem was announced on social media once it received preliminary positive comments from the community, only to find a few days later that there was additional context that required a correction to the post."
+- Used for: what a person who is not an expert still has to do after an AI produces a proof, in the words of the people who check the submissions.
+
+### [Filimonovic25]
+Dragan Filimonovic, Christian Rutzer and Conny Wunsch. "GenAI-Assisted Writing and Academic Performance: Evidence from the Social and Behavioral Sciences." arXiv:2510.02408v2, 23 October 2026. https://arxiv.org/abs/2510.02408
+Checked 2026-12-08. Read: abstract.
+- "we estimate a 72% increase in publication output among GenAI-assisted writers relative to matched comparison authors in 2025. Across alternative specifications, the estimates range from roughly 52% to 88%."
+- "Productivity gains are largest among early-career researchers and authors from countries linguistically distant from English, groups likely to face greater writing-related barriers to publication."
+- Used for: a second study of output after adopting AI for writing, with the larger gain going to early-career researchers.
+
+### [GansGoldfarb26]
+Joshua S. Gans and Avi Goldfarb. "O-Ring Automation." NBER Working Paper 34639, January 2026. http://www.nber.org/papers/w34639
+Checked 2026-12-08. Read: abstract, introduction, section 2 (model setup), section 6.
+- The result nearest ours: "labour income can rise under partial automation because automation scales the value of remaining bottleneck tasks."
+- The setting: "Output is the product of task qualities, as in an O-ring technology". "A single worker supplies a fixed time endowment".
+- "The relevant object is not average task exposure but the structure of bottlenecks and how automation reshapes worker time around them."
+- Used for: a published model in which automating some tasks raises the value of the rest. It has one worker, so it does not say what happens to the gap between two workers of different skill.
+
+### [GaricanoLiWu26]
+Luis Garicano, Jin Li and Yanhui Wu. "Weak Bundle, Strong Bundle: How AI Redraws Job Boundaries." CEPR Discussion Paper 21453, 2026. https://ideas.repec.org/p/cpr/ceprdp/21453.html
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read.
+- "We build a two-task model in which AI can either assist one task inside a bundled job or supply that task autonomously while a human supplies the residual task."
+- "In strong-bundle occupations where tasks are not independently reallocable, AI improves performance inside the job, but does not remove the human from the bundle."
+- Used for: a published two-task model, found through the last search. By its abstract it is about occupations, employment and workers' share of revenue, and about when a task can be split off from a job at all. It does not compare two people of different skill. It bears on our assumption that a result can be split into steps.
+
+### [IdeTalamas25]
+Enrique Ide and Eduard Talamàs. "Artificial Intelligence in the Knowledge Economy." arXiv:2312.05481v12, 17 May 2025 (published in the Journal of Political Economy, 2025). https://arxiv.org/abs/2312.05481
+Checked 2026-12-08. Read: abstract and introduction.
+- "We model AI as a technology that converts computational resources into “AI agents” that operate autonomously (as co-workers and solvers/co-pilots) or non-autonomously (solely as co-pilots). Autonomous AI primarily benefits the most knowledgeable individuals; non-autonomous AI benefits the least knowledgeable. However, output is higher with autonomous AI."
+- Used for: a published model in which the same technology helps the most or the least knowledgeable depending on how it is used. Its mechanism is the organization of firms into workers and solvers, not the split of one result into steps.
+
+### [Kusumegi25]
+Keigo Kusumegi, Xinyu Yang, Paul Ginsparg, Mathijs de Vaan, Toby Stuart and Yian Yin. "Scientific production in the era of Large Language Models." Science, 18 December 2025. https://doi.org/10.1126/science.adw3000 (author's version read: https://arxiv.org/abs/2601.13187)
+Checked 2026-12-08. Read: abstract, the sections on output and on language background, the conclusion.
+- The data: "2.1M preprints, 28K peer review reports, and 246M online accesses to scientific documents."
+- "scientists adopting LLMs to draft manuscripts demonstrate a large increase in paper production, ranging from 23.7-89.3% depending on scientific field and author background"
+- "The effect sizes for arXiv, bioRxiv, and SSRN are 36.2%, 52.9%, and 59.8%, respectively"
+- For scholars with Asian names at institutions in Asia: "ranges from a low of 43.0% in arXiv to 89.3% for bioRxiv and 88.9% for SSRN." For those with Caucasian names at institutions in English-speaking countries: "more modest but still significant productivity gains of 23.7% (arXiv) to 46.2% (SSRN)."
+- "the productivity effects we estimate are likely substantial enough to imply a shift in the market share of scientific production toward scholars in non-native English-speaking geographies."
+- "editors and reviewers may increasingly rely on status markers such as author pedigree and institutional affiliation as signals of quality, ironically counteracting LLMs' democratizing effects on scientific production."
+- Used for: the largest study of output after adopting LLMs for writing. The gain is larger for authors writing in a second language. The comparison is between adopters and similar non-adopters, so it is an association. It does not report authors outside institutions.
+
+### [NoyZhang23]
+Shakked Noy and Whitney Zhang. "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence." Working paper, 2 March 2023 (published in Science 381:187–192, 2023). https://economics.mit.edu/sites/default/files/inline-files/Noy_Zhang_1.pdf
+Checked 2026-12-08. Read: abstract and the section on productivity inequality.
+- "444 college-educated professionals"
+- "Inequality between workers decreases, as ChatGPT compresses the productivity distribution by benefiting low-ability workers more."
+- "ChatGPT mostly substitutes for worker effort rather than complementing worker skills"
+- Used for: an experiment where AI help narrowed the gap between workers on a writing task.
+
+### [Otis24]
+Nicholas G. Otis, Rowan Clarke, Solène Delecourt, David Holtz and Rembrand Koning. "The Uneven Impact of Generative AI on Entrepreneurial Performance." Working paper, February 2024 (later in Management Science, https://doi.org/10.1287/mnsc.2024.06909). Copy read: https://conference.nber.org/conf_papers/f194654.pdf
+Checked 2026-12-08. Read: abstract.
+- "field experiment with 640 Kenyan entrepreneurs"
+- "high performers benefited by just over 15% from AI advice, whereas low performers did about 8% worse with AI assistance."
+- "low performers did worse because they sought help on more challenging business tasks."
+- Used for: an experiment where AI help widened the gap. The AI gave advice, and choosing what to ask and acting on the answer stayed with the person.
+
+### [SingleAuthor26]
+Abdulkareem Alsudais. "Recent Reversal in Single-Authored Papers." arXiv:2611.30189, November 2026. https://arxiv.org/abs/2611.30189
+Checked 2026-12-08. Read: abstract.
+- On arXiv: "the single-author share rose from 10.9% in 2024 to 11.2% in 2025"
+- "This latest snapshot shows the share still rising, to 14.1% in Q2 and 17.0% in Q3 of 2026, compared with 10.5% and 11.1% in the same quarters of 2025."
+- Used for: a second measurement of single-author papers, on arXiv through September 2026. It does not report authors outside institutions.
+
+### [SoloAuthor26]
+Akira Matsui. "Return of the solo author: The changing division of labor in science in the age of generative AI." arXiv:2607.10780v1, 12 July 2026. https://arxiv.org/abs/2607.10780
+Checked 2026-12-08. Read: abstract.
+- "Analyzing over 300 million works across 26 fields, we find that the decades-long decline in solo authorship halted and partially reversed with ChatGPT's public release in late 2022."
+- "At the individual level, the recovery is not explained by the entry of new researchers or by changes in field composition."
+- Used for: the nearest published measurement to ours on the same database. It counts papers with one author, not authors outside institutions, and it finds the change among people who were already publishing.
+
+### [TaoWiki]
+"AI contributions to Erdős problems." Wiki of the GitHub repository teorth/erdosproblems, page last edited 30 June 2026. https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems
+Checked 2026-12-08. Read in full.
+- "The wiki is no longer updated. The latest data is as of Jun 30, 2026."
+- "This AI Wiki collects contributions of AI systems to the understanding of Erdős problems."
+- Its marks: "Full resolution." "Partial progress." "Incorrect work." "Unverified."
+- Section 1(a), "AI standalone", is headed "Literature presence: comparable literature unknown." and "Human involvement: non-significant."
+- Used for: the public record of which open problems AI systems resolved, by date and by whether a Lean proof exists. Sections 1(a) to 1(c) list problems and AI systems and not the people who ran them. Section 1(d) names the people, where their part was significant.
+
+### [TechCrunch26]
+Russell Brandom. "AI models are starting to crack high-level math problems." TechCrunch, 14 January 2026. https://techcrunch.com/2026/01/14/ai-models-are-starting-to-crack-high-level-math-problems/
+Checked 2026-12-08. Read in full.
+- "Neel Somani, who is a software engineer, former quant researcher, and a startup founder, was testing the math skills of OpenAI's new model when he made an unexpected discovery. After pasting the problem into ChatGPT and letting it think for 15 minutes, he came back to a full solution. He evaluated the proof and formalized it with a tool called Harmonic"
+- "Since Christmas, 15 problems have been moved from “open” to “solved” on the Erdős website — and 11 of the solutions have specifically credited AI models as involved in the process."
+- It quotes Terence Tao: "many of these easier Erdős problems are now more likely to be solved by purely AI-based methods than by human or hybrid means"
+- Used for: one named case of a person without a research post who resolved an open problem with an AI and a formal proof. It is a news report of one case.
+

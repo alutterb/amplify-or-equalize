@@ -1,0 +1,6 @@
+5f8dbfc  2026-12-08 04:46 UTC  Initial commit
+5e90d83  2026-12-08 04:57 UTC  Predictions written before any search, data query or proof
+22b73a9  2026-12-08 05:28 UTC  Loop scripts, the Lean model with its axiom audit, the source ledger and the list of searches
+d44b0a5  2026-12-08 05:28 UTC  Analysis plan and its queries, committed before any query that returns data
+70d81dd  2026-12-08 05:28 UTC  Plan (chunk 00) as written before the riskiest step was run
+aec1aaf  2026-12-08 05:29 UTC  Riskiest step run: independent-researcher papers can be counted, and their rise began before the tools

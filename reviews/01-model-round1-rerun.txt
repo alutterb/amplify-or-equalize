@@ -1,0 +1,149 @@
+Rerun after the qualifications of review round 1 were applied to chunks/01-model.md.
+
+## lake build
+info: Audit.lean:46:0: axiom audit: 116 declarations checked, all depend only on [propext, Classical.choice, Quot.sound]
+Build completed successfully (18259 jobs).
+
+## quote check
+checked 8 passages, 0 not found, 0 too short to check
+
+## Lean names cited in chunks/01-model.md
+
+===== collective_outproduces_iff
+@collective_outproduces_iff : ∀ {m : ℝ},
+  0 ≤ m → ∀ (x y : Person) (N : ℝ), 1 / Person.timeAfter m x < N * (1 / Person.timeAfter m y) ↔ leadAfter m x y < N
+===== door_opens_and_lead_widens
+door_opens_and_lead_widens : ∃ x y z B,
+  contributesBefore B x ∧
+    contributesBefore B y ∧ ¬contributesBefore B z ∧ contributesAfter B 0 z ∧ leadBefore x y < leadAfter 0 x y
+===== entry_ignores_taken
+@entry_ignores_taken : ∀ {B m : ℝ} {p q : Person}, p.left = q.left → (contributesAfter B m p ↔ contributesAfter B m q)
+===== example_amplifying_numbers
+example_amplifying_numbers : leadTaken exampleQuick exampleSlow = 1 ∧
+  leadLeft exampleQuick exampleSlow = 4 ∧
+    leadBefore exampleQuick exampleSlow = 8 / 5 ∧ leadAfter 0 exampleQuick exampleSlow = 4
+===== example_numbers
+example_numbers : contributesBefore 24 exampleExpert ∧
+  ¬contributesBefore 24 exampleNewcomer ∧
+    contributesAfter 24 0 exampleNewcomer ∧
+      leadBefore exampleExpert exampleNewcomer = 129 / 8 ∧
+        leadAfter 0 exampleExpert exampleNewcomer = 9 / 2 ∧
+          gapBefore exampleExpert exampleNewcomer = 121 / 1032 ∧ gapAfter 0 exampleExpert exampleNewcomer = 7 / 18
+===== example_step_leads
+example_step_leads : leadTaken exampleExpert exampleNewcomer = 20 ∧ leadLeft exampleExpert exampleNewcomer = 9 / 2
+===== gap_widens_while_lead_narrows
+gap_widens_while_lead_narrows : ∃ x y, leadAfter 0 x y < leadBefore x y ∧ gapBefore x y < gapAfter 0 x y
+===== leadAfter_eq_output_ratio
+@leadAfter_eq_output_ratio : ∀ {m : ℝ},
+  0 ≤ m → ∀ (x y : Person), leadAfter m x y = 1 / Person.timeAfter m x / (1 / Person.timeAfter m y)
+===== leadAfter_zero
+leadAfter_zero : ∀ (x y : Person), leadAfter 0 x y = leadLeft x y
+===== leadBefore_between
+leadBefore_between : ∀ (x y : Person),
+  min (leadTaken x y) (leadLeft x y) ≤ leadBefore x y ∧ leadBefore x y ≤ max (leadTaken x y) (leadLeft x y)
+===== leadBefore_eq_output_ratio
+leadBefore_eq_output_ratio : ∀ (x y : Person), leadBefore x y = 1 / x.timeBefore / (1 / y.timeBefore)
+===== leadBefore_eq_weighted
+leadBefore_eq_weighted : ∀ (x y : Person),
+  leadBefore x y = x.taken / x.timeBefore * leadTaken x y + x.left / x.timeBefore * leadLeft x y
+===== lead_narrows_gap_widens_door_opens
+lead_narrows_gap_widens_door_opens : ∃ x y B,
+  contributesBefore B x ∧
+    ¬contributesBefore B y ∧ contributesAfter B 0 y ∧ leadAfter 0 x y < leadBefore x y ∧ gapBefore x y < gapAfter 0 x y
+===== lead_narrows_iff
+lead_narrows_iff : ∀ (x y : Person), leadAfter 0 x y < leadBefore x y ↔ leadLeft x y < leadTaken x y
+===== lead_widens_iff
+lead_widens_iff : ∀ (x y : Person), leadBefore x y < leadAfter 0 x y ↔ leadTaken x y < leadLeft x y
+===== lead_widens_iff_share
+lead_widens_iff_share : ∀ (x y : Person),
+  leadBefore x y < leadAfter 0 x y ↔ y.taken / y.timeBefore < x.taken / x.timeBefore
+===== not_contributesAfter_of_left_gt
+@not_contributesAfter_of_left_gt : ∀ {B m : ℝ}, 0 ≤ m → ∀ {p : Person}, B < p.left → ¬contributesAfter B m p
+===== Person
+Person : Type
+
+## Ledger entries for the source keys cited in chunks/01-model.md
+
+### [Aletheia26]
+Tony Feng, Trieu Trinh, Garrett Bingham and 21 others. "Semi-Autonomous Mathematics Discovery with Gemini: A Case Study on the Erdős Problems." arXiv:2601.22401v3, 5 February 2026. https://arxiv.org/abs/2601.22401
+Checked 2026-12-08. Read: abstract.
+- A case study using Gemini "to systematically evaluate 700 conjectures labeled ‘Open’ in Bloom's Erdős Problems database."
+- "AI-driven natural language verification to narrow the search space, followed by human expert evaluation to gauge correctness and novelty."
+- "We address 13 problems that were marked ‘Open’ in the database: 4 through seemingly novel autonomous solutions, and 9 through identification of previous solutions in the existing literature."
+- "Our findings suggest that the ‘Open’ status of the problems resolved by our AI agent can be attributed to obscurity rather than difficulty."
+- Used for: a laboratory's own account of the same record, with experts doing the checking.
+
+### [Bigoni25]
+Maria Bigoni, Andrea Ichino, Aldo Rustichini and Giulio Zanella. "Equalizer or amplifier? How AI may reshape human cognitive differences." arXiv:2512.03902, 2 December 2025. https://arxiv.org/abs/2512.03902
+Checked 2026-12-08. Read in full.
+- "the evidence on whether AI equalizes the impact of cognitive ability—and, if so, in which direction—is still fragmentary and inconclusive."
+- "AI helps most when users can pose the right questions and verify the answers—skills that require both time and cognitive resources."
+- Used for: a recent review that poses the same question for cognitive ability and finds the evidence unsettled, and for the two skills it names: posing the question and verifying the answer.
+
+### [Brynjolfsson25]
+Erik Brynjolfsson, Danielle Li and Lindsey Raymond. "Generative AI at Work." arXiv:2304.11771v2, 6 November 2024 (published in the Quarterly Journal of Economics, 2025). https://arxiv.org/abs/2304.11771
+Checked 2026-12-08. Read: abstract.
+- "data from 5,172 customer support agents"
+- "Less experienced and lower-skilled workers improve both the speed and quality of their output while the most experienced and highest-skilled workers see small gains in speed and small declines in quality."
+- Used for: a staggered rollout where AI help narrowed the gap between less and more experienced workers.
+
+### [DellAcqua23]
+Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick and six others. "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality." Harvard Business School Working Paper 24-013, 2023. https://ssrn.com/abstract=4573321 (copy read: https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf)
+Checked 2026-12-08. Read: abstract and the results on skill levels.
+- Inside the frontier: "the average performance threshold increasing by 43% and those above increasing by 17% compared to their own scores."
+- "the bottomhalf-skill performers exhibited the most substantial surge in performance, 43%, compared to the top-half-skill subjects, 17%."
+- Used for: an experiment where, on tasks the AI handled well, the weaker half gained more than the stronger half.
+
+### [ErdosCaveats]
+"Disclaimers and caveats." Wiki of the GitHub repository teorth/erdosproblems, page last edited 30 June 2026. https://github.com/teorth/erdosproblems/wiki/Disclaimers-and-caveats
+Checked 2026-12-08. Read in full.
+- "Absence of past progress may reflect obscurity rather than difficulty"
+- "Working out what Erdős intended may require some expertise in the subject."
+- On formal proofs: "This increases confidence in the argument and can incentivize experts to invest time into examining the argument. But note there are still possible exploits here." "Some common risks are: 1) introduction of unproved axioms; 2) misformalization of the problem statement."
+- "As long as problems and arguments are unambiguous, one can check whether an argument solves a problem."
+- "Such focus on problem solving may give the impression that this is the only, or primary, activity that mathematicians value in research. This is not the case. The complementary activity of theory building - construction of frameworks that naturally encapsulate mathematical phenomena - is no less essential but harder to quantify."
+- "A solution to an Erdős problem does not automatically qualify as publishable paper in a journal"
+- Used for: what the maintainers of that record say it does and does not show.
+
+### [ErdosWhatToDo]
+"What to do when I think I managed to get AI to solve an Erdős problem?" Wiki of the GitHub repository teorth/erdosproblems, page last edited 30 June 2026. https://github.com/teorth/erdosproblems/wiki/What-to-do-when-I-think-I-managed-to-get-AI-to-solve-an-Erd%C5%91s-problem%3F
+Checked 2026-12-08. Read in full.
+- "If you are in contact with a domain expert, running your proposed solution past them for comments is highly recommended, provided you stay respectful of their time."
+- "a valid Lean certificate will significantly increase the chance that your solution receives expert attention."
+- "it is best if the statement of the result is formalized by a human or a third party rather than by the AI doing the proof, as the latter can lead to misformalization."
+- "It has happened many times that an AI proof of an Erdős problem was announced on social media once it received preliminary positive comments from the community, only to find a few days later that there was additional context that required a correction to the post."
+- Used for: what a person who is not an expert still has to do after an AI produces a proof, in the words of the people who check the submissions.
+
+### [NoyZhang23]
+Shakked Noy and Whitney Zhang. "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence." Working paper, 2 March 2023 (published in Science 381:187–192, 2023). https://economics.mit.edu/sites/default/files/inline-files/Noy_Zhang_1.pdf
+Checked 2026-12-08. Read: abstract and the section on productivity inequality.
+- "444 college-educated professionals"
+- "Inequality between workers decreases, as ChatGPT compresses the productivity distribution by benefiting low-ability workers more."
+- "ChatGPT mostly substitutes for worker effort rather than complementing worker skills"
+- Used for: an experiment where AI help narrowed the gap between workers on a writing task.
+
+### [Otis24]
+Nicholas G. Otis, Rowan Clarke, Solène Delecourt, David Holtz and Rembrand Koning. "The Uneven Impact of Generative AI on Entrepreneurial Performance." Working paper, February 2024 (later in Management Science, https://doi.org/10.1287/mnsc.2024.06909). Copy read: https://conference.nber.org/conf_papers/f194654.pdf
+Checked 2026-12-08. Read: abstract.
+- "field experiment with 640 Kenyan entrepreneurs"
+- "high performers benefited by just over 15% from AI advice, whereas low performers did about 8% worse with AI assistance."
+- "low performers did worse because they sought help on more challenging business tasks."
+- Used for: an experiment where AI help widened the gap. The AI gave advice, and choosing what to ask and acting on the answer stayed with the person.
+
+### [TaoWiki]
+"AI contributions to Erdős problems." Wiki of the GitHub repository teorth/erdosproblems, page last edited 30 June 2026. https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems
+Checked 2026-12-08. Read in full.
+- "The wiki is no longer updated. The latest data is as of Jun 30, 2026."
+- "This AI Wiki collects contributions of AI systems to the understanding of Erdős problems."
+- Its marks: "Full resolution." "Partial progress." "Incorrect work." "Unverified."
+- Section 1(a), "AI standalone", is headed "Literature presence: comparable literature unknown." and "Human involvement: non-significant."
+- Used for: the public record of which open problems AI systems resolved, by date and by whether a Lean proof exists. Sections 1(a) to 1(c) list problems and AI systems and not the people who ran them. Section 1(d) names the people, where their part was significant.
+
+### [TechCrunch26]
+Russell Brandom. "AI models are starting to crack high-level math problems." TechCrunch, 14 January 2026. https://techcrunch.com/2026/01/14/ai-models-are-starting-to-crack-high-level-math-problems/
+Checked 2026-12-08. Read in full.
+- "Neel Somani, who is a software engineer, former quant researcher, and a startup founder, was testing the math skills of OpenAI's new model when he made an unexpected discovery. After pasting the problem into ChatGPT and letting it think for 15 minutes, he came back to a full solution. He evaluated the proof and formalized it with a tool called Harmonic"
+- "Since Christmas, 15 problems have been moved from “open” to “solved” on the Erdős website — and 11 of the solutions have specifically credited AI models as involved in the process."
+- It quotes Terence Tao: "many of these easier Erdős problems are now more likely to be solved by purely AI-based methods than by human or hybrid means"
+- Used for: one named case of a person without a research post who resolved an open problem with an AI and a formal proof. It is a news report of one case.
+

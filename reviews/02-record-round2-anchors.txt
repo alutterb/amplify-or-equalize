@@ -1,0 +1,35 @@
+## Lean names cited in chunks/02-record.md
+
+
+## Ledger entries for the source keys cited in chunks/02-record.md
+
+### [ErdosNotable]
+"Notable cases of AI contributions to Erdős problems." Wiki of the GitHub repository teorth/erdosproblems, page last edited 30 June 2026. https://github.com/teorth/erdosproblems/wiki/Notable-cases-of-AI-contributions-to-Erd%C5%91s-problems
+Checked 2026-12-08. Read in full.
+- Problem 728, January 2026: "Regarded as the first autonomous and nontrivial solution to an Erdős problem by AI systems."
+- Problem 1196, April 2026: "Obtained solution to a problem that human experts have already spent substantial effort on."
+- Problem 90, May 2026: "Resolved major open problem in a mathematical area with prior widespread expert attention."
+- Used for: the cases where the premise of the question, that AI can solve hard research questions, came nearest to holding in public.
+
+### [Kobak25]
+Dmitry Kobak, Rita González-Márquez, Emőke-Ágnes Horvát and Jan Lause. "Delving into LLM-assisted writing in biomedical publications through excess vocabulary." arXiv:2406.07016v5, 3 July 2025 (published in Science Advances, 2025). https://arxiv.org/abs/2406.07016
+Checked 2026-12-08. Read: abstract, the opening of the introduction, section 2.1, related work, discussion.
+- The date we take for the arrival of the tools: "With the release of ChatGPT in November 2022"
+- "we study vocabulary changes in over 15 million biomedical abstracts from 2010–2024 indexed by PubMed, and show how the appearance of LLMs led to an abrupt increase in the frequency of certain style words. This excess word analysis suggests that at least 13.5% of 2024 abstracts were processed with LLMs."
+- The words: "Less common words with strong excess usage included delves (r = 28.0), underscores (r = 13.8), and showcasing (r = 10.7), together with their grammatical inflections".
+- Earlier lists it confirms: "Gray (2024) described a 2-fold increase in frequency for the words intricate and meticulously in 2023, while Liang et al. (2024b) identified pivotal, intricate, showcasing, and realm as the top LLM-preferred words based on a corpus of LLM-generated text." "We found 379 style words with highly elevated frequencies in 2024, and indeed all the above examples appear in our list."
+- "Importantly, this is only a lower bound"
+- Used for: the method of reading LLM use from style words in abstracts, and the list of words our marker uses.
+
+### [OpenAlexDocs]
+OpenAlex documentation, https://help.openalex.org (pages: Example costs, OQL, Searching, Raw affiliation strings, Institution types, Work attributes, Authors, Author disambiguation, The corpus).
+Checked 2026-12-08. Read: the pages named, in full.
+- Access without a key: "Without a key you get $0.10/day"
+- "A **raw affiliation string** (RAS) is the exact affiliation text an author printed on a work, before OpenAlex matches it to an"
+- Matching to institutions: "It names exactly the right institutions for 89% of a random sample of OpenAlex strings, up from 73% for the previous version"
+- Institution types: "The vocabulary is derived directly from", "the Research Organization Registry, which assigns each organization a type."
+- "Universities, colleges, and medical schools that educate and employ researchers"
+- The top-tenth flag: "`value` is the share of works of the same type, publication year and subfield with fewer citations in the FWCI window (the publication year plus the three following years)." "a work with no citations in that window reads 0 and is never in the top 10% or top 1%"
+- Author profiles: "precision 97.1% (±0.5) and recall 91.6% (±0.8)"
+- Used for: what the fields we query mean, and the access limit that sized the analysis.
+

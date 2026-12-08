@@ -1,0 +1,50 @@
+[
+  {
+    "date": "2026-12-08",
+    "title": "Plan accepted",
+    "summary": "The plan splits research into the steps an AI takes over and the steps it leaves to people. In a model where step times add up, a computer-checked proof shows that with the same AI for everyone, who is ahead no longer depends on how fast each person was on the AI's steps; a first count finds papers by self-described independent researchers rising since 2015, with no speed-up after 2022.",
+    "chunk": "chunks/00-plan.md",
+    "review": "reviews/00-plan-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-08",
+    "title": "The model: the lead moves to the steps left",
+    "summary": "A computer-checked model, in which the times of the steps add up, splits a piece of research into the steps an AI takes over and the steps it leaves. When everyone has the same AI and it takes no time, an expert's lead over a newcomer (how many times more the expert produces) becomes the lead on the steps left, so the same AI narrows the lead for one pair of people and widens it for another.",
+    "chunk": "chunks/01-model.md",
+    "review": "reviews/01-model-round1.md",
+    "rounds": 1
+  },
+  {
+    "date": "2026-12-08",
+    "title": "The record: a door that was already opening",
+    "summary": "Counts from a public database of publications show articles by self-described independent researchers growing about 26% a year against university articles since 2015, with no speed-up after chat models arrived. Their single-author articles doubled in 2025, and in a sample about half of the authors with a profile in the database had no earlier work there, but the counts cannot show what caused this or whether the work was read.",
+    "chunk": "chunks/02-record.md",
+    "review": "reviews/02-record-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Breaking it: what each assumption carries",
+    "summary": "Dropping each of the model's three assumptions in the proof checker changes its answer: unequal access separates two identical people, a slow AI can narrow a lead that a fast one widens, and when step qualities multiply, an expert at least as good on the AI's steps does not pull further ahead. The publication counts cannot show that AI caused anything, and four planned measurements gave no usable answer.",
+    "chunk": "chunks/03-breaks.md",
+    "review": "reviews/03-breaks-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-08",
+    "title": "The claims and how they fared",
+    "summary": "The write-up's summary parts passed review: five claims, each with what would show it false, the predictions made in advance with the one miss kept, and a draft forecast for 2026 that awaits the author. Two claims about the model are proved in Lean, two about publication data are partial or unsupported, one is a reading of a single field, and no person has tested any.",
+    "chunk": "chunks/04-frame.md",
+    "review": "reviews/04-frame-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-08",
+    "title": "The write-up passed review",
+    "summary": "The full write-up passed review by a second AI model, and no person has checked it. Its computer-checked model, in which step times add up and the AI takes no time, shows the same AI narrowing one expert's lead and widening another's, depending on whether the pair differs more on the steps the AI takes or leaves, and publication counts ending in 2025 cannot test it.",
+    "chunk": "paper.md",
+    "review": "reviews/paper-round1.md",
+    "rounds": 1
+  }
+]

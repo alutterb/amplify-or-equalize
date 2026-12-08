@@ -1,0 +1,805 @@
+{
+ "name": "m0_institution_types",
+ "oql": "get the count of articles by year from 2015–2025 and institution type",
+ "fetched": "2026-12-08T05:28:26Z",
+ "credits_used_today": "1",
+ "credits_remaining_today": "999",
+ "response": {
+  "meta": {
+   "count": 62176956,
+   "db_response_time_ms": 341,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 11,
+   "rows_count": 99,
+   "more_groups": false,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "year",
+     "column_id": "publication_year",
+     "kind": "column",
+     "has_ids": false,
+     "key_order": "year"
+    },
+    {
+     "oql": "institution type",
+     "column_id": "authorships.institutions.type",
+     "kind": "column",
+     "has_ids": true,
+     "key_order": "alphabetical"
+    }
+   ],
+   "es_calls": 2,
+   "elapsed_ms": 468,
+   "steps": [
+    {
+     "step": "counting the groups",
+     "at_ms": 0
+    },
+    {
+     "step": "calculating the groups",
+     "at_ms": 119
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 467
+    }
+   ],
+   "cost": {
+    "credits": 1,
+    "usd": 0.0001,
+    "steps": [
+     {
+      "what": "the starting set",
+      "credits": 1
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count of articles by year from 2015–2025 and institution type",
+    "x_new_oql": "get the count of articles by year from 2015–2025 and institution type",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2015,
+       "operator": ">="
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2025,
+       "operator": "<="
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "publication_year"
+      },
+      {
+       "column_id": "authorships.institutions.type"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      }
+     ]
+    },
+    "url": null,
+    "order": "oldest first",
+    "order_default": true
+   },
+   "cost_usd": 0.0001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 62176956
+   },
+   "splits": [
+    {
+     "groups": [
+      {
+       "key": "2015",
+       "key_display_name": "2015",
+       "count": 5526450
+      },
+      {
+       "key": "2016",
+       "key_display_name": "2016",
+       "count": 5480194
+      },
+      {
+       "key": "2017",
+       "key_display_name": "2017",
+       "count": 5239484
+      },
+      {
+       "key": "2018",
+       "key_display_name": "2018",
+       "count": 5262971
+      },
+      {
+       "key": "2019",
+       "key_display_name": "2019",
+       "count": 5514771
+      },
+      {
+       "key": "2020",
+       "key_display_name": "2020",
+       "count": 5807444
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 5566566
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 5182853
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 5546622
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 6033229
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 7016372
+      }
+     ],
+     "more_groups": false,
+     "groups_count": 11
+    },
+    {
+     "groups": [
+      {
+       "key": "education",
+       "key_display_name": "education",
+       "count": 37260646
+      },
+      {
+       "key": "facility",
+       "key_display_name": "facility",
+       "count": 6709197
+      },
+      {
+       "key": "healthcare",
+       "key_display_name": "healthcare",
+       "count": 6324971
+      },
+      {
+       "key": "government",
+       "key_display_name": "government",
+       "count": 4082528
+      },
+      {
+       "key": "nonprofit",
+       "key_display_name": "nonprofit",
+       "count": 1258498
+      },
+      {
+       "key": "company",
+       "key_display_name": "company",
+       "count": 1126896
+      },
+      {
+       "key": "other",
+       "key_display_name": "other",
+       "count": 538628
+      },
+      {
+       "key": "archive",
+       "key_display_name": "archive",
+       "count": 221719
+      },
+      {
+       "key": "funder",
+       "key_display_name": "funder",
+       "count": 6565
+      }
+     ],
+     "more_groups": false,
+     "groups_count": 9
+    }
+   ]
+  },
+  "group_by": [
+   {
+    "key": "2015",
+    "key_display_name": "2015",
+    "count": 5526450,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 2364533
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 487872
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 455360
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 283769
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 93713
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 86525
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 38452
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 16650
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 446
+     }
+    ]
+   },
+   {
+    "key": "2016",
+    "key_display_name": "2016",
+    "count": 5480194,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 2451718
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 510490
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 462715
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 294107
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 96422
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 85017
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 39978
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 17391
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 443
+     }
+    ]
+   },
+   {
+    "key": "2017",
+    "key_display_name": "2017",
+    "count": 5239484,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 2615363
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 529644
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 483051
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 305561
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 99115
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 85727
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 42534
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 18102
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 478
+     }
+    ]
+   },
+   {
+    "key": "2018",
+    "key_display_name": "2018",
+    "count": 5262971,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 2817623
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 562352
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 496805
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 325119
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 102977
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 88957
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 44198
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 18540
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 496
+     }
+    ]
+   },
+   {
+    "key": "2019",
+    "key_display_name": "2019",
+    "count": 5514771,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 3047188
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 594127
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 525782
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 346635
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 107982
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 93704
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 46903
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 19680
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 574
+     }
+    ]
+   },
+   {
+    "key": "2020",
+    "key_display_name": "2020",
+    "count": 5807444,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 3438479
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 648326
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 611419
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 387260
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 120890
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 102753
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 51850
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 21371
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 666
+     }
+    ]
+   },
+   {
+    "key": "2021",
+    "key_display_name": "2021",
+    "count": 5566566,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 3671325
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 676627
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 646169
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 410660
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 129488
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 110801
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 54463
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 22609
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 724
+     }
+    ]
+   },
+   {
+    "key": "2022",
+    "key_display_name": "2022",
+    "count": 5182853,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 3750253
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 675540
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 635293
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 418292
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 124859
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 111947
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 53812
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 21019
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 698
+     }
+    ]
+   },
+   {
+    "key": "2023",
+    "key_display_name": "2023",
+    "count": 5546622,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 3949254
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 657597
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 619109
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 418986
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 122727
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 113283
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 53392
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 21781
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 718
+     }
+    ]
+   },
+   {
+    "key": "2024",
+    "key_display_name": "2024",
+    "count": 6033229,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 4326778
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 677439
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 658734
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 434766
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 125923
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 121018
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 55293
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 21124
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 627
+     }
+    ]
+   },
+   {
+    "key": "2025",
+    "key_display_name": "2025",
+    "count": 7016372,
+    "groups": [
+     {
+      "key": "education",
+      "key_display_name": "education",
+      "count": 4828132
+     },
+     {
+      "key": "healthcare",
+      "key_display_name": "healthcare",
+      "count": 730534
+     },
+     {
+      "key": "facility",
+      "key_display_name": "facility",
+      "count": 689183
+     },
+     {
+      "key": "government",
+      "key_display_name": "government",
+      "count": 457373
+     },
+     {
+      "key": "nonprofit",
+      "key_display_name": "nonprofit",
+      "count": 134402
+     },
+     {
+      "key": "company",
+      "key_display_name": "company",
+      "count": 127164
+     },
+     {
+      "key": "other",
+      "key_display_name": "other",
+      "count": 57753
+     },
+     {
+      "key": "archive",
+      "key_display_name": "archive",
+      "count": 23452
+     },
+     {
+      "key": "funder",
+      "key_display_name": "funder",
+      "count": 695
+     }
+    ]
+   }
+  ],
+  "results": []
+ }
+}

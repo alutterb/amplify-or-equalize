@@ -1,0 +1,186 @@
+{
+ "name": "m4_university_top",
+ "oql": "get the count and percent top 10% cited of articles where institution type is [education](education) by year from 2015–2025",
+ "fetched": "2026-12-08T05:31:40Z",
+ "credits_used_today": "1",
+ "credits_remaining_today": "883",
+ "response": {
+  "meta": {
+   "count": 37260646,
+   "db_response_time_ms": 407,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 11,
+   "rows_count": 11,
+   "more_groups": false,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    },
+    {
+     "key": "percent_citation_normalized_percentile_is_in_top_10_percent",
+     "measure": "percent",
+     "column_id": "citation_normalized_percentile.is_in_top_10_percent",
+     "oql": "percent top 10% cited"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "year",
+     "column_id": "publication_year",
+     "kind": "column",
+     "has_ids": false,
+     "key_order": "year"
+    }
+   ],
+   "es_calls": 1,
+   "elapsed_ms": 423,
+   "steps": [
+    {
+     "step": "calculating the groups",
+     "at_ms": 1
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 423
+    }
+   ],
+   "cost": {
+    "credits": 1,
+    "usd": 0.0001,
+    "steps": [
+     {
+      "what": "the starting set",
+      "credits": 1
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count and percent top 10% cited of articles where institution type is [education](education) by year from 2015–2025",
+    "x_new_oql": "get the count and percent top 10% cited of articles where institution type is [education](education) by year from 2015–2025",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "authorships.institutions.type",
+       "value": "education"
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2015,
+       "operator": ">="
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2025,
+       "operator": "<="
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "publication_year"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      },
+      {
+       "measure": "percent",
+       "column_id": "citation_normalized_percentile.is_in_top_10_percent"
+      }
+     ]
+    },
+    "url": null,
+    "order": "oldest first",
+    "order_default": true
+   },
+   "cost_usd": 0.0001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 37260646,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 15.0122
+   }
+  },
+  "group_by": [
+   {
+    "key": "2015",
+    "key_display_name": "2015",
+    "count": 2364533,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 18.5503
+   },
+   {
+    "key": "2016",
+    "key_display_name": "2016",
+    "count": 2451718,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 18.3071
+   },
+   {
+    "key": "2017",
+    "key_display_name": "2017",
+    "count": 2615363,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 17.0292
+   },
+   {
+    "key": "2018",
+    "key_display_name": "2018",
+    "count": 2817623,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 16.3429
+   },
+   {
+    "key": "2019",
+    "key_display_name": "2019",
+    "count": 3047188,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 16.2178
+   },
+   {
+    "key": "2020",
+    "key_display_name": "2020",
+    "count": 3438479,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 15.2825
+   },
+   {
+    "key": "2021",
+    "key_display_name": "2021",
+    "count": 3671325,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 14.1771
+   },
+   {
+    "key": "2022",
+    "key_display_name": "2022",
+    "count": 3750253,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 13.5498
+   },
+   {
+    "key": "2023",
+    "key_display_name": "2023",
+    "count": 3949254,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 13.733
+   },
+   {
+    "key": "2024",
+    "key_display_name": "2024",
+    "count": 4326778,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 13.5696
+   },
+   {
+    "key": "2025",
+    "key_display_name": "2025",
+    "count": 4828132,
+    "percent_citation_normalized_percentile_is_in_top_10_percent": 12.8941
+   }
+  ],
+  "results": []
+ }
+}

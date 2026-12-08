@@ -1,0 +1,173 @@
+{
+ "name": "f3_independent_solo_abstract",
+ "oql": "get the count of articles where raw affiliation has \"independent researcher\" and authors count is 1 and it has an abstract by year from 2015–2025",
+ "fetched": "2026-12-08T05:38:25Z",
+ "credits_used_today": "10",
+ "credits_remaining_today": "552",
+ "response": {
+  "meta": {
+   "count": 19034,
+   "db_response_time_ms": 30,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 11,
+   "rows_count": 11,
+   "more_groups": false,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "year",
+     "column_id": "publication_year",
+     "kind": "column",
+     "has_ids": false,
+     "key_order": "year"
+    }
+   ],
+   "es_calls": 1,
+   "elapsed_ms": 39,
+   "steps": [
+    {
+     "step": "calculating the groups",
+     "at_ms": 0
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 38
+    }
+   ],
+   "cost": {
+    "credits": 10,
+    "usd": 0.001,
+    "steps": [
+     {
+      "what": "the starting set (a search)",
+      "credits": 10
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count of articles where raw affiliation has \"independent researcher\" and authors count is 1 and it has an abstract by year from 2015–2025",
+    "x_new_oql": "get the count of articles where raw affiliation has \"independent researcher\" and authors count is 1 and it has an abstract by year from 2015–2025",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "raw_affiliation_strings.search.exact",
+       "value": "\"independent researcher\"",
+       "operator": "has"
+      },
+      {
+       "column_id": "authors_count",
+       "value": 1
+      },
+      {
+       "column_id": "has_abstract",
+       "value": true
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2015,
+       "operator": ">="
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2025,
+       "operator": "<="
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "publication_year"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      }
+     ]
+    },
+    "url": null,
+    "order": "oldest first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 19034
+   }
+  },
+  "group_by": [
+   {
+    "key": "2015",
+    "key_display_name": "2015",
+    "count": 307
+   },
+   {
+    "key": "2016",
+    "key_display_name": "2016",
+    "count": 393
+   },
+   {
+    "key": "2017",
+    "key_display_name": "2017",
+    "count": 496
+   },
+   {
+    "key": "2018",
+    "key_display_name": "2018",
+    "count": 631
+   },
+   {
+    "key": "2019",
+    "key_display_name": "2019",
+    "count": 783
+   },
+   {
+    "key": "2020",
+    "key_display_name": "2020",
+    "count": 1115
+   },
+   {
+    "key": "2021",
+    "key_display_name": "2021",
+    "count": 1475
+   },
+   {
+    "key": "2022",
+    "key_display_name": "2022",
+    "count": 1808
+   },
+   {
+    "key": "2023",
+    "key_display_name": "2023",
+    "count": 2490
+   },
+   {
+    "key": "2024",
+    "key_display_name": "2024",
+    "count": 2876
+   },
+   {
+    "key": "2025",
+    "key_display_name": "2025",
+    "count": 6660
+   }
+  ],
+  "results": []
+ }
+}
