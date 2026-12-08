@@ -94,5 +94,13 @@
     "chunk": "chunks/e05-frame.md",
     "review": "reviews/e05-frame-round1.md",
     "rounds": 1
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Economics round: the write-up passed review",
+    "summary": "The second write-up passed review by a second AI model, and no person has checked it. In its computer-checked model an expert's lead over a newcomer sets how many newcomers count as one expert and not what an expert is paid: with a fixed research budget, the same experts and newcomers who could not contribute before, a narrower lead cuts experts' pay only through the newcomers who come in.",
+    "chunk": "economics.md",
+    "review": "reviews/economics-round1.md",
+    "rounds": 1
   }
 ]
