@@ -1,0 +1,1108 @@
+{
+ "name": "e2_independent_physics_source_2026",
+ "oql": "get the count of articles from 2026 where raw affiliation has \"independent researcher\" and field is [Physics and Astronomy](fields/31) by source",
+ "fetched": "2026-12-08T18:45:45Z",
+ "credits_used_today": "10",
+ "credits_remaining_today": "388",
+ "response": {
+  "meta": {
+   "count": 4847,
+   "db_response_time_ms": 320,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 287,
+   "rows_count": 287,
+   "more_groups": true,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "source",
+     "column_id": "primary_location.source.id",
+     "kind": "column",
+     "has_ids": true,
+     "key_order": "id"
+    }
+   ],
+   "es_calls": 1,
+   "elapsed_ms": 425,
+   "steps": [
+    {
+     "step": "calculating the groups",
+     "at_ms": 0
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 329
+    }
+   ],
+   "cost": {
+    "credits": 10,
+    "usd": 0.001,
+    "steps": [
+     {
+      "what": "the starting set (a search)",
+      "credits": 10
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count of articles from 2026 in the field [Physics and Astronomy](31) where raw affiliation has \"independent researcher\" by source",
+    "x_new_oql": "get the count of articles from 2026 in the field [Physics and Astronomy](31) where raw affiliation has \"independent researcher\" by source",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2026
+      },
+      {
+       "column_id": "raw_affiliation_strings.search.exact",
+       "value": "\"independent researcher\"",
+       "operator": "has"
+      },
+      {
+       "column_id": "primary_topic.field.id",
+       "value": "31"
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "primary_location.source.id"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      }
+     ]
+    },
+    "url": null,
+    "order": "most works first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 4847
+   }
+  },
+  "group_by": [
+   {
+    "key": "https://openalex.org/S4306400562",
+    "key_display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+    "count": 3981
+   },
+   {
+    "key": "https://openalex.org/S4306402130",
+    "key_display_name": "PhilPapers (PhilPapers Foundation)",
+    "count": 158
+   },
+   {
+    "key": "https://openalex.org/S4210237898",
+    "key_display_name": "Journal of High Energy Physics Gravitation and Cosmology",
+    "count": 40
+   },
+   {
+    "key": "https://openalex.org/S4210226722",
+    "key_display_name": "Research Notes of the AAS",
+    "count": 26
+   },
+   {
+    "key": "https://openalex.org/S4210211996",
+    "key_display_name": "Quantum Reports",
+    "count": 21
+   },
+   {
+    "key": "https://openalex.org/S2764580047",
+    "key_display_name": "Journal of Applied Mathematics and Physics",
+    "count": 19
+   },
+   {
+    "key": "https://openalex.org/S195663288",
+    "key_display_name": "Monthly Notices of the Royal Astronomical Society",
+    "count": 17
+   },
+   {
+    "key": "https://openalex.org/S4387278439",
+    "key_display_name": "Journal of Physics & Optics Sciences",
+    "count": 17
+   },
+   {
+    "key": "https://openalex.org/S205231332",
+    "key_display_name": "Astronomy and Astrophysics",
+    "count": 16
+   },
+   {
+    "key": "https://openalex.org/S1980519",
+    "key_display_name": "The Astrophysical Journal",
+    "count": 15
+   },
+   {
+    "key": "https://openalex.org/S2764854603",
+    "key_display_name": "Prespacetime journal",
+    "count": 13
+   },
+   {
+    "key": "https://openalex.org/S59012888",
+    "key_display_name": "Physica Scripta",
+    "count": 10
+   },
+   {
+    "key": "https://openalex.org/S189917590",
+    "key_display_name": "AIP Advances",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S4387284614",
+    "key_display_name": "Journal of Electrical Electronics Engineering",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S77047749",
+    "key_display_name": "The Journal of Chemical Physics",
+    "count": 9
+   },
+   {
+    "key": "https://openalex.org/S195231649",
+    "key_display_name": "Entropy",
+    "count": 8
+   },
+   {
+    "key": "https://openalex.org/S118704488",
+    "key_display_name": "European Journal of Physics",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S2596760093",
+    "key_display_name": "Frontiers in Physics",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S4210196595",
+    "key_display_name": "Reports in Advances of Physical Sciences",
+    "count": 7
+   },
+   {
+    "key": "https://openalex.org/S187260366",
+    "key_display_name": "Journal of Modern Physics",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4210174882",
+    "key_display_name": "Applied Physics Research",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S4387290252",
+    "key_display_name": "Open Access Journal of Physics",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S7407055782",
+    "key_display_name": "International Journal of Quantum Technologies",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S7407057503",
+    "key_display_name": "PHYSICS Journal Theoretical and Experimental Studies",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S7407058600",
+    "key_display_name": "Journal of Theoretical Experimental and Applied Physics",
+    "count": 6
+   },
+   {
+    "key": "https://openalex.org/S171172751",
+    "key_display_name": "Classical and Quantum Gravity",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S189701308",
+    "key_display_name": "Journal of Chemical Theory and Computation",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S2500088085",
+    "key_display_name": "The European Physical Journal Plus",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4210229589",
+    "key_display_name": "International Journal of Fundamental Physical Sciences",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4387290810",
+    "key_display_name": "IPI Letters",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4404661734",
+    "key_display_name": "London journal of physics.",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S4404663819",
+    "key_display_name": "Next research.",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S47388274",
+    "key_display_name": "Journal of Experimental and Theoretical Physics",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S5407034469",
+    "key_display_name": "Hyperscience International Journals",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S7407057853",
+    "key_display_name": "Journal of Modern Classical Physics & Quantum Neuroscience",
+    "count": 5
+   },
+   {
+    "key": "https://openalex.org/S2485537415",
+    "key_display_name": "IEEE Access",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S2737579866",
+    "key_display_name": "Atoms",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210194812",
+    "key_display_name": "Nuclear Physics B",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S4210207214",
+    "key_display_name": "International Journal For Multidisciplinary Research",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S94052278",
+    "key_display_name": "The European Physical Journal C",
+    "count": 4
+   },
+   {
+    "key": "https://openalex.org/S100695177",
+    "key_display_name": "The Astronomical Journal",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S104875562",
+    "key_display_name": "Physics Letters A",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S126013225",
+    "key_display_name": "Systems Research and Behavioral Science",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S146709414",
+    "key_display_name": "The Journal of Physical Chemistry A",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S196734849",
+    "key_display_name": "Scientific Reports",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S2737774819",
+    "key_display_name": "Universe",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S2764611464",
+    "key_display_name": "Open Journal of Discrete Mathematics",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S2765070342",
+    "key_display_name": "Open Journal of Philosophy",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S4210189963",
+    "key_display_name": "International Journal of Innovative Science and Research Technology (IJISRT)",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S4210236702",
+    "key_display_name": "Physics Open",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S4210238177",
+    "key_display_name": "Advances in Theoretical & Computational Physics",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S4387289682",
+    "key_display_name": "مجلة جامعة صنعاء للعلوم التطبيقية والتكنولوجيا",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S4393918958",
+    "key_display_name": "European journal of applied sciences",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S5407000720",
+    "key_display_name": "Iconic Research and Engineering Journals",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S5407047693",
+    "key_display_name": "Discover Quantum Science",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S5407048699",
+    "key_display_name": "Journal of Theoretical Physics & Mathematics Research",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S70718007",
+    "key_display_name": "Chaos Solitons & Fractals",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S82835231",
+    "key_display_name": "Publications of the Astronomical Society of the Pacific",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S99347777",
+    "key_display_name": "Biosystems",
+    "count": 3
+   },
+   {
+    "key": "https://openalex.org/S102436923",
+    "key_display_name": "New Astronomy",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S108911230",
+    "key_display_name": "Molecules",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S113313948",
+    "key_display_name": "Advances in Space Research",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S125754415",
+    "key_display_name": "Proceedings of the National Academy of Sciences",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S137042341",
+    "key_display_name": "Physical Review X",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S142305363",
+    "key_display_name": "Computer Physics Communications",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S161185981",
+    "key_display_name": "Europhysics Letters (EPL)",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S164566984",
+    "key_display_name": "Physical Review A",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S16904162",
+    "key_display_name": "Foundations of Physics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S173952182",
+    "key_display_name": "Physics Letters B",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S174657117",
+    "key_display_name": "Research in Astronomy and Astrophysics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S187585107",
+    "key_display_name": "Journal of High Energy Physics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S187806540",
+    "key_display_name": "Chaos An Interdisciplinary Journal of Nonlinear Science",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S192650101",
+    "key_display_name": "Information Sciences",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S194691280",
+    "key_display_name": "Annalen der Physik",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S24688465",
+    "key_display_name": "Physica A Statistical Mechanics and its Applications",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S2595849600",
+    "key_display_name": "Frontiers in Astronomy and Space Sciences",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S27332288",
+    "key_display_name": "Open Systems & Information Dynamics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S2764899421",
+    "key_display_name": "International Journal of Astronomy and Astrophysics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S2898356015",
+    "key_display_name": "Physics of the Dark Universe",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S3006183880",
+    "key_display_name": "Proceedings of the Royal Society A Mathematical Physical and Engineering Sciences",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210173209",
+    "key_display_name": "Quantum Studies Mathematics and Foundations",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210180311",
+    "key_display_name": "International Journal of Physics Research and Applications",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210182174",
+    "key_display_name": "International Journal of Theoretical & Computational Physics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210192031",
+    "key_display_name": "Mathematics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210202266",
+    "key_display_name": "Indian Journal of Advanced Physics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210202364",
+    "key_display_name": "Progress of Theoretical and Experimental Physics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210205812",
+    "key_display_name": "Applied Sciences",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210209026",
+    "key_display_name": "Galaxies",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210214273",
+    "key_display_name": "The Journal of Open Source Software",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210216161",
+    "key_display_name": "AVS Quantum Science",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210217548",
+    "key_display_name": "Particles",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210219410",
+    "key_display_name": "Systems",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210226432",
+    "key_display_name": "Quantum",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210229801",
+    "key_display_name": "Journal of Quantum Information Science",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210237713",
+    "key_display_name": "Physical review. B./Physical review. B",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210238307",
+    "key_display_name": "Physical review. D/Physical review. D.",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210238326",
+    "key_display_name": "Journal of Intelligent Manufacturing and Special Equipment",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4210240710",
+    "key_display_name": "International Journal of Science and Research (IJSR)",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4377196253",
+    "key_display_name": "Journal for Foundations and Applications of Physics",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4387292350",
+    "key_display_name": "Journal of Condensed Matter",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4404663056",
+    "key_display_name": "Academia quantum.",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4404664348",
+    "key_display_name": "Applied sciences research periodicals.",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S4404669760",
+    "key_display_name": "Discover Space.",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S46058507",
+    "key_display_name": "Flow Measurement and Instrumentation",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S5407047514",
+    "key_display_name": "International Journal of Emerging Trends in Computer Science and Information Technology",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S5407051178",
+    "key_display_name": "Advanced International Journal for Research",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S66354037",
+    "key_display_name": "Physics of Plasmas",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S7407053929",
+    "key_display_name": "London Journal of Research in Science Natural & Formal",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S7407065385",
+    "key_display_name": "Journal of Advanced Physics and Interdisciplinary Science",
+    "count": 2
+   },
+   {
+    "key": "https://openalex.org/S10043949",
+    "key_display_name": "Learning and Motivation",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S1008817457",
+    "key_display_name": "Medicina",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S104118869",
+    "key_display_name": "Biomedical Optics Express",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S107133554",
+    "key_display_name": "Astronomy and Computing",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S108264783",
+    "key_display_name": "International Journal of Mass Spectrometry",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S109302362",
+    "key_display_name": "Measurement Science and Technology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S11296630",
+    "key_display_name": "The Journal of the Acoustical Society of America",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S116045149",
+    "key_display_name": "Journal of Instrumentation",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S120662888",
+    "key_display_name": "Journal of Cosmology and Astroparticle Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S123480357",
+    "key_display_name": "The Journal of Physical Chemistry Letters",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S130108588",
+    "key_display_name": "Journal of the Optical Society of America A",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S130197424",
+    "key_display_name": "International Journal of Modern Physics B",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S133992056",
+    "key_display_name": "Nuclear Fusion",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S134651815",
+    "key_display_name": "Physics of Particles and Nuclei",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S137773608",
+    "key_display_name": "Nature",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S145630073",
+    "key_display_name": "Nuclear Instruments and Methods in Physics Research Section A Accelerators Spectrometers Detectors and Associated Equipment",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S146144561",
+    "key_display_name": "International Journal of Geometric Methods in Modern Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S146652483",
+    "key_display_name": "General Relativity and Gravitation",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S147767848",
+    "key_display_name": "Measurement",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S147871266",
+    "key_display_name": "Radiation Physics and Chemistry",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S153084011",
+    "key_display_name": "Celestial Mechanics and Dynamical Astronomy",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S166492742",
+    "key_display_name": "Space Weather",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S167943036",
+    "key_display_name": "Journal of Statistical Mechanics Theory and Experiment",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S168682784",
+    "key_display_name": "Kybernetes",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S169688076",
+    "key_display_name": "The Fibonacci Quarterly",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S169735585",
+    "key_display_name": "Chinese Journal of Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S170977379",
+    "key_display_name": "Experimental Astronomy",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S173335977",
+    "key_display_name": "Canadian Journal of Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S17643076",
+    "key_display_name": "IEEE Computer Architecture Letters",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S178776955",
+    "key_display_name": "Optics Express",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S179591353",
+    "key_display_name": "Acta Astronautica",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S183686791",
+    "key_display_name": "The Astrophysical Journal Supplement Series",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S185067381",
+    "key_display_name": "Journal of Statistical Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S185347286",
+    "key_display_name": "Applied Radiation and Isotopes",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S187991544",
+    "key_display_name": "Journal of Applied Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S190787756",
+    "key_display_name": "Symmetry",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S191935395",
+    "key_display_name": "Fusion Engineering and Design",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S198879913",
+    "key_display_name": "IEEE Transactions on Microwave Theory and Techniques",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S20241394",
+    "key_display_name": "Physics in Medicine and Biology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S20255291",
+    "key_display_name": "Physics of Atomic Nuclei",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S21117631",
+    "key_display_name": "Journal of Computational Chemistry",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S21451252",
+    "key_display_name": "Physics Essays",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2490693980",
+    "key_display_name": "IEEE Transactions on Computational Social Systems",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2595931848",
+    "key_display_name": "Frontiers in Public Health",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2597085352",
+    "key_display_name": "Frontiers in Applied Mathematics and Statistics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2736465063",
+    "key_display_name": "Journal of Imaging",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2737199380",
+    "key_display_name": "Applied Computer Systems",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2737296559",
+    "key_display_name": "Economies",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2737382968",
+    "key_display_name": "EPJ Quantum Technology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2737485664",
+    "key_display_name": "Noise Mapping",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2738274844",
+    "key_display_name": "Photonics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2738600312",
+    "key_display_name": "npj Quantum Information",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764344795",
+    "key_display_name": "IOSR Journal of Applied Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764396440",
+    "key_display_name": "Science and Transport Progress",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764471977",
+    "key_display_name": "Theoretical and Applied Mechanics Letters",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764495318",
+    "key_display_name": "European Journal for Philosophy of Science",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764596442",
+    "key_display_name": "Open Journal of Applied Sciences",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764617761",
+    "key_display_name": "International Journal of Statistics and Probability",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764638019",
+    "key_display_name": "Biomedical Journal of Scientific & Technical Research",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764678543",
+    "key_display_name": "European Journal of Biomedical and Life Sciences",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764721748",
+    "key_display_name": "Journal of consciousness exploration & research",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764802505",
+    "key_display_name": "Open Journal of Acoustics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764823912",
+    "key_display_name": "Physical Review Accelerators and Beams",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764882549",
+    "key_display_name": "World Journal of Nuclear Science and Technology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2764933795",
+    "key_display_name": "International Journal of Engineering Development and Research",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S2898405426",
+    "key_display_name": "Physics and Imaging in Radiation Oncology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S3035238565",
+    "key_display_name": "Cybersecurity",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S30889892",
+    "key_display_name": "Journal of Medical Engineering & Technology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S34781183",
+    "key_display_name": "Journal of the British Interplanetary Society",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S38919146",
+    "key_display_name": "Food Research International",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S39128869",
+    "key_display_name": "Contributions to Plasma Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S39223014",
+    "key_display_name": "Solar Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S40303635",
+    "key_display_name": "Journal of Radiation Research",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210169761",
+    "key_display_name": "INCAS BULLETIN",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210170403",
+    "key_display_name": "Universal Journal of Mathematics and Mathematical Sciences",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210171744",
+    "key_display_name": "Computational Chemistry",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210173881",
+    "key_display_name": "Nanosystems Physics Chemistry Mathematics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210175207",
+    "key_display_name": "International Journal Of Recent Advances in Engineering & Technology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210177720",
+    "key_display_name": "Quantum Science and Technology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210178818",
+    "key_display_name": "International Journal of Science Technology & Society",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210190323",
+    "key_display_name": "Applied Nano",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210191817",
+    "key_display_name": "Annals of Mathematics and Physics",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210192336",
+    "key_display_name": "Human Factors in Healthcare",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210196797",
+    "key_display_name": "AppliedMath",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210198237",
+    "key_display_name": "Data & Policy",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210198591",
+    "key_display_name": "physica status solidi (RRL) - Rapid Research Letters",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210199290",
+    "key_display_name": "Journal of Sustainable Construction Materials and Technologies",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210200687",
+    "key_display_name": "Machine Learning Science and Technology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210200847",
+    "key_display_name": "International Journal of Scientific Research in Computer Science Engineering and Information Technology",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210202120",
+    "key_display_name": "Digital Discovery",
+    "count": 1
+   },
+   {
+    "key": "https://openalex.org/S4210203041",
+    "key_display_name": "Global Journal of Engineering and Technology Advances",
+    "count": 1
+   }
+  ],
+  "results": []
+ }
+}

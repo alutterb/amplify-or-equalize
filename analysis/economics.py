@@ -33,6 +33,7 @@ PAPERS = ["Carnall23", "Glazebrook24", "deGraaff25", "Weibel25"]
 # The worked example, in months of full-time work: the expert's time on the steps the AI takes
 # and on the steps it leaves (posing 0.75 and checking 0.5), then the newcomer's multiples.
 EXPERT_TAKEN, EXPERT_LEFT = 1.5, 1.25
+EXPERT_POSE, EXPERT_CHECK = 0.75, 0.5  # the two steps left; they add up to EXPERT_LEFT
 SCENARIOS = {"The tools are the barrier": (20, 5), "Even": (10, 10), "Judgment is the barrier": (5, 20)}
 
 
@@ -77,19 +78,27 @@ def margins(premium, training, career=CAREER):
     return [margin(premium, break_even(training, career, r, s)) for r, s in COMBINATIONS]
 
 
-def counts(name):
-    """Year -> count, from one saved response that is split by year."""
-    groups = json.loads((DATA / "raw" / f"{name}.json").read_text())["response"]["group_by"]
-    return {int(g["key"]): g["count"] for g in groups}
+def response(name):
+    """One saved response of the database."""
+    return json.loads((DATA / "raw" / f"{name}.json").read_text())["response"]
 
 
-def field_counts(name, field):
-    """Year -> count for one field, from a saved response split by year and field."""
-    groups = json.loads((DATA / "raw" / f"{name}.json").read_text())["response"]["group_by"]
+def counts(name, field=None):
+    """Year -> count, from one saved response split by year. With a field, the response must
+    also be split by field, and the count is that field's."""
+    if field is None:
+        return {int(g["key"]): g["count"] for g in response(name)["group_by"]}
     return {
         int(g["key"]): sum(f["count"] for f in g["groups"] if f["key_display_name"] == field)
-        for g in groups
+        for g in response(name)["group_by"]
     }
+
+
+def print_rates(numerator, denominator):
+    """A table of two yearly counts and the first per 1,000 of the second."""
+    print("  year  independent  university  per 1,000")
+    for year in sorted(numerator):
+        print(f"  {year}  {numerator[year]:11d}  {denominator[year]:10d}  {1000 * numerator[year] / denominator[year]:9.3f}")
 
 
 def report_margins():
@@ -175,27 +184,61 @@ def report_entrants(independent="e1_independent_2026", university="e1_university
     x = inputs()
     numerator, denominator = counts(independent), counts(university)
     print(f"E7. {independent} per 1,000 of {university}")
-    print("  year  independent  university  per 1,000")
-    for year in sorted(numerator):
-        print(f"  {year}  {numerator[year]:11d}  {denominator[year]:10d}  {1000 * numerator[year] / denominator[year]:9.3f}")
+    print_rates(numerator, denominator)
     rate = 1000 * numerator[2026] / denominator[2026]
     print(f"  D3, first part, holds if the 2026 rate is between 5 and 9: {5 <= rate <= 9} ({rate:.3f})")
     print(f"  D3, second part, holds if it is under 10: {rate < 10}")
     main = margins(x["weekly_doctoral"] / x["weekly_bachelors"], x["years_doctoral_program"])
     for year in (2025, 2026):
         c = numerator[year] / denominator[year]
-        print(f"  {year}: crowding {c:.5f}, pay factor under a fixed budget {1 / (1 + c):.4f}; the entrants' output "
+        print(f"  {year}: independent over university {c:.5f}, pay factor under a fixed budget {1 / (1 + c):.4f}; the entrants' output "
               f"would have to grow {min(main) / c:.0f} to {max(main) / c:.0f} times to use up the margin")
 
 
 def report_field(field="Physics and Astronomy"):
     """E7, last part: the same rate for one field."""
-    numerator = field_counts("e1_independent_field_2026", field)
-    denominator = field_counts("e1_university_field_2026", field)
     print(f"E7. The field {field}")
-    print("  year  independent  university  per 1,000")
-    for year in sorted(numerator):
-        print(f"  {year}  {numerator[year]:11d}  {denominator[year]:10d}  {1000 * numerator[year] / denominator[year]:9.3f}")
+    print_rates(counts("e1_independent_field_2026", field), counts("e1_university_field_2026", field))
+
+
+def report_journals(field="Physics and Astronomy"):
+    """Second amendment: both groups restricted to works whose source is a journal."""
+    x = inputs()
+    main = margins(x["weekly_doctoral"] / x["weekly_bachelors"], x["years_doctoral_program"])
+    independent, university = "e2_independent_journal_field_2026", "e2_university_journal_field_2026"
+    for label, pick in (("all fields", None), (f"the field {field}", field)):
+        numerator, denominator = counts(independent, pick), counts(university, pick)
+        print(f"Journals only, {label}")
+        print_rates(numerator, denominator)
+        c = numerator[2026] / denominator[2026]
+        print(f"  2026: independent over university {c:.5f}")
+        if pick is None:
+            print(f"  the entrants' output would have to grow {min(main) / c:.0f} to {max(main) / c:.0f} "
+                  f"times to use up the margin")
+
+
+def report_sources(name="e2_independent_physics_source_2026", rows=10):
+    """Second amendment: where one field's independent articles of 2026 are."""
+    body = response(name)
+    total = body["summary"]["all"]["count"]
+    print(f"The largest sources of the {total} articles of {name}")
+    for g in body["group_by"][:rows]:
+        print(f"  {g['count']:5d}  {100 * g['count'] / total:5.1f}%  {g['key_display_name']}")
+
+
+def report_checks():
+    """Third amendment: two checks on the margin over a bachelor's degree."""
+    x = inputs()
+    premium = x["weekly_doctoral"] / x["weekly_bachelors"]
+    bs = [break_even(x["years_doctoral_program"], CAREER, r, s) for r, s in COMBINATIONS]
+    for factor in (1.1, 0.9):
+        m = [margin(premium, factor * b) for b in bs]  # career_repays_outside_iff
+        print(f"Outside pay multiplied by {factor}: margins " + ", ".join(f"{v:.3f}" for v in m)
+              + f" (from {min(m):.2f} to {max(m):.2f})")
+    shares = [1 - b / premium for b in bs]  # netPay_share, career_repays_iff
+    print("Share of a result's price the seller of the AI can take before the margin is used up, "
+          "with no newcomer: " + ", ".join(f"{v:.3f}" for v in shares)
+          + f" (from {min(shares):.0%} to {max(shares):.0%})")
 
 
 def days(paper):
@@ -218,6 +261,10 @@ def report_example():
     expert = EXPERT_TAKEN + EXPERT_LEFT
     print(f"  expert: {EXPERT_TAKEN} months on the steps taken, {EXPERT_LEFT} on the steps left, "
           f"speed-up {expert / EXPERT_LEFT:.2f}")
+    print("  months for each step       pose  the steps taken  check")
+    print(f"  {'expert':26s} {EXPERT_POSE:5.2f}  {EXPERT_TAKEN:15.2f}  {EXPERT_CHECK:5.2f}")
+    for label, (taken, left) in SCENARIOS.items():
+        print(f"  {label:26s} {left * EXPERT_POSE:5.2f}  {taken * EXPERT_TAKEN:15.2f}  {left * EXPERT_CHECK:5.2f}")
     print("  scenario                    newcomer's months before  after  lead before  lead after  newcomer's speed-up")
     for label, (taken, left) in SCENARIOS.items():
         before, after = taken * EXPERT_TAKEN + left * EXPERT_LEFT, left * EXPERT_LEFT
@@ -245,4 +292,10 @@ if __name__ == "__main__":
     print()
     report_field()
     print()
+    report_journals()
+    print()
+    report_sources()
+    print()
     report_example()
+    print()
+    report_checks()

@@ -135,3 +135,14 @@ open AmplifyOrEqualize
 #print axioms career_repays_fixed_budget_door_iff
 #print axioms career_repays_fixed_budget_door_zero_iff
 #print axioms training_repays_with_ai_iff
+#print axioms spending_rises_iff
+#print axioms spending_falls_iff
+#print axioms galaxy_scenarios
+#print axioms fixed_budget_door_discount
+#print axioms discount_softens
+#print axioms pay_ring_fenced
+#print axioms free_results_clear
+#print axioms ai_price_lowers_pay
+#print axioms line_demand_depends_on_size
+#print axioms career_repays_outside_iff
+#print axioms netPay_share
