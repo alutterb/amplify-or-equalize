@@ -17,7 +17,8 @@ each in turn.
   happens outside (`pay_ring_fenced`). But when the buyers want a quantity of results and some
   are given away, the price is the one at which the givers were paid too (`free_results_clear`).
 * The AI costs `c` for each result. Under a fixed budget with no newcomers the expert's pay then
-  falls (`ai_price_lowers_pay`).
+  falls (`ai_price_lowers_pay`). A seller who takes a share of the price of a result takes that
+  share of pay (`netPay_share`).
 * Demand is a straight line. The pay factor then depends on the size of the market, which no
   constant elasticity allows (`line_demand_depends_on_size`).
 * The outside job's pay changes by the factor `ω`. The margin is then counted against the new
@@ -94,6 +95,13 @@ theorem free_results_clear {A ε E N s t : ℝ} (hA : 0 < A) (hε : 0 < ε) (hE 
 noncomputable def netPay (M E N s t c : ℝ) : ℝ := (M / results E N s t - c) * (1 / s)
 
 theorem netPay_eq (M E N s t c : ℝ) : netPay M E N s t c = pay M E N s t - c / s := by
+  unfold netPay pay
+  ring
+
+/-- If the AI's price is the share `κ` of what a result sells for, its seller takes that share
+of everyone's pay. -/
+theorem netPay_share (M E N s t κ : ℝ) :
+    netPay M E N s t (κ * (M / results E N s t)) = (1 - κ) * pay M E N s t := by
   unfold netPay pay
   ring
 

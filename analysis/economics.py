@@ -33,6 +33,7 @@ PAPERS = ["Carnall23", "Glazebrook24", "deGraaff25", "Weibel25"]
 # The worked example, in months of full-time work: the expert's time on the steps the AI takes
 # and on the steps it leaves (posing 0.75 and checking 0.5), then the newcomer's multiples.
 EXPERT_TAKEN, EXPERT_LEFT = 1.5, 1.25
+EXPERT_POSE, EXPERT_CHECK = 0.75, 0.5  # the two steps left; they add up to EXPERT_LEFT
 SCENARIOS = {"The tools are the barrier": (20, 5), "Even": (10, 10), "Judgment is the barrier": (5, 20)}
 
 
@@ -225,6 +226,21 @@ def report_sources(name="e2_independent_physics_source_2026", rows=10):
         print(f"  {g['count']:5d}  {100 * g['count'] / total:5.1f}%  {g['key_display_name']}")
 
 
+def report_checks():
+    """Third amendment: two checks on the margin over a bachelor's degree."""
+    x = inputs()
+    premium = x["weekly_doctoral"] / x["weekly_bachelors"]
+    bs = [break_even(x["years_doctoral_program"], CAREER, r, s) for r, s in COMBINATIONS]
+    for factor in (1.1, 0.9):
+        m = [margin(premium, factor * b) for b in bs]  # career_repays_outside_iff
+        print(f"Outside pay multiplied by {factor}: margins " + ", ".join(f"{v:.3f}" for v in m)
+              + f" (from {min(m):.2f} to {max(m):.2f})")
+    shares = [1 - b / premium for b in bs]  # netPay_share, career_repays_iff
+    print("Share of a result's price the seller of the AI can take before the margin is used up, "
+          "with no newcomer: " + ", ".join(f"{v:.3f}" for v in shares)
+          + f" (from {min(shares):.0%} to {max(shares):.0%})")
+
+
 def days(paper):
     """Days from the observation to the first posting of one paper."""
     x = inputs()
@@ -245,6 +261,10 @@ def report_example():
     expert = EXPERT_TAKEN + EXPERT_LEFT
     print(f"  expert: {EXPERT_TAKEN} months on the steps taken, {EXPERT_LEFT} on the steps left, "
           f"speed-up {expert / EXPERT_LEFT:.2f}")
+    print("  months for each step       pose  the steps taken  check")
+    print(f"  {'expert':26s} {EXPERT_POSE:5.2f}  {EXPERT_TAKEN:15.2f}  {EXPERT_CHECK:5.2f}")
+    for label, (taken, left) in SCENARIOS.items():
+        print(f"  {label:26s} {left * EXPERT_POSE:5.2f}  {taken * EXPERT_TAKEN:15.2f}  {left * EXPERT_CHECK:5.2f}")
     print("  scenario                    newcomer's months before  after  lead before  lead after  newcomer's speed-up")
     for label, (taken, left) in SCENARIOS.items():
         before, after = taken * EXPERT_TAKEN + left * EXPERT_LEFT, left * EXPERT_LEFT
@@ -277,3 +297,5 @@ if __name__ == "__main__":
     report_sources()
     print()
     report_example()
+    print()
+    report_checks()
