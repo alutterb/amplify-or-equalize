@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "title": "Economics round: attempts to break it, where it fails, what it explains",
-  "summary": "Each of the six assumptions behind the formula for an expert's pay was dropped in computer-checked proofs. Under a fixed research budget, a discount on newcomers' results softens the cut in experts' pay, a budget closed to newcomers removes it, and an AI that charges for its work cuts pay with no newcomer at all; researchers are paid salaries, which the model treats as a price per result, and no person has tested it.",
-  "chunk": "chunks/e04-breaks.md",
-  "review": "reviews/e04-breaks-round1.md",
+  "title": "Economics round: the claims and how they fared",
+  "summary": "Four claims are set out with what would show each false: the formula for an expert's pay is proved and not tested on any field, the two tests of whether a career repays its training rest on assumed career terms, US median training time and, against an outside job, US median pay, and the worked example is an illustration with one side grounded. Two of eight advance predictions about the model needed one more hypothesis, and two about published sources missed.",
+  "chunk": "chunks/e05-frame.md",
+  "review": "reviews/e05-frame-round1.md",
   "rounds": 1
 }

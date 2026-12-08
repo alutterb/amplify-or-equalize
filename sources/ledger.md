@@ -235,7 +235,7 @@ Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckne
 Checked 2026-12-08. Read: abstract.
 - "We present Scientific Agent Skills, an open library of 163 such procedures in 16 areas of practice"
 - "We report no task-level evaluation and no host selection rate."
-- Used for: the two procedures the researcher model followed, one for scientific writing and one for figures. Named in the accountability part.
+- Used for: the procedures the researcher model followed, for scientific writing and for figures in both write-ups and for citations in the second. Named in the accountability part.
 
 # The economics round
 
