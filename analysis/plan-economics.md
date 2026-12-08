@@ -114,3 +114,7 @@ The figure also gains one curve beyond those planned: the fixed budget with the 
 - The margin when the outside job's pay is multiplied by ω: π0/(ω × b) − 1 (`career_repays_outside_iff`), for ω = 1.1 and ω = 0.9, in the four combinations of E3.
 - The share of a result's price that the seller of the AI can take before the margin is used up with no newcomer: 1 − b/π0 (`netPay_share`, `career_repays_iff`), in the four combinations.
 - E8 also prints the months for each step of the worked example, which are the expert's months times the scenario's multiple.
+
+**4. 8 December 2026, after the first review of the second section.** One check is added for the newcomer's side. It changes no number already reported.
+
+- A newcomer's pay from research over the outside job's pay, at the experts' price under a fixed budget: π0/(L + n), where L is the lead with the AI and n the newcomers per expert (`newcomer_living_iff`). It is printed at n = 0, where it is largest, for the first pair's leads of 16.125 and 4.5 with the premium of E1, and for the three scenarios of E8 with the premium of physical and related scientists. A newcomer makes a living from research where it is at least 1.

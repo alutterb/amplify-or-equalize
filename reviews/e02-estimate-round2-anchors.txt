@@ -1,0 +1,141 @@
+## Lean names cited in chunks/e02-estimate.md
+
+===== breakEven_undiscounted
+@breakEven_undiscounted : ∀ {T C : ℝ}, T < C → breakEven T (C - T) 0 = C / (C - T)
+===== career_repays_door_iff
+@career_repays_door_iff : ∀ {b π r c ε : ℝ},
+  0 < b → 0 < π → 0 < r → 0 ≤ c → 0 < ε → (b ≤ π * (r / (1 + c)) ^ (1 / ε) ↔ 1 + c ≤ r * (π / b) ^ ε)
+===== career_repays_fixed_budget_door_zero_iff
+@career_repays_fixed_budget_door_zero_iff : ∀ {VT VW σ w π M E N : ℝ},
+  0 < VW →
+    0 < w →
+      0 < breakEven VT VW σ →
+        0 < M →
+          0 < E →
+            0 ≤ N →
+              ∀ (x y : Person),
+                untrainedValue VT VW w ≤
+                    trainedValue VT VW σ w
+                      (π *
+                          (pay M E N (Person.timeAfter 0 x) (Person.timeAfter 0 y) /
+                            pay M E 0 x.timeBefore y.timeBefore) *
+                        w) ↔
+                  N / E ≤ leadLeft x y * (π / breakEven VT VW σ - 1)
+===== career_repays_iff
+@career_repays_iff : ∀ {VT VW σ w π ρ : ℝ},
+  0 < VW → 0 < w → (untrainedValue VT VW w ≤ trainedValue VT VW σ w (π * ρ * w) ↔ breakEven VT VW σ ≤ π * ρ)
+===== crowd_is_results_ratio
+@crowd_is_results_ratio : ∀ {E N s t : ℝ}, 0 < E → 0 < s → 0 < t → N / E / (t / s) = N / t / (E / s)
+===== discount_softens
+@discount_softens : ∀ {M E N m q : ℝ},
+  0 < M →
+    0 < E →
+      0 < N →
+        0 ≤ m →
+          0 < q →
+            q < 1 →
+              ∀ (x y : Person),
+                pay M E N (Person.timeAfter m x) (Person.timeAfter m y) <
+                  pay M E N (Person.timeAfter m x) (Person.timeAfter m y / q)
+===== example_inelastic
+@example_inelastic : ∀ {A E : ℝ},
+  0 < A →
+    0 < E →
+      payAt A (1 / 2) E 0 (Person.timeAfter 0 exampleExpert) (Person.timeAfter 0 exampleNewcomer) /
+          payAt A (1 / 2) E 0 exampleExpert.timeBefore exampleNewcomer.timeBefore =
+        1 / 4
+===== fixed_budget_door
+@fixed_budget_door : ∀ {M E N m : ℝ},
+  0 < M →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            pay M E N (Person.timeAfter m x) (Person.timeAfter m y) / pay M E 0 x.timeBefore y.timeBefore =
+              1 / (1 + N / E / leadAfter m x y)
+===== fixed_budget_margin
+@fixed_budget_margin : ∀ {b π c : ℝ}, 0 < b → 0 ≤ c → (b ≤ π * (1 / (1 + c)) ↔ c ≤ π / b - 1)
+===== pay_ring_fenced
+@pay_ring_fenced : ∀ {M E s t : ℝ}, 0 < E → 0 < s → 0 < t → pay M E 0 s t = M / E
+===== training_repays_iff
+@training_repays_iff : ∀ {VT VW σ wU wT : ℝ},
+  0 < VW → 0 < wU → (untrainedValue VT VW wU ≤ trainedValue VT VW σ wU wT ↔ breakEven VT VW σ ≤ wT / wU)
+===== training_repays_with_ai_iff
+@training_repays_with_ai_iff : ∀ {VT VW σ p : ℝ},
+  0 < VW →
+    0 < p →
+      ∀ (x y : Person),
+        untrainedValue VT VW (p * (1 / Person.timeAfter 0 y)) ≤
+            trainedValue VT VW σ (p * (1 / Person.timeAfter 0 y)) (p * (1 / Person.timeAfter 0 x)) ↔
+          breakEven VT VW σ ≤ leadLeft x y
+
+## Ledger entries for the source keys cited in chunks/e02-estimate.md
+
+### [BloomGriffithVanReenen02]
+Nick Bloom, Rachel Griffith and John Van Reenen. "Do R&D tax credits work? Evidence from a panel of countries 1979–1997." Journal of Public Economics 85(1):1–31, 2002. https://ideas.repec.org/a/eee/pubeco/v85y2002i1p1-31.html
+Checked 2026-12-08. Read: the abstract on the RePEc page, which says it was borrowed from another version of the paper. The paper itself was not read.
+- "We estimate that a 10% fall in the cost of R&D stimulates just over a 1% rise in the level of R&D in the short-run, and just under a 10% rise in R&D in the long-run."
+- The data: "tax changes and R&D spending in nine OECD countries over a 19-year period (1979–1997)"
+- Used for: the one measured response of research spending to its cost that we cite. It is for firms' own research and a change in its tax price, not for public funders and not for a fall in cost caused by AI.
+
+### [BLSEducationPays26]
+US Bureau of Labor Statistics. "Education pays", Table 5.1, "Unemployment rates and earnings by educational attainment, 2025", last modified 1 September 2026. https://www.bls.gov/emp/tables/unemployment-earnings-education.htm
+Checked 2026-12-08. Read: the table and its notes. The page refuses a plain download, so it was read through a web-fetch tool, and the saved text is that tool's copy of the table. The second of the table's notes came back as a paraphrase and is not quoted.
+- Median usual weekly earnings in dollars and the unemployment rate in percent: "Doctoral degree | 2,307 | 1.8", "Master's degree | 1,876 | 2.6", "Bachelor's degree | 1,578 | 2.8"
+- "Data are for persons age 25 and over."
+- Not quoted, from the tool's paraphrase: earnings are for full-time wage and salary workers, and the 2025 figures are averages of eleven months, because October 2025 was not collected.
+- Used for: the pay of doctorate holders over that of bachelor's and master's degree holders, all fields and all ages from 25. It compares everyone holding each degree and does not hold ability or field fixed.
+
+### [Canaries26]
+Erik Brynjolfsson, Bharat Chandar and Ruyu Chen. "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence." Stanford Digital Economy Lab, version of August 2026. https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+Checked 2026-12-08. Read: abstract and introduction.
+- "employment of young workers (ages 22–25) in AI-exposed occupations now stands 19% below where it would be had it kept pace with that of their less-exposed peers; experienced workers show no comparable gap"
+- "It operates primarily through reduced hiring of young workers rather than increased separations."
+- "Adjustment is occurring through employment rather than base compensation."
+- Their own caution: "We interpret these facts as early, descriptive indicators—canaries in the coal mine—rather than causal estimates"
+- Used for: US payroll records through June 2026, in which the change so far is in who is hired, and pay has not moved. It covers all occupations, not research.
+
+### [HumlumVestergaard25]
+Anders Humlum and Emilie Vestergaard. "Large Language Models, Small Labor Market Effects." Becker Friedman Institute Working Paper 2025-56, May 2025. https://bfi.uchicago.edu/wp-content/uploads/2025/04/BFI_WP_2025-56-3.pdf
+Checked 2026-12-08. Read: abstract and introduction.
+- The data: "two large-scale adoption surveys (late 2023 and 2024) covering 11 exposed occupations (25,000 workers, 7,000 workplaces), linked to matched employer-employee data in Denmark"
+- "AI chatbots have had no significant impact on earnings or recorded hours in any occupation, with confidence intervals ruling out effects larger than 1%."
+- "Modest productivity gains (average time savings of 3%), combined with weak wage pass-through, help explain these limited labor market effects."
+- Used for: the measured effect of AI chatbots on pay through 2024, in eleven occupations in Denmark. Researchers are not one of the eleven as far as the abstract says, and the tools are chat assistants, not the AI of the author's premise.
+
+### [NIHcap25]
+National Institutes of Health. "Supporting Fairness and Originality in NIH Research Applications." Notice NOT-OD-25-132, released 17 July 2025. https://www.grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html
+Checked 2026-12-08. Read in full.
+- "there is evidence that the use of AI tools has enabled Principal Investigators to submit more than 40 distinct applications in a single application submission round"
+- "NIH will only accept six new, renewal, resubmission, or revision applications from an individual Principal Investigator/Program Director or Multiple Principal Investigator for all council rounds in a calendar year."
+- "The percentage of applications from Principal Investigators submitting an average of more than six applications per year is relatively low"
+- Used for: a funder with a set budget meeting AI-written applications and answering with a cap on applications per person.
+
+### [NSCG23]
+National Center for Science and Engineering Statistics. National Survey of College Graduates 2023 (NSF 25-322), Table 4-1, "Median annual salary of full-time employed college graduates, by major occupation, age, level of highest degree, and sex: 2023". https://ncses.nsf.gov/pubs/nsf25322/assets/data-tables/tables/nsf25322-tab004-001.pdf
+Checked 2026-12-08. Read: the table and its notes, in the PDF and in the spreadsheet version.
+- The columns are all degrees, bachelor's, master's, doctorate and professional, each as total, female and male. "All occupations | 85,000 | 75,000 | 100,000 | 78,000 | 66,000 | 90,000 | 93,000 | 80,000 | 118,000 | 110,000 | 98,000 | 121,000"
+- "S&E occupations | 110,000 | 98,000 | 116,000 | 102,000 | 91,000 | 106,000 | 122,000 | 105,000 | 130,000 | 120,000 | 103,000 | 127,000"
+- "Biological, agricultural, and other life scientists | 80,000 | 79,000 | 82,000 | 62,000 | 60,000 | 62,000 | 70,000 | 70,000 | 70,000 | 107,000"
+- "Computer and mathematical scientists | 120,000 | 109,000 | 120,000 | 110,000 | 100,000 | 113,000 | 133,000 | 120,000 | 140,000 | 146,000"
+- "Physical and related scientists | 83,000 | 77,000 | 88,000 | 70,000 | 70,000 | 70,000 | 80,000 | 76,000 | 83,000 | 119,000"
+- "Social and related scientists | 86,000 | 84,000 | 90,000 | 87,000 | 85,000 | 87,000 | 83,000 | 76,000 | 92,000 | 90,000"
+- "Engineers | 115,000 | 105,000 | 116,000 | 104,000 | 99,000 | 105,000 | 130,000 | 116,000 | 134,000 | 130,000"
+- Used for: the pay of doctorate holders against bachelor's and master's degree holders within one kind of occupation, from one survey.
+
+### [SED24]
+National Center for Science and Engineering Statistics. Survey of Earned Doctorates 2024 (NSF 25-349), Table 1-12, "Median years to research doctorate, by trend broad field of doctorate: Selected years, 1974–2024". https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab001-012.pdf
+Checked 2026-12-08. Read: the table and its notes, in the PDF and in the spreadsheet version.
+- All fields, the last three columns being 2014, 2019 and 2024: "Since starting doctoral programa | na | na | na | na | na | na | na | na | 5.7 | 5.8 | 5.7"
+- All fields: "Since starting graduate school | 7.3 | 7.7 | 8.5 | 8.7 | 8.7 | 8.2 | 8.0 | 7.7 | 7.3 | 7.5 | 7.3"
+- Science and engineering: "Since starting doctoral programa | na | na | na | na | na | na | na | na | 5.7 | 5.7 | 5.6"
+- Its note: "Time to doctorate from doctoral program start is based on master's degree entry if the master's degree was at the doctoral institution in the same field of study or was a prerequisite to the doctorate; otherwise, it is based on doctoral program entry."
+- Used for: the length of doctoral training in the United States, 5.7 years at the median in 2024 from the start of the doctoral program and 7.3 from the start of graduate school.
+
+### [Stern04]
+Scott Stern. "Do Scientists Pay to Be Scientists?" Management Science 50(6):835–853, 2004. https://doi.org/10.1287/mnsc.1040.0241 (page read: https://ideas.repec.org/a/inm/ormnsc/v50y2004i6p835-853.html)
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read.
+- "Using a dataset composed of multiple job offers to postdoctoral biologists, the results suggest a negative relationship between wages and science."
+- "Conditional on perceived ability, scientists do indeed pay to be scientists."
+- Used for: evidence that researchers accept lower pay for the chance to do science, so a test of whether training repays in money understates how long people keep choosing research.
+
