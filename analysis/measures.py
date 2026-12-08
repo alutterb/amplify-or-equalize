@@ -102,9 +102,13 @@ def fields(minimum=200):
 
 
 def ranks(values):
-    order = np.argsort(values)
+    """Ranks from 1, with tied values sharing the mean of their ranks."""
+    values = np.asarray(values)
     result = np.empty(len(values))
-    result[order] = np.arange(len(values))
+    result[np.argsort(values, kind="stable")] = np.arange(1, len(values) + 1)
+    for value in np.unique(values):
+        tied = values == value
+        result[tied] = result[tied].mean()
     return result
 
 
@@ -254,29 +258,38 @@ def cohort_ratio_interval(low=0):
 # M6. Are the authors new?
 
 def newcomers(name):
-    """For each year of one table (m6: independent, m6b: university), the sampled sole-author
-    articles, how many of their authors have a profile, and among those the share with no work in
-    any earlier year, with the middle 95% of 2,000 resamples."""
+    """For each year of one table (m6: independent, m6b: university): the sampled sole-author
+    articles, how many have an author with a profile, and the share of those whose author has no
+    work in any earlier year. The share is given twice, counting every sampled article and counting
+    each author once, each with the middle 95% of 2,000 resamples. Then, of the sampled articles by
+    newcomers, the share whose author has five or more works in that same year."""
     with open(DATA / f"{name}_authors.csv") as handle:
         rows = list(csv.DictReader(handle))
-    rng = np.random.default_rng(SEED)
+
+    def share(new):
+        rng = np.random.default_rng(SEED)
+        resampled = [new[rng.integers(0, len(new), len(new))].mean() for _ in range(RESAMPLES)]
+        low, high = interval(resampled)
+        return {"share": float(100 * new.mean()), "low": 100 * low, "high": 100 * high}
+
     result = {}
     for year in (2019, 2025):
         sampled = [row for row in rows if int(row["article_year"]) == year]
         profiles = [row for row in sampled if row["has_profile"] == "1"]
+        authors = [row for row in profiles if row["repeat_author"] == "0"]
         new = np.array([int(row["works_before"]) == 0 for row in profiles])
+        new_authors = np.array([int(row["works_before"]) == 0 for row in authors])
         that_year = np.array([int(row["works_that_year"]) for row in profiles])
-        resampled = [new[rng.integers(0, len(new), len(new))].mean() for _ in range(RESAMPLES)]
-        low, high = interval(resampled)
         result[year] = {
             "sampled": len(sampled),
             "with_profile": len(profiles),
-            "newcomers": int(new.sum()),
-            "share": float(100 * new.mean()),
-            "share_low": 100 * low,
-            "share_high": 100 * high,
+            "by_newcomers": int(new.sum()),
+            "articles": share(new),
+            "authors": len(authors),
+            "newcomers": int(new_authors.sum()),
+            "per_author": share(new_authors),
             "new_or_no_profile": float(100 * (new.sum() + len(sampled) - len(profiles)) / len(sampled)),
-            "newcomers_with_five_or_more": float(100 * (that_year[new] >= 5).mean()),
+            "by_newcomers_with_five_or_more": float(100 * (that_year[new] >= 5).mean()),
         }
     return result
 

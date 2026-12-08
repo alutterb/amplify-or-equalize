@@ -107,7 +107,9 @@ def m5():
 
 def m6(name="m6", filters=INDEPENDENT_SOLO):
     """One row per sampled article: its year, whether its author has a profile, the author's works
-    before that year and in that year."""
+    before that year and in that year, and whether an earlier row of the same year has the same
+    author. The table holds no names, so the last column is what lets a reader count each author
+    once."""
     rows, notes = [], []
     for year in (2019, 2025):
         works = sample_works(f"{name}_{year}", f"{filters},publication_year:{year}", 500)
@@ -116,17 +118,22 @@ def m6(name="m6", filters=INDEPENDENT_SOLO):
             ids = [short(a["author"]["id"]) for a in work["authorships"] if a["author"].get("id")]
             authors.append(ids[0] if ids else None)
         years = author_years(f"{name}_{year}", [a for a in authors if a])
+        seen = set()
         for author in authors:
             if author in years:
                 y = years[author]
-                rows.append([year, 1, sum(c for yr, c in y.items() if yr < year), y.get(year, 0)])
+                rows.append([year, 1, sum(c for yr, c in y.items() if yr < year), y.get(year, 0), int(author in seen)])
+                seen.add(author)
             else:
-                rows.append([year, 0, "", ""])
+                rows.append([year, 0, "", "", ""])
         with_profile = sum(1 for a in authors if a in years)
-        notes.append(f"{year}: {len(works)} articles drawn, {with_profile} with an author profile that was read")
+        notes.append(
+            f"{year}: {len(works)} articles drawn, {with_profile} with an author profile that was read,"
+            f" {len(seen)} distinct authors among them"
+        )
     with open(DATA / f"{name}_authors.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["article_year", "has_profile", "works_before", "works_that_year"])
+        writer.writerow(["article_year", "has_profile", "works_before", "works_that_year", "repeat_author"])
         writer.writerows(rows)
     (DATA / f"{name}_notes.txt").write_text("\n".join(notes) + "\n")
     print("\n".join(notes))

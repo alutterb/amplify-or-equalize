@@ -1,2 +1,2 @@
-2019: 500 articles drawn, 488 with an author profile that was read
-2025: 500 articles drawn, 466 with an author profile that was read
+2019: 500 articles drawn, 488 with an author profile that was read, 488 distinct authors among them
+2025: 500 articles drawn, 466 with an author profile that was read, 466 distinct authors among them
