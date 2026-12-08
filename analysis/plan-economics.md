@@ -104,3 +104,7 @@ For the contest for telescope time we report what the telescope's own pages say:
 ## Amendments
 
 **1. 8 December 2026, before any run.** The section on what was already seen said that one number of the 2026 counts was known. Two were, and the sentence now says so. The reviewer of the plan chunk pointed it out. No analysis code had been run and no query sent when this was corrected.
+
+**2. 8 December 2026, after E7 was run.** The split by field showed something we had not expected. In the field of the worked example, Physics and Astronomy, independent articles rose from 263 in 2024 to 882 in 2025 and 4,847 in 2026, which is 39.6 per 1,000 university articles. A reader will ask what these articles are, so three look-ups were added. Two restrict both groups to works whose source is a journal, by year and field, as the first round's variant of M1 did (`e2_independent_journal_field_2026`, `e2_university_journal_field_2026`). One lists the sources of the field's independent articles of 2026 (`e2_independent_physics_source_2026`). We report what they show and draw no conclusion about cause. Before this amendment was committed the three were sent only to the free checker.
+
+The figure also gains one curve beyond those planned: the fixed budget with the same newcomers counted at the first pair's old lead, 16.1.

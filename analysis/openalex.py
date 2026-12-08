@@ -20,7 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from queries import ECONOMICS, FOLLOWUPS, QUERIES, SMALLEST
+from queries import ECONOMICS, ECONOMICS_FOLLOWUPS, FOLLOWUPS, QUERIES, SMALLEST
 
 API = "https://api.openalex.org/"
 RAW = pathlib.Path(__file__).parent / "data" / "raw"
@@ -86,4 +86,4 @@ if __name__ == "__main__":
         elif names == ["economics"]:
             names = list(ECONOMICS)
         for name in names:
-            run(name, {**QUERIES, **FOLLOWUPS, **ECONOMICS}[name])
+            run(name, {**QUERIES, **FOLLOWUPS, **ECONOMICS, **ECONOMICS_FOLLOWUPS}[name])

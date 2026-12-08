@@ -86,3 +86,17 @@ ECONOMICS = {
     "e1_independent_field_2026": f"get the count of articles where {INDEPENDENT} {YEARS_2026} and field",
     "e1_university_field_2026": f"get the count of articles where {UNIVERSITY} {YEARS_2026} and field",
 }
+
+# Second amendment of analysis/plan-economics.md. fields/31 is the field Physics and Astronomy.
+ECONOMICS_FOLLOWUPS = {
+    "e2_independent_journal_field_2026": (
+        f"get the count of articles where {INDEPENDENT} and {JOURNAL} {YEARS_2026} and field"
+    ),
+    "e2_university_journal_field_2026": (
+        f"get the count of articles where {UNIVERSITY} and {JOURNAL} {YEARS_2026} and field"
+    ),
+    "e2_independent_physics_source_2026": (
+        f"get the count of articles from 2026 where {INDEPENDENT} "
+        "and field is [Physics and Astronomy](fields/31) by source"
+    ),
+}
