@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "title": "Economics round: what a lead is worth",
-  "summary": "A lead, how many times more an expert produces than a newcomer, is a ratio between two people, while a living is money. Computer-checked proofs show that at one price per result an expert's pay is what buyers spend divided by the field's size counted in experts, so the same fall in the lead goes with a raise, no change or a cut.",
-  "chunk": "chunks/e01-pay.md",
-  "review": "reviews/e01-pay-round1.md",
+  "title": "Economics round: what the pay premium can absorb",
+  "summary": "A research career repays its years of training while trained pay is at least 1.08 to 1.29 times the alternative, on US figures, far below an expert's 4.5-fold lead in output over a newcomer. Against an outside job under a fixed research budget, the lead's fall from 16 to 4.5 divides by 3.6 the newcomers per expert that doctorate pay can absorb; the entrants that can be counted supply under 1% of articles.",
+  "chunk": "chunks/e02-estimate.md",
+  "review": "reviews/e02-estimate-round1.md",
   "rounds": 1
 }
