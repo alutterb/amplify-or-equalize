@@ -28,27 +28,27 @@ This is where the author's two numbers come in. The fall from 16.1 to 4.5 cuts n
 
 ## When spending responds
 
-A fixed budget is one way buyers can behave. Let them respond to the price with an *elasticity* ε: at price p they want A × p^(−ε) results, so when results get 1% cheaper they take about ε% more. At ε = 1 the amount spent does not change, which is the fixed budget (`payAt_one`). Above 1 they spend more when results get cheaper (`spending_rises_iff`), and below 1 they spend less (`spending_falls_iff`).
+A fixed budget is one way buyers can behave. Let them respond to the price with a positive *elasticity* ε: at price p they want A × p^(−ε) results, so when results get 1% cheaper they take about ε% more. At ε = 1 the amount spent does not change, which is the fixed budget (`payAt_one`). Above 1 they spend more when results get cheaper (`spending_rises_iff`), and below 1 they spend less (`spending_falls_iff`).
 
-Now the speed-up no longer cancels. Experts who are g times as fast make results cheaper, and the field can then carry g^(ε−1) times as many experts, and no one else, at the old pay (`room_at_unchanged_pay`). Call that the *room*. For experts whom the AI makes faster, it is above 1 exactly when ε is above 1 (`room_gt_one_iff`). Call the field's size in expert-equivalents with the AI, divided by its size before, the *crowding*. The expert's pay is multiplied by
+Now the speed-up no longer cancels. Experts who are g times as fast make results cheaper, and a field of experts alone can then carry g^(ε−1) times as many of them at the old pay (`room_at_unchanged_pay`). Call that the *room*. For experts whom the AI makes faster, it is above 1 exactly when ε is above 1 (`room_gt_one_iff`). Call the field's size in expert-equivalents with the AI, divided by its size before, the *crowding*. The expert's pay is multiplied by
 
 (room ÷ crowding)^(1/ε)
 
 (`pay_factor`). In the door case with the number of experts unchanged, the crowding is 1 + n/L1, where L1 is the lead with the AI (`expert_pay_change_door`). The expert's pay rises exactly when the room is larger than the crowding (`expert_pay_rises_iff_door`).
 
-For the first pair g is 4. With ε = 2 the room is 4. If no newcomer comes, the same experts share it, and each is paid twice as much. It takes 13.5 newcomers per expert, who count as 3 more experts, to fill the room and bring the pay back to where it was (`example_elastic`). With ε = 1/2 the room is 1/2. Buyers spend less in total when results get cheaper, and the expert's pay falls to a quarter with no newcomer at all (`example_inelastic`).
+For the first pair g is 4. With ε = 2 the room is 4. If no newcomer comes, the same experts share it: each sells four times the results at half the price, and is paid twice as much. It takes 13.5 newcomers per expert, who count as 3 more experts, to fill the room and bring the pay back to where it was (`example_elastic`). With ε = 1/2 the room is 1/2. Buyers spend less in total when results get cheaper, and the expert's pay falls to a quarter with no newcomer at all (`example_inelastic`).
 
 ![An expert's pay with the AI over pay before, against newcomers per expert, for three ways the buyers respond; the same fall in the lead gives a raise, no change or a cut.](../analysis/figures/e1-pay.png)
 
-*Figure 1. The expert of the first pair: pay with the AI over pay before, against the newcomers per expert who come through the door. On the three labelled curves the lead falls from 16.1 to 4.5. The dotted curve counts the same newcomers at the old lead. The grey band and the two dots mark where a doctorate stops repaying, which the next section works out. The numbers of the pair are invented, and Lean checks the arithmetic.*
+*Figure 1. The expert of the first pair: pay with the AI over pay before, against the newcomers per expert who come through the door. On the three coloured curves the lead falls from 16.1 to 4.5. The dotted curve counts the same newcomers at the old lead. The horizontal axis starts at 0.01, and the values with no newcomer sit at its left edge. The numbers of the pair are invented, and Lean checks the pay factors named in the text. The grey band and the two dots mark where a doctorate stops repaying. They are computed in the notebook from US pay tables, and the next section works them out.*
 
 So the same fall in the lead goes with a raise, with no change, or with a cut. The direction of the lead settles nothing either. There are numbers where the lead narrows and the expert's pay rises (`lead_narrows_pay_rises`). There are numbers where the lead widens and the expert's pay falls, because the AI that widened it also let the newcomer through the door (`lead_widens_pay_falls`).
 
 ## When no one new comes in
 
-`paper.md` has a second pair, whose lead widens. Both need 4 months on the steps the AI takes, and they need 1 and 4 on the rest, so the lead goes from 1.6 to 4 (`example_amplifying_numbers`). Suppose both were in the field before, one newcomer per expert, under a fixed budget. The budget then only moves between them: the expert's pay rises by 30% and the newcomer's falls by 48% (`example_amplifying_pay`). In general the expert's factor is (1 + n/L0)/(1 + n/L1), with L0 the lead before (`fixed_budget_both_in`). It is below 1 exactly when the lead narrows (`fixed_budget_pay_falls_iff_lead_narrows`), and then it is never below L1/L0 (`fixed_budget_both_in_bound`).
+`paper.md` has a second pair, whose lead widens. Both need 4 months on the steps the AI takes, and they need 1 and 4 on the rest, so the lead goes from 1.6 to 4 (`example_amplifying_numbers`). Suppose both were in the field before, one newcomer per expert, under a fixed budget. The budget then only moves between them: the expert's pay rises by 30% and the newcomer's falls by 48% (`example_amplifying_pay`). In general the expert's factor is (1 + n/L0)/(1 + n/L1), with L0 the lead before (`fixed_budget_both_in`). For any positive n it is below 1 exactly when the lead narrows (`fixed_budget_pay_falls_iff_lead_narrows`), and then it is never below L1/L0 (`fixed_budget_both_in_bound`).
 
-That is the one case where the lead tells the direction of pay. It needs the budget fixed and the same people in the field before and after.
+That is the one case where the lead tells the direction of pay. It needs the budget fixed and the same people in the field before and after, newcomers among them.
 
 ## What this part does not show
 

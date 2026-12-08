@@ -1,0 +1,181 @@
+## Lean names cited in chunks/e01-pay.md
+
+===== example_amplifying_numbers
+example_amplifying_numbers : leadTaken exampleQuick exampleSlow = 1 ∧
+  leadLeft exampleQuick exampleSlow = 4 ∧
+    leadBefore exampleQuick exampleSlow = 8 / 5 ∧ leadAfter 0 exampleQuick exampleSlow = 4
+===== example_amplifying_pay
+@example_amplifying_pay : ∀ {M E : ℝ},
+  0 < M →
+    0 < E →
+      pay M E E (Person.timeAfter 0 exampleQuick) (Person.timeAfter 0 exampleSlow) /
+            pay M E E exampleQuick.timeBefore exampleSlow.timeBefore =
+          13 / 10 ∧
+        pay M E E (Person.timeAfter 0 exampleSlow) (Person.timeAfter 0 exampleQuick) /
+            pay M E E exampleSlow.timeBefore exampleQuick.timeBefore =
+          13 / 25
+===== example_elastic
+@example_elastic : ∀ {A E : ℝ},
+  0 < A →
+    0 < E →
+      payAt A 2 E 0 (Person.timeAfter 0 exampleExpert) (Person.timeAfter 0 exampleNewcomer) /
+            payAt A 2 E 0 exampleExpert.timeBefore exampleNewcomer.timeBefore =
+          2 ∧
+        payAt A 2 E (27 / 2 * E) (Person.timeAfter 0 exampleExpert) (Person.timeAfter 0 exampleNewcomer) /
+            payAt A 2 E 0 exampleExpert.timeBefore exampleNewcomer.timeBefore =
+          1
+===== example_fixed_budget
+@example_fixed_budget : ∀ {M E : ℝ},
+  0 < M →
+    0 < E →
+      pay M E E (Person.timeAfter 0 exampleExpert) (Person.timeAfter 0 exampleNewcomer) /
+            pay M E 0 exampleExpert.timeBefore exampleNewcomer.timeBefore =
+          9 / 11 ∧
+        pay M E (9 / 2 * E) (Person.timeAfter 0 exampleExpert) (Person.timeAfter 0 exampleNewcomer) /
+            pay M E 0 exampleExpert.timeBefore exampleNewcomer.timeBefore =
+          1 / 2
+===== example_inelastic
+@example_inelastic : ∀ {A E : ℝ},
+  0 < A →
+    0 < E →
+      payAt A (1 / 2) E 0 (Person.timeAfter 0 exampleExpert) (Person.timeAfter 0 exampleNewcomer) /
+          payAt A (1 / 2) E 0 exampleExpert.timeBefore exampleNewcomer.timeBefore =
+        1 / 4
+===== example_numbers
+example_numbers : contributesBefore 24 exampleExpert ∧
+  ¬contributesBefore 24 exampleNewcomer ∧
+    contributesAfter 24 0 exampleNewcomer ∧
+      leadBefore exampleExpert exampleNewcomer = 129 / 8 ∧
+        leadAfter 0 exampleExpert exampleNewcomer = 9 / 2 ∧
+          gapBefore exampleExpert exampleNewcomer = 121 / 1032 ∧ gapAfter 0 exampleExpert exampleNewcomer = 7 / 18
+===== example_speedup
+example_speedup : speedup 0 exampleExpert = 4
+===== expertEquivalents
+expertEquivalents : ℝ → ℝ → ℝ → ℝ → ℝ
+===== expert_pay_change_door
+@expert_pay_change_door : ∀ {A ε E N m : ℝ},
+  0 < A →
+    0 < ε →
+      0 < E →
+        0 ≤ N →
+          0 ≤ m →
+            ∀ (x y : Person),
+              payAt A ε E N (Person.timeAfter m x) (Person.timeAfter m y) / payAt A ε E 0 x.timeBefore y.timeBefore =
+                (speedup m x ^ (ε - 1) / (1 + N / E / leadAfter m x y)) ^ (1 / ε)
+===== expert_pay_rises_iff_door
+@expert_pay_rises_iff_door : ∀ {A ε E N m : ℝ},
+  0 < A →
+    0 < ε →
+      0 < E →
+        0 ≤ N →
+          0 ≤ m →
+            ∀ (x y : Person),
+              payAt A ε E 0 x.timeBefore y.timeBefore < payAt A ε E N (Person.timeAfter m x) (Person.timeAfter m y) ↔
+                1 + N / E / leadAfter m x y < speedup m x ^ (ε - 1)
+===== fixed_budget_both_in
+@fixed_budget_both_in : ∀ {M E N m : ℝ},
+  0 < M →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            pay M E N (Person.timeAfter m x) (Person.timeAfter m y) / pay M E N x.timeBefore y.timeBefore =
+              (1 + N / E / leadBefore x y) / (1 + N / E / leadAfter m x y)
+===== fixed_budget_both_in_bound
+@fixed_budget_both_in_bound : ∀ {M E N m : ℝ},
+  0 < M →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            leadAfter m x y ≤ leadBefore x y →
+              leadAfter m x y / leadBefore x y ≤
+                pay M E N (Person.timeAfter m x) (Person.timeAfter m y) / pay M E N x.timeBefore y.timeBefore
+===== fixed_budget_door
+@fixed_budget_door : ∀ {M E N m : ℝ},
+  0 < M →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            pay M E N (Person.timeAfter m x) (Person.timeAfter m y) / pay M E 0 x.timeBefore y.timeBefore =
+              1 / (1 + N / E / leadAfter m x y)
+===== fixed_budget_pay_falls_iff_lead_narrows
+@fixed_budget_pay_falls_iff_lead_narrows : ∀ {M E N m : ℝ},
+  0 < M →
+    0 < E →
+      0 < N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            pay M E N (Person.timeAfter m x) (Person.timeAfter m y) < pay M E N x.timeBefore y.timeBefore ↔
+              leadAfter m x y < leadBefore x y
+===== fixed_budget_pay_unchanged_iff
+@fixed_budget_pay_unchanged_iff : ∀ {M E E' N N' s s' t t' : ℝ},
+  0 < M →
+    0 < E →
+      0 < E' →
+        0 ≤ N →
+          0 ≤ N' →
+            0 < s →
+              0 < s' →
+                0 < t →
+                  0 < t' →
+                    (pay M E' N' s' t' = pay M E N s t ↔ expertEquivalents E' N' s' t' = expertEquivalents E N s t)
+===== lead_narrows_pay_rises
+lead_narrows_pay_rises : ∃ x y A ε E N,
+  0 < A ∧
+    0 < ε ∧
+      0 < E ∧
+        0 < N ∧
+          leadAfter 0 x y < leadBefore x y ∧
+            payAt A ε E 0 x.timeBefore y.timeBefore < payAt A ε E N (Person.timeAfter 0 x) (Person.timeAfter 0 y)
+===== lead_widens_pay_falls
+lead_widens_pay_falls : ∃ x y B M E N,
+  0 < M ∧
+    0 < E ∧
+      0 < N ∧
+        contributesBefore B x ∧
+          ¬contributesBefore B y ∧
+            contributesAfter B 0 y ∧
+              leadBefore x y < leadAfter 0 x y ∧
+                pay M E N (Person.timeAfter 0 x) (Person.timeAfter 0 y) < pay M E 0 x.timeBefore y.timeBefore
+===== newcomers_take_most_iff
+@newcomers_take_most_iff : ∀ {M E N s t : ℝ},
+  0 < M → 0 < E → 0 < N → 0 < s → 0 < t → (M / 2 < N * pay M N E t s ↔ t / s < N / E)
+===== payAt_one
+payAt_one : ∀ (A E N s t : ℝ), payAt A 1 E N s t = pay A E N s t
+===== pay_eq
+@pay_eq : ∀ {M E N s t : ℝ}, 0 < E → 0 ≤ N → 0 < s → 0 < t → pay M E N s t = M / expertEquivalents E N s t
+===== pay_factor
+@pay_factor : ∀ {A ε E E' N N' s s' t t' : ℝ},
+  0 < A →
+    0 < ε →
+      0 < E →
+        0 < E' →
+          0 ≤ N →
+            0 ≤ N' →
+              0 < s →
+                0 < s' →
+                  0 < t →
+                    0 < t' →
+                      payAt A ε E' N' s' t' / payAt A ε E N s t =
+                        ((s / s') ^ (ε - 1) * (expertEquivalents E N s t / expertEquivalents E' N' s' t')) ^ (1 / ε)
+===== pay_ratio_at_one_price
+@pay_ratio_at_one_price : ∀ {p s t : ℝ}, 0 < p → 0 < s → 0 < t → p * (1 / s) / (p * (1 / t)) = t / s
+===== pay_ratio_eq_lead
+@pay_ratio_eq_lead : ∀ {M E N s t : ℝ}, 0 < M → 0 < E → 0 < N → 0 < s → 0 < t → pay M E N s t / pay M N E t s = t / s
+===== results_eq
+@results_eq : ∀ {E N s t : ℝ}, 0 < s → 0 < t → results E N s t = expertEquivalents E N s t / s
+===== room_at_unchanged_pay
+@room_at_unchanged_pay : ∀ {A ε E s s' t t' : ℝ},
+  0 < A →
+    0 < ε → 0 < E → 0 < s → 0 < s' → 0 < t → 0 < t' → payAt A ε (E * (s / s') ^ (ε - 1)) 0 s' t' = payAt A ε E 0 s t
+===== room_gt_one_iff
+@room_gt_one_iff : ∀ {g ε : ℝ}, 1 < g → (1 < g ^ (ε - 1) ↔ 1 < ε)
+===== spending_falls_iff
+@spending_falls_iff : ∀ {A ε p p' : ℝ}, 0 < A → 0 < p' → p' < p → (spending A ε p' < spending A ε p ↔ ε < 1)
+===== spending_rises_iff
+@spending_rises_iff : ∀ {A ε p p' : ℝ}, 0 < A → 0 < p' → p' < p → (spending A ε p < spending A ε p' ↔ 1 < ε)
+
+## Ledger entries for the source keys cited in chunks/e01-pay.md
+
