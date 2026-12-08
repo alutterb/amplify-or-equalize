@@ -150,7 +150,8 @@ Checked 2026-12-08. Read: abstract.
 
 ### [Kobak25]
 Dmitry Kobak, Rita González-Márquez, Emőke-Ágnes Horvát and Jan Lause. "Delving into LLM-assisted writing in biomedical publications through excess vocabulary." arXiv:2406.07016v5, 3 July 2025 (published in Science Advances, 2025). https://arxiv.org/abs/2406.07016
-Checked 2026-12-08. Read: abstract, section 2.1, related work, discussion.
+Checked 2026-12-08. Read: abstract, the opening of the introduction, section 2.1, related work, discussion.
+- The date we take for the arrival of the tools: "With the release of ChatGPT in November 2022"
 - "we study vocabulary changes in over 15 million biomedical abstracts from 2010–2024 indexed by PubMed, and show how the appearance of LLMs led to an abrupt increase in the frequency of certain style words. This excess word analysis suggests that at least 13.5% of 2024 abstracts were processed with LLMs."
 - The words: "Less common words with strong excess usage included delves (r = 28.0), underscores (r = 13.8), and showcasing (r = 10.7), together with their grammatical inflections".
 - Earlier lists it confirms: "Gray (2024) described a 2-fold increase in frequency for the words intricate and meticulously in 2023, while Liang et al. (2024b) identified pivotal, intricate, showcasing, and realm as the top LLM-preferred words based on a corpus of LLM-generated text." "We found 379 style words with highly elevated frequencies in 2024, and indeed all the above examples appear in our list."
@@ -226,3 +227,12 @@ Checked 2026-12-08. Read: the pages named, in full.
 - The top-tenth flag: "`value` is the share of works of the same type, publication year and subfield with fewer citations in the FWCI window (the publication year plus the three following years)." "a work with no citations in that window reads 0 and is never in the top 10% or top 1%"
 - Author profiles: "precision 97.1% (±0.5) and recall 91.6% (±0.8)"
 - Used for: what the fields we query mean, and the access limit that sized the analysis.
+
+## How the loop was run
+
+### [Kassis26]
+Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents." arXiv:2609.00065, 2026. https://arxiv.org/abs/2609.00065
+Checked 2026-12-08. Read: abstract.
+- "We present Scientific Agent Skills, an open library of 163 such procedures in 16 areas of practice"
+- "We report no task-level evaluation and no host selection rate."
+- Used for: the two procedures the researcher model followed, one for scientific writing and one for figures. Named in the accountability part.

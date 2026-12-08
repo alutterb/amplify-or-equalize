@@ -201,48 +201,54 @@ def cohort(year):
     return np.array([[int(row[c]) for c in columns] for row in rows])
 
 
-def thirds(authors):
-    """Drop authors with more than 500 prior works, order the rest by prior works, cut in three.
-    For each third: works per author and year in years 1 to 3 (baseline) and years 5 and 6 (after),
-    their quotient, and the share of the third with at least one work in years 5 and 6."""
+def cut(authors):
+    """Drop authors with more than 500 prior works, order the rest by prior works, cut in three."""
     authors = authors[authors[:, 0] <= 500]
     authors = authors[np.argsort(authors[:, 0], kind="stable")]
     size = len(authors) // 3
+    return authors[:size], authors[size:2 * size], authors[2 * size:]
+
+
+def growth(part):
+    """Works per author and year in years 5 and 6 (after), over the same in years 1 to 3 (baseline)."""
+    return float(part[:, 6:8].mean() / part[:, 2:5].mean())
+
+
+def thirds(authors):
+    """For each third of a cohort: its baseline, its after, their quotient, and the share of the
+    third with at least one work in years 5 and 6."""
     rows = []
-    for name, part in zip(("bottom", "middle", "top"), (authors[:size], authors[size:2 * size], authors[2 * size:])):
-        baseline, after = float(part[:, 2:5].mean()), float(part[:, 6:8].mean())
+    for name, part in zip(("bottom", "middle", "top"), cut(authors)):
         rows.append({
             "third": name,
             "authors": len(part),
             "prior_low": int(part[:, 0].min()),
             "prior_high": int(part[:, 0].max()),
-            "baseline": baseline,
-            "after": after,
-            "growth": after / baseline,
+            "baseline": float(part[:, 2:5].mean()),
+            "after": float(part[:, 6:8].mean()),
+            "growth": growth(part),
             "still_publishing": float(100 * (part[:, 6:8].sum(axis=1) > 0).mean()),
         })
     return rows
 
 
 def cohort_ratio(late, early, low=0):
-    """R of the plan: (growth of the top third over growth of a lower third) in the late cohort,
-    divided by the same in the early cohort. low=0 is the bottom third, low=1 the middle."""
-    def top_over_low(authors):
-        rows = thirds(authors)
-        return rows[2]["growth"] / rows[low]["growth"]
-    return top_over_low(late) / top_over_low(early)
+    """R of the plan, from the thirds of the two cohorts: (growth of the top third over growth of
+    a lower third) in the late cohort, divided by the same in the early cohort. low=0 is the bottom
+    third, low=1 the middle."""
+    return (growth(late[2]) / growth(late[low])) / (growth(early[2]) / growth(early[low]))
 
 
 def cohort_ratio_interval(low=0):
-    """R with the middle 95% of 2,000 resamples of the authors of each cohort."""
-    late, early = cohort(2019), cohort(2013)
+    """R with the middle 95% of 2,000 resamples of the authors within each cohort and third."""
+    late, early = cut(cohort(2019)), cut(cohort(2013))
     rng = np.random.default_rng(SEED)
     resampled = []
     for _ in range(RESAMPLES):
-        a = late[rng.integers(0, len(late), len(late))]
-        b = early[rng.integers(0, len(early), len(early))]
+        a = [part[rng.integers(0, len(part), len(part))] for part in late]
+        b = [part[rng.integers(0, len(part), len(part))] for part in early]
         resampled.append(cohort_ratio(a, b, low))
-    return float(cohort_ratio(late, early, low)), interval(resampled)
+    return cohort_ratio(late, early, low), interval(resampled)
 
 
 # M6. Are the authors new?
