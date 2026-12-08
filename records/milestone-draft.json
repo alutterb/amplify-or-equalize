@@ -3,6 +3,6 @@
   "title": "The claims and how they fared",
   "summary": "The write-up's summary parts passed review: five claims, each with what would show it false, the predictions made in advance with the one miss kept, and a draft forecast for 2026 that awaits the author. Two claims about the model are proved in Lean, two about publication data are partial or unsupported, one is a reading of a single field, and no person has tested any.",
   "chunk": "chunks/04-frame.md",
-  "review": "reviews/04-frame-round1.md",
-  "rounds": 1
+  "review": "reviews/04-frame-round2.md",
+  "rounds": 2
 }
