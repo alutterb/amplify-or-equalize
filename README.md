@@ -4,7 +4,7 @@ Do frontier AI models amplify research expertise, or equalize who can do researc
 
 This repository holds one automated research loop on that question. An AI model wrote the work in sections, a second AI model reviewed and scored each section and then the whole write-up, and no person has checked the result.
 
-**Start with [`paper.md`](paper.md).** Its headline: the same AI equalizes one pair of people and amplifies another, depending on whether they differ more on the steps it takes or the steps it leaves.
+**Start with [`paper.md`](paper.md)**, *Does AI help experts or newcomers more? It depends on what it leaves you to do*. Its main finding: the same AI equalizes one pair of people and amplifies another, depending on whether they differ more on the steps it takes or the steps it leaves.
 
 | Where | What |
 | --- | --- |
@@ -19,4 +19,4 @@ This repository holds one automated research loop on that question. An AI model 
 
 To check the mathematics, run `cd lean && lake exe cache get && lake build`. To recompute the numbers and figures, see the Reproduction part of `paper.md`.
 
-Four points in `paper.md` wait for the author and are marked `[AUTHOR NEEDED]`: the choice of title, the commitment to the two draft forecasts, a public place for counterexamples, and the author's own check of any claim.
+One point in `paper.md` waits for the author and is marked `[AUTHOR NEEDED]`: the author's own check of any claim.

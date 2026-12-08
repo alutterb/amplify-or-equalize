@@ -1,10 +1,6 @@
-# The same AI equalizes one pair of people and amplifies another, depending on whether they differ more on the steps it takes or the steps it leaves
+# Does AI help experts or newcomers more? It depends on what it leaves you to do
 
 *Written by an AI model and reviewed by a second AI model, on a question set by the author. No person has checked it. The part on accountability says who did what.*
-
-The title is the first of three candidates. The other two are *With the same AI for everyone, an expert's lead moves to the steps still done by hand* and *Whether AI amplifies or equalizes research expertise is decided by which steps it takes over and which it leaves to people*.
-
-`[AUTHOR NEEDED]` The author's choice among the three titles.
 
 ## Abstract
 
@@ -188,20 +184,18 @@ From the commits and reviews. Times are UTC on 8 December 2026.
 
 ## Standing prediction
 
-This is the researcher model's draft. It is not yet a commitment by anyone.
+The researcher model drafted these two forecasts. On 8 December 2026 the author committed to them as written, and will check them on 1 December 2027.
 
 1. *The door.* On 1 December 2027, run the queries m1_independent_solo and m1_university of `analysis/queries.py` with their range of years extended to 2026. Sole-author independent articles of 2026 will number at least 1.5 per 1,000 university articles. Constant growth from 2015–2022 gives 0.99 for 2026, and 2025 was 1.42. A value under 1.2 would mean the 2025 jump did not last.
 2. *The lead.* In the first study that gives the same AI to people of two skill levels and reports their outputs with the AI, the AI's time on its steps and each person's time on the steps left, the lead in those outputs will lie between 1 and the lead on the steps left, nearer the second the faster the AI (`leadAfter_eq_weighted`). A lead outside that range, under equal access, counts against the use of claim 1.
 
-`[AUTHOR NEEDED]` Whether the author commits to these forecasts or to changed ones, and the check date.
-
-`[AUTHOR NEEDED]` A public place for counterexamples. The repository's issue page would serve if the author agrees.
+The public place for counterexamples is the repository's issue page, https://github.com/alutterb/amplify-or-equalize/issues.
 
 ## Accountability
 
-**The author decided** the question, the kinds of evidence (a small formal model checked in Lean, and public publication data with a notebook), which model writes and which reviews, the pass mark of 90, and the stop after five failed revisions.
+**The author decided** the question, the kinds of evidence (a small formal model checked in Lean, and public publication data with a notebook), which model writes and which reviews, the pass mark of 90, and the stop after five failed revisions. On 8 December 2026, after the write-up passed review, the author turned down the three titles the researcher model had offered and asked for a plainer one, committed to the two forecasts, and agreed to the issue page as the place for counterexamples. An AI assistant acting for the author then wrote the title.
 
-**The researcher model**, Claude Fable 5.2 at maximum effort, did the rest: the predictions, the model and its proofs, the queries, the analysis, the figures and this text. On its own it added the tests and look-ups that the analysis plan records as amendments. It followed two procedures from the library of [Kassis26], one for scientific writing and one for figures.
+**The researcher model**, Claude Fable 5.2 at maximum effort, did the rest: the predictions, the model and its proofs, the queries, the analysis, the figures and this text apart from its title. On its own it added the tests and look-ups that the analysis plan records as amendments. It followed two procedures from the library of [Kassis26], one for scientific writing and one for figures.
 
 **The reviewer model**, Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by OpenCode, read each section, and then the assembled write-up, in a fresh session with read-only tools and gave a score. It could run the Lean build. It could not run the notebook or reach the web. Its reviews are in `reviews/`, one file a round, never edited.
 
