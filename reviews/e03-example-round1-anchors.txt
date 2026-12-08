@@ -1,0 +1,168 @@
+## Lean names cited in chunks/e03-example.md
+
+===== career_repays_fixed_budget_door_zero_iff
+@career_repays_fixed_budget_door_zero_iff : ∀ {VT VW σ w π M E N : ℝ},
+  0 < VW →
+    0 < w →
+      0 < breakEven VT VW σ →
+        0 < M →
+          0 < E →
+            0 ≤ N →
+              ∀ (x y : Person),
+                untrainedValue VT VW w ≤
+                    trainedValue VT VW σ w
+                      (π *
+                          (pay M E N (Person.timeAfter 0 x) (Person.timeAfter 0 y) /
+                            pay M E 0 x.timeBefore y.timeBefore) *
+                        w) ↔
+                  N / E ≤ leadLeft x y * (π / breakEven VT VW σ - 1)
+===== galaxy_scenarios
+galaxy_scenarios : speedup 0 galaxyExpert = 11 / 5 ∧
+  leadBefore galaxyExpert galaxyToolsNewcomer = 145 / 11 ∧
+    leadAfter 0 galaxyExpert galaxyToolsNewcomer = 5 ∧
+      leadBefore galaxyExpert galaxyEvenNewcomer = 10 ∧
+        leadAfter 0 galaxyExpert galaxyEvenNewcomer = 10 ∧
+          leadBefore galaxyExpert galaxyJudgmentNewcomer = 130 / 11 ∧
+            leadAfter 0 galaxyExpert galaxyJudgmentNewcomer = 20
+===== leadAfter_zero
+leadAfter_zero : ∀ (x y : Person), leadAfter 0 x y = leadLeft x y
+===== lead_narrows_iff
+lead_narrows_iff : ∀ (x y : Person), leadAfter 0 x y < leadBefore x y ↔ leadLeft x y < leadTaken x y
+===== newcomer_living_iff
+@newcomer_living_iff : ∀ {w π M E N m : ℝ},
+  0 < w →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            pay M E 0 x.timeBefore y.timeBefore = π * w →
+              (w ≤ pay M N E (Person.timeAfter m y) (Person.timeAfter m x) ↔ leadAfter m x y + N / E ≤ π)
+
+## Ledger entries for the source keys cited in chunks/e03-example.md
+
+### [Carnall23]
+A. C. Carnall and twelve others. "A massive quiescent galaxy at redshift 4.658." Nature, 2023. https://doi.org/10.1038/s41586-023-06158-6 (copy read: https://arxiv.org/abs/2301.11413v2)
+Checked 2026-12-08. Read: abstract, the methods section on data, and the data availability statement. The arXiv page was read for the dates.
+- "Here we report the spectroscopic confirmation of a massive quiescent galaxy, GS-9209, at redshift, z = 4.658, just 1.25 billion years after the Big Bang, using JWST NIRSpec."
+- "The spectroscopic data shown in Figure 1 were taken on 16th November 2022."
+- First posted: "[v1] Thu, 26 Jan 2023"
+- "This programme has a 12-month proprietary period, and data will automatically become publicly available via MAST on 16th November 2023."
+- Used for: one of the discoveries behind the open problem, and the 71 days between its observation and its first posting.
+
+### [deGraaff25]
+Anna de Graaff and twenty-four others. "Efficient formation of a massive quiescent galaxy at redshift 4.9." arXiv:2404.05683v3, 1 October 2024. https://arxiv.org/abs/2404.05683
+Checked 2026-12-08. Read: abstract, the methods section on observations, and the data availability statement. The arXiv page was read for the dates.
+- "According to current galaxy formation models, systems with such rapid stellar mass growth and early quenching are too rare to plausibly occur in the small area probed spectroscopically with JWST."
+- "RUBIES-EGS-QG-1 (R.A. 214.9155459, Dec. 52.9490183) was observed in March 2024"
+- First posted: "[v1] Mon, 8 Apr 2024"
+- Its data: "publicly available in the DAWN JWST Archive"
+- Used for: a third discovery, posted at most 38 days after its observation, with its data in a public archive.
+
+### [DJA]
+Cosmic Dawn Center. "NIRSpec spectra", the DAWN JWST Archive. https://dawn-cph.github.io/dja/spectroscopy/nirspec
+Checked 2026-12-08. Read: the page's introduction.
+- "Here you can find various ways to access uniformly-reduced public NIRSpec datasets"
+- "Searchable table of all public spectra reduced so far"
+- "The msaexp software used to process the"
+- Used for: that the spectra of this telescope's public programs are published already reduced, with the software that reduced them.
+
+### [Glazebrook24]
+Karl Glazebrook and seventeen others. "A massive galaxy that formed its stars at z ∼ 11." Nature, 2024. https://doi.org/10.1038/s41586-024-07191-9 (copy read: https://arxiv.org/abs/2308.05606v3)
+Checked 2026-12-08. Read: the opening paragraphs, the methods section on observations and fitting, and the author contributions. The arXiv page was read for the dates.
+- "We observed the galaxy ZF-UDS-7329 with JWST on August 1st 2022"
+- First posted: "[v1] Thu, 10 Aug 2023"
+- Two fitting codes, to bound the error of method: "the potential systematic errors we also fit the spectrum using the code Prospector"
+- "All software packages used in this analysis are publicly available."
+- Used for: a second discovery, which took 374 days from observation to first posting, and for how its authors check an inferred history of star formation.
+
+### [JWSTCycle4TAC]
+Space Telescope Science Institute. "JWST Cycle 4 TAC Results." STScI Newsletter, volume 42, issue 1, 2025. https://www.stsci.edu/contents/newsletters/2025-volume-42-issue-01/jwst-cycle-4-tac-results
+Checked 2026-12-08. Read in full.
+- "The total time request of the submitted 2,377 proposals was 75,138 hours (for 8,500 hours available in Cycle 4), corresponding to an over-subscription of around 9:1."
+- "The Science Program is comprised of 274 proposals, with an acceptance rate of 1 in 8.6 for proposals and 1 in 8.7 for hours."
+- "They were submitted by a worldwide community of 6,730 unique investigators from 61 countries"
+- One step of the panels' work: "Reviewed team expertise for top ranked proposals."
+- Used for: the telescope's fixed budget of observing time and how it is given out.
+
+### [JWSTDataRights]
+Space Telescope Science Institute. "JWST Data Rights and Duplications - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-data-rights-and-duplications-cycle-4
+Checked 2026-12-08. Read: the section on the exclusive access period.
+- "For Very Small, Small and Medium GO proposals and for Survey proposals, by default this period is 12 months following the date on which the data are archived."
+- "At the end of the exclusive access period, the data become available without restriction through the MAST Archive."
+- "Data taken under the Treasury, Calibration, and Large Program categories will by default have no exclusive access period."
+- Used for: when the telescope's data become public.
+
+### [JWSTSelection]
+Space Telescope Science Institute. "JWST Proposal Selection Procedures - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-proposal-selection-procedures-cycle-4
+Checked 2026-12-08. Read: the body of the page. The saved text also holds the site's menus.
+- "The review panels will follow dual anonymous protocols, with the exception of a team expertise review for the highest-ranked proposals after ranking has been completed."
+- "Reviewers will be instructed to evaluate these criteria based on what is written in the proposal."
+- Used for: how proposals for telescope time are judged. The reviewers do not see who wrote a proposal until the ranking is done.
+
+### [JWSTSubmission]
+Space Telescope Science Institute. "JWST Proposal Submission Policies - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-proposal-submission-policies-cycle-4
+Checked 2026-12-08. Read: the body of the page. The saved text also holds the site's menus.
+- "Investigators of any nationality or affiliation may submit and be included on JWST proposals. Institutional endorsement is not required for proposal submission. All proposals are reviewed without regard to the nationalities or affiliations of the investigators."
+- Used for: who may ask for time on the telescope.
+
+### [MASTImpact25]
+Richard A. Shaw, Jenny L. Novacescu and thirty-two others. "The Impact of the MAST Data Archive." arXiv:2512.18101, 19 December 2025. https://arxiv.org/abs/2512.18101
+Checked 2026-12-08. Read: abstract and the passage on the share of archival papers.
+- "For HST in general, a first publication appears within 1.5 yr for 50% of observing programs, and within 3.8 yr for 80% of programs."
+- On this telescope: "the fraction of non-GO papers (about one-third) is quite large considering that science operations began only in 2022 July"
+- Used for: how long a first paper usually takes after an observation on the older space telescope, and that about a third of the papers using this telescope's data already come from people other than the team that won the observing time.
+
+### [Mephisto24]
+Zechang Sun, Yuan-Sen Ting, Yaobo Liang, Nan Duan, Song Huang and Zheng Cai. "Interpreting Multi-band Galaxy Observations with Large Language Model-Based Agents." arXiv:2409.14807v2, 4 August 2025. https://arxiv.org/abs/2409.14807
+Checked 2026-12-08. Read: abstract.
+- "mephisto attains near-human proficiency in reasoning about galaxies’ physical scenarios"
+- "This represents the first demonstration of agentic research in astronomy"
+- Used for: a published AI system that does one of the example's steps, fitting models of a galaxy's light to observations.
+
+### [Nanayakkara25]
+Themiya Nanayakkara and others. "The formation histories of massive and quiescent galaxies in the 3 < z < 4.5 Universe." arXiv:2410.02076. https://arxiv.org/abs/2410.02076
+Checked 2026-12-08. Read: abstract.
+- "The assumed SFH prior influences the star formation rate at early times, where spectral diagnostic power is limited."
+- "extending spectral fitting beyond the rest-frame optical regime reduces the inferred average star formation rates in the earliest time bins of the SFH reconstruction"
+- Used for: what checking means in this problem. The inferred history of a galaxy's star formation depends on choices the analyst makes, and the data cannot settle them alone. SFH is the paper's abbreviation for star-formation history.
+
+### [NSCG23]
+National Center for Science and Engineering Statistics. National Survey of College Graduates 2023 (NSF 25-322), Table 4-1, "Median annual salary of full-time employed college graduates, by major occupation, age, level of highest degree, and sex: 2023". https://ncses.nsf.gov/pubs/nsf25322/assets/data-tables/tables/nsf25322-tab004-001.pdf
+Checked 2026-12-08. Read: the table and its notes, in the PDF and in the spreadsheet version.
+- The columns are all degrees, bachelor's, master's, doctorate and professional, each as total, female and male. "All occupations | 85,000 | 75,000 | 100,000 | 78,000 | 66,000 | 90,000 | 93,000 | 80,000 | 118,000 | 110,000 | 98,000 | 121,000"
+- "S&E occupations | 110,000 | 98,000 | 116,000 | 102,000 | 91,000 | 106,000 | 122,000 | 105,000 | 130,000 | 120,000 | 103,000 | 127,000"
+- "Biological, agricultural, and other life scientists | 80,000 | 79,000 | 82,000 | 62,000 | 60,000 | 62,000 | 70,000 | 70,000 | 70,000 | 107,000"
+- "Computer and mathematical scientists | 120,000 | 109,000 | 120,000 | 110,000 | 100,000 | 113,000 | 133,000 | 120,000 | 140,000 | 146,000"
+- "Physical and related scientists | 83,000 | 77,000 | 88,000 | 70,000 | 70,000 | 70,000 | 80,000 | 76,000 | 83,000 | 119,000"
+- "Social and related scientists | 86,000 | 84,000 | 90,000 | 87,000 | 85,000 | 87,000 | 83,000 | 76,000 | 92,000 | 90,000"
+- "Engineers | 115,000 | 105,000 | 116,000 | 104,000 | 99,000 | 105,000 | 130,000 | 116,000 | 134,000 | 130,000"
+- Used for: the pay of doctorate holders against bachelor's and master's degree holders within one kind of occupation, from one survey.
+
+### [ReplicationBench25]
+Christine Ye and twelve others. "ReplicationBench: Can AI Agents Replicate Astrophysics Research Papers?" arXiv:2510.24591v2, 23 November 2025. https://arxiv.org/abs/2510.24591
+Checked 2026-12-08. Read: abstract and introduction.
+- "ReplicationBench is extremely challenging for current frontier language models: even the best-performing language models score under 20%."
+- "Astrophysics, where research relies heavily on archival data and computational study while requiring little real-world experimentation, is a particularly useful testbed for AI agents in scientific research."
+- Used for: a measured test of AI agents on redoing published astrophysics papers. By it, the author's premise did not hold for this field in late 2025.
+
+### [vonHippel15]
+Ted von Hippel and Courtney von Hippel. "To Apply or Not to Apply: A Survey Analysis of Grant Writing Costs and Benefits." PLOS ONE, 4 March 2015. https://doi.org/10.1371/journal.pone.0118494 (copy read: https://arxiv.org/abs/1503.04201)
+Checked 2026-12-08. Read: abstract, methods and the first results section.
+- "We find that the average proposal takes 116 PI hours and 55 CI hours to write"
+- "116 PI and 55 CI hours likely represents a minimum commitment of one month of" full-time effort.
+- Used for: the time one grant proposal takes its lead author, from a survey of astronomers and psychologists. It is about grant proposals, not proposals for telescope time.
+
+### [Weibel25]
+Andrea Weibel and twenty-eight others. "RUBIES Reveals a Massive Quiescent Galaxy at z=7.3." arXiv:2409.03829v2, 25 February 2025 (accepted by The Astrophysical Journal). https://arxiv.org/abs/2409.03829
+Checked 2026-12-08. Read: abstract and the section on observations. The arXiv page was read for the dates.
+- "NIRSpec spectra for RUBIES-UDS-QG-z7 were obtained on July 25, 2024"
+- First posted: "[v1] Thu, 5 Sep 2024"
+- Used for: a fourth discovery, posted 42 days after its observation.
+
+### [Weller25]
+Emma Jane Weller, Fabio Pacucci, Yueying Ni, Lars Hernquist and Minjung Park. "Discrepancies Between JWST Observations and Simulations of Quenched Massive Galaxies at $z > 3$: A Comparative Study With IllustrisTNG and ASTRID." The Astrophysical Journal 979(2), 2025. https://doi.org/10.3847/1538-4357/ada360 (copy read: https://arxiv.org/abs/2406.02664)
+Checked 2026-12-08. Read: abstract and introduction.
+- "both simulations significantly underestimate the comoving number density of quenched massive galaxies at z ≳ 3 compared to JWST observations by up to ∼ 2 dex"
+- "our findings suggest the need for improved physical models of AGN feedback in galaxy formation simulations"
+- Used for: why the question is open. Two leading simulations produce up to about a hundred times too few of these galaxies.
+
