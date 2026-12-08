@@ -99,20 +99,26 @@ show() {
   echo
 }
 
-# For the write-up: the number of words in each part, so a part over its budget shows.
+# For the write-up: the number of words in each part, so a part over its budget shows. A word
+# is a token with a letter or a digit in it, so table rules and list dashes are not counted.
 part_words() {
   awk '
-    function flush() { if (title != "") printf "%6d  %s\n", words, title }
+    function flush() {
+      printf "%6d  %s\n", words, title
+      if (title ~ /^## Appendix/) appendix = 1
+      if (!appendix) main += words
+    }
+    BEGIN { title = "(title and note, before the first heading)" }
     /^## / { flush(); title = $0; words = 0; next }
-    { words += NF }
-    END { flush() }
+    { for (i = 1; i <= NF; i++) if ($i ~ /[A-Za-z0-9]/) words++ }
+    END { flush(); printf "%6d  parts 1 to 12 together (everything before the appendix)\n", main }
   ' "$1"
 }
 
 # Print the second part of the message: the file under review, then everything that goes with it.
 contents() {
   if [ "$chunk" = paper.md ]; then
-    echo "Words in each part of paper.md (the line of the heading itself is not counted):"
+    echo "Words in each part of paper.md (the line of a heading is not counted, nor is a token with no letter or digit in it, such as a table rule):"
     part_words paper.md
     echo
   fi
