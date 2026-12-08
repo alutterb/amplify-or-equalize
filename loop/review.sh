@@ -41,9 +41,12 @@ if [ -e "$out" ]; then
 fi
 mkdir -p reviews
 
-# The full write-up is read cold, with its own instructions.
+# A full write-up is read cold, with its own instructions. The chunks of the economics round
+# (chunks/e00-plan.md onward) and its write-up, economics.md, have instructions of their own.
 case "$chunk" in
   paper.md) prompt=loop/reviewer-prompt-paper.md ;;
+  economics.md) prompt=loop/reviewer-prompt-economics-paper.md ;;
+  chunks/e[0-9]*) prompt=loop/reviewer-prompt-economics.md ;;
   *) prompt=loop/reviewer-prompt.md ;;
 esac
 
@@ -117,9 +120,9 @@ part_words() {
 
 # Print the second part of the message: the file under review, then everything that goes with it.
 contents() {
-  if [ "$chunk" = paper.md ]; then
-    echo "Words in each part of paper.md (the line of a heading is not counted, nor is a token with no letter or digit in it, such as a table rule):"
-    part_words paper.md
+  if [ "$chunk" = paper.md ] || [ "$chunk" = economics.md ]; then
+    echo "Words in each part of $chunk (the line of a heading is not counted, nor is a token with no letter or digit in it, such as a table rule):"
+    part_words "$chunk"
     echo
   fi
   echo "The contents of the files named above follow, each under a line with its path, so you do"
