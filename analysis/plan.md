@@ -76,4 +76,9 @@ Then M2, M3 and M4 (about 100 credits), then M5 and M6 (about 250 credits).
 
 ## Amendments
 
-None yet.
+**8 December 2026, after the first run of M1 (its main series and M0), before any other query.** The rate r did not rise by steady amounts from 2015 to 2022. It rose by a steady proportion, about 26% a year. Tests 1 and 2 of M1 are easy to pass on such a series whether or not anything changed in 2023, and both passed. We add a third test, and say here that it was added after seeing the main series.
+
+- Test 3 of M1: fit a straight line to the logarithm of r over 2015–2022, which is growth at a constant rate, and extend it to 2024 and 2025. The door opened faster in the years of the tools only if the observed r is above that line in both years.
+- The same for M3: beside the quotient of test 1, each field also gets the observed mean of r over 2024–2025 divided by what constant growth from 2015–2022 gives for those years. The rank correlation of D3 is reported for both.
+
+`analysis/door.py` computes the three tests. Its output on the first run is `analysis/data/m1_smallest.txt`.

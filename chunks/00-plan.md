@@ -110,6 +110,16 @@ The order is the order of the table. The write-up is then assembled as `paper.md
 
 Part 4 needs a first figure that carries the headline claim alone. It will show, for an amplifying pair and an equalizing pair, the two step leads on one axis, the lead before lying between them, and the lead after sitting on the lead of the steps left.
 
+## Added after the riskiest step was run
+
+The plan above was committed first, then the analysis plan's three smallest queries were run (8 December 2026, 12 of the day's 1,000 credits). The output is `analysis/data/m1_smallest.txt`.
+
+The count works. Articles whose printed affiliation contains *independent researcher* number 697 in 2015 and 14,397 in 2025, so the series is large enough to read and the fallback is not needed.
+
+The result is not the one we expected. Per 1,000 university articles the rate goes from 0.60 and 0.71 in 2018 and 2019 to 2.33 and 2.98 in 2024 and 2025. That is 4.06 times the earlier level, so prediction D1 holds by its own threshold of 1.5, and the rate is also above a straight line fitted to 2015–2022. But the rate had been growing by about 26% a year since 2015, long before the tools. A line of constant growth fitted to 2015–2022 gives 2.41 and 3.04 for 2024 and 2025, and the observed values sit just under it. So the two tests we registered were too easy: a series that grows by a steady proportion passes them with no change at all in 2023. We added the constant-growth comparison to the analysis plan as an amendment, marked as made after seeing these numbers.
+
+What this changes. Claim 3 cannot stand as written. The record does show more papers each year from people who call themselves independent researchers, but on this first count the years of the tools continue an older trend and do not speed it up. Chunk `02-record` will report it that way, and the measurements still to run (who uses the writing help, the fields, the newcomers, the reach) will say whether anything in that group changed with the tools. Claims 1, 2 and 5 do not depend on it.
+
 ## What could sink it
 
 - The model has two kinds of step and fixed times. It has no learning, so it cannot say whether a newcomer who never solves a problem still learns to pose and check one.

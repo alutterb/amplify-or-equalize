@@ -1,0 +1,18 @@
+Main series: m1_independent per 1,000 of m1_university
+  year  numerator  denominator  per 1,000  growth of the rate
+  2015        697      2364533      0.295  
+  2016        938      2451718      0.383  +29.8%
+  2017       1258      2615363      0.481  +25.7%
+  2018       1682      2817623      0.597  +24.1%
+  2019       2162      3047188      0.710  +18.9%
+  2020       3169      3438479      0.922  +29.9%
+  2021       4707      3671325      1.282  +39.1%
+  2022       5600      3750253      1.493  +16.5%
+  2023       7223      3949254      1.829  +22.5%
+  2024      10072      4326778      2.328  +27.3%
+  2025      14397      4828132      2.982  +28.1%
+  test 1, mean (2024, 2025) over mean (2018, 2019): 4.06 (D1 holds if at least 1.5)
+  2024: observed 2.328, straight line from 2015-2022 1.708 (test 2), constant growth from 2015-2022 2.406 (test 3)
+  2025: observed 2.982, straight line from 2015-2022 1.878 (test 2), constant growth from 2015-2022 3.035 (test 3)
+  growth per year of the constant-growth fit: 26.2%
+
