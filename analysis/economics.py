@@ -254,6 +254,21 @@ def report_newcomer():
         print(f"  worked example, {label}, lead {left}, premium {physical:.2f}: {physical / left:.3f}")
 
 
+def report_forecast():
+    """Fifth amendment: where the rise of 2026 is, and the baseline of the standing prediction."""
+    total = counts("e1_independent_2026")
+    independent = counts("e2_independent_journal_field_2026")
+    university = counts("e2_university_journal_field_2026")
+    rise, in_journals = total[2026] - total[2025], independent[2026] - independent[2025]
+    print(f"Independent articles rose by {rise} from 2025 to 2026, and by {in_journals} in journals: "
+          f"{1 - in_journals / rise:.0%} of the rise is outside journals")
+    rate = {year: 1000 * independent[year] / university[year] for year in independent}
+    growth = (rate[2022] / rate[2015]) ** (1 / 7)
+    print(f"Journals only: the rate grew {growth - 1:.1%} a year from 2015 to 2022. At that pace from 2022 it is "
+          + " and ".join(f"{rate[2022] * growth ** (year - 2022):.2f} in {year}" for year in (2026, 2027))
+          + f". Observed for 2026 so far: {rate[2026]:.2f}")
+
+
 def days(paper):
     """Days from the observation to the first posting of one paper."""
     x = inputs()
@@ -314,3 +329,5 @@ if __name__ == "__main__":
     report_checks()
     print()
     report_newcomer()
+    print()
+    report_forecast()
