@@ -10,11 +10,11 @@ The question asks whether AI amplifies expertise or equalizes it. Our issue was 
 
 The key insight was that a result is made in steps, and an AI takes over some of them and leaves the rest. On the steps it takes over, everyone with access has the same machine. So whatever separated two people on those steps is gone, and they can only differ on the steps they still do by hand.
 
-The model is that and nothing more. One result (a paper, a proof) costs a person some time, and we split the time in two: the time on the steps the AI will take over, and the time on the steps it leaves (`Person`). Before the AI a result costs the sum. With the AI it costs the machine's time on its steps, which is the same for everyone and is zero or more, plus the person's own time on the steps left. A person's output is results per unit of time.
+The model is that and nothing more. One result (a paper, a proof) costs a person some time, and we split the time in two, both positive: the time on the steps the AI will take over, and the time on the steps it leaves (`Person`). Before the AI a result costs the sum. With the AI it costs the machine's time on its steps, which is the same for everyone and is zero or more, plus the person's own time on the steps left. A person's output is results per unit of time.
 
 We compare two people in three ways.
 
-- The **lead** of one person over another is the ratio of their outputs (`leadBefore_eq_output_ratio`, `leadAfter_eq_output_ratio`). The AI *amplifies* expertise for a pair when the lead of the one ahead widens, and *equalizes* when it narrows.
+- The **lead** of one person over another is the ratio of their outputs (`leadBefore_eq_output_ratio`, `leadAfter_eq_output_ratio`). Since output is one over time, x's lead over y is y's time divided by x's. The AI *amplifies* expertise for a pair when the lead of the one ahead widens, and *equalizes* when it narrows toward 1.
 - The **gap** is the difference of their outputs.
 - The **door**: a person *contributes* when one result fits in the time they have, which we call their budget. The AI *opens the door* for someone who could not finish a result before and can now.
 
@@ -24,7 +24,7 @@ How much a group's results are read and cited, their *reach*, is outside the mod
 
 Take an expert x and a newcomer y. Each kind of step has its own lead: how many times longer y needs than x on the steps the AI will take over, and the same on the steps left.
 
-Before the AI, the lead on the whole result is a weighted average of those two, weighted by how x's time divides between the two kinds of step (`leadBefore_eq_weighted`). So it lies between them (`leadBefore_between`). With an AI that takes no time, the lead is exactly the lead on the steps left (`leadAfter_zero`). Hence with such an AI the lead widens exactly when the lead on the steps left is the larger of the two, and narrows exactly when it is the smaller (`lead_widens_iff`, `lead_narrows_iff`).
+Before the AI, the lead on the whole result is a weighted average of those two, weighted by how x's time divides between the two kinds of step (`leadBefore_eq_weighted`). So it lies between them (`leadBefore_between`). With an AI that takes no time, the lead is exactly the lead on the steps left (`leadAfter_zero`). Hence with such an AI the lead widens exactly when the lead on the steps left is the larger of the two, and narrows exactly when it is the smaller (`lead_widens_iff`, `lead_narrows_iff`). A narrowing lead stays above 1 as long as x is still the faster one on the steps left. If y is faster there, the lead falls below 1 and y is the one ahead.
 
 In shares of time the condition is easier to see. The AI gives each person back the time they were spending on its steps. With an AI that takes no time, the lead of x over y widens exactly when x was the one spending the larger share of their time on those steps (`lead_widens_iff_share`).
 
@@ -32,9 +32,9 @@ Figure 1 shows one pair of each kind. In pair A the expert needs 6 months on the
 
 ![Two pairs on one axis of leads: in pair A the lead falls from 16.1 to 4.5, in pair B it rises from 1.6 to 4.](../analysis/figures/fig1-model.png)
 
-*Figure 1. The lead before lies between the two step leads. Once the AI takes over its steps, the lead moves to the lead on the steps left: down in pair A, up in pair B. The numbers are invented and Lean checks the arithmetic.*
+*Figure 1. The lead before lies between the two step leads. Once an AI that takes no time takes over its steps, the lead moves to the lead on the steps left: down in pair A, up in pair B. The numbers are invented and Lean checks the arithmetic.*
 
-So the same AI, with the same access for both people, equalizes one pair and amplifies another. In the model, *AI is an amplifier* and *AI is an equalizer* are both false as statements about every pair. Which one holds for a given pair can be read from two ratios.
+So the same AI, with the same access for both people, equalizes one pair and amplifies another. In the model, *AI is an amplifier* and *AI is an equalizer* are both false as statements about every pair. Which one holds for a given pair, when the AI takes no time, can be read from two ratios.
 
 ## The gap and the door
 
@@ -42,7 +42,7 @@ The ratio and the difference can move in opposite directions (`gap_widens_while_
 
 The door depends on less. With the AI, a person contributes when the machine's time plus their own time on the steps left fits in their budget. Their time on the steps the AI takes over no longer enters. Two people with the same budget who need the same time on the steps left both contribute or neither does (`entry_ignores_taken`), and a person whose steps left exceed their budget cannot contribute however fast the machine is (`not_contributesAfter_of_left_gt`). Give the newcomer of pair A a budget of 24 months. Before the AI one result takes 129 months and the newcomer is out. With the AI it takes 9 and the newcomer is in (`example_numbers`). The door can also open for one person while the lead between two others widens (`door_opens_and_lead_widens`).
 
-The author's second picture, hobbyists forming a collective, is about numbers of people. With the AI, N people like y together produce more than one person like x exactly when N is larger than x's lead over y (`collective_outproduces_iff`). In pair A that is five newcomers, since the lead is 4.5. The count assumes they do not repeat each other's results and lose no time coordinating.
+The author's second picture, hobbyists forming a collective, is about numbers of people. With the AI, N people like y together produce more than one person like x exactly when N is larger than x's lead over y (`collective_outproduces_iff`). In pair A that is five newcomers, since the lead is 4.5. The count assumes each of them gets through the door. It also assumes they do not repeat each other's results and lose no time coordinating.
 
 ## Under the premise
 
@@ -54,4 +54,4 @@ So under the premise the question turns into how far apart people are on posing 
 
 The same pages mark where expertise is still needed. "Working out what Erdős intended may require some expertise in the subject" [ErdosCaveats], and "it is best if the statement of the result is formalized by a human or a third party rather than by the AI doing the proof" [ErdosWhatToDo]. So posing has not gone away there, since someone still has to work out what the problem means and state it formally.
 
-This is one field and a handful of cases, and the maintainers warn that the problems solved need not have been hard ones, since "Absence of past progress may reflect obscurity rather than difficulty" [ErdosCaveats]. It shows the reading is possible, and it is our weakest claim.
+This is one field and a handful of cases, and the maintainers warn that the problems solved need not have been hard ones, since "Absence of past progress may reflect obscurity rather than difficulty" [ErdosCaveats]. It shows the reading is possible, and that reading is our weakest claim.
