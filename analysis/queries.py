@@ -66,4 +66,13 @@ FOLLOWUPS = {
     # Third amendment. S4306400562 is the repository Zenodo.
     "f2_zenodo_all": f"get the count of articles where source is S4306400562 {YEARS}",
     "f2_no_institution": f"get the count of articles where institution is unknown {YEARS}",
+    # Fifth amendment.
+    "f3_university_solo": f"get the count of articles where {UNIVERSITY} and authors count is 1 {YEARS}",
+    "f3_all_solo": f"get the count of articles where authors count is 1 {YEARS}",
+    "f3_independent_solo_marker": (
+        f"get the count of articles where {INDEPENDENT} and authors count is 1 and abstract has {MARKERS} {YEARS}"
+    ),
+    "f3_independent_solo_abstract": (
+        f"get the count of articles where {INDEPENDENT} and authors count is 1 and it has an abstract {YEARS}"
+    ),
 }

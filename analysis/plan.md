@@ -105,3 +105,9 @@ F1 is a look-up to explain surprises. It is not a test, and whatever it shows is
 **8 December 2026, after M6 was run, before M5.** The newcomer share came out about twice as high in 2025 as in 2019. Part of that could come from the database and not from people: it builds author profiles as papers arrive, and a recent paper is more often left without a profile or put on a fresh one. So we add a control, marked as added after seeing M6:
 
 - M6b: the same draw and the same count for sole-author articles of the University group, 500 for 2019 and 500 for 2025. If the newcomer share rises as much there, the rise in M6 says nothing about independent researchers.
+
+**8 December 2026, after M5 and M6b were run.** Three more look-ups and two extra computations, all added after seeing results and reported as such:
+
+- F3: sole-author articles by year for University and for All, to see whether the doubling of sole-author Independent articles in 2025 is shared by everyone. And the marker share of M2 for sole-author Independent articles by year.
+- M3 as registered leaves only three fields, too few for a rank correlation. We also report it with the minimum lowered to 100 Independent articles in 2018–2019, and say that this version was chosen afterwards.
+- M5 uses means, and a few profiles with hundreds of works a year move a mean. Beside the registered ratio we report the share of each third with at least one work in the two later years.
