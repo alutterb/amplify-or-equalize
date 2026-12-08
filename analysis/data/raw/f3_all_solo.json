@@ -1,0 +1,164 @@
+{
+ "name": "f3_all_solo",
+ "oql": "get the count of articles where authors count is 1 by year from 2015–2025",
+ "fetched": "2026-12-08T05:38:22Z",
+ "credits_used_today": "1",
+ "credits_remaining_today": "572",
+ "response": {
+  "meta": {
+   "count": 18249839,
+   "db_response_time_ms": 208,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 11,
+   "rows_count": 11,
+   "more_groups": false,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "year",
+     "column_id": "publication_year",
+     "kind": "column",
+     "has_ids": false,
+     "key_order": "year"
+    }
+   ],
+   "es_calls": 1,
+   "elapsed_ms": 217,
+   "steps": [
+    {
+     "step": "calculating the groups",
+     "at_ms": 0
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 216
+    }
+   ],
+   "cost": {
+    "credits": 1,
+    "usd": 0.0001,
+    "steps": [
+     {
+      "what": "the starting set",
+      "credits": 1
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count of articles where authors count is 1 by year from 2015–2025",
+    "x_new_oql": "get the count of articles where authors count is 1 by year from 2015–2025",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "authors_count",
+       "value": 1
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2015,
+       "operator": ">="
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2025,
+       "operator": "<="
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "publication_year"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      }
+     ]
+    },
+    "url": null,
+    "order": "oldest first",
+    "order_default": true
+   },
+   "cost_usd": 0.0001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 18249839
+   }
+  },
+  "group_by": [
+   {
+    "key": "2015",
+    "key_display_name": "2015",
+    "count": 2242428
+   },
+   {
+    "key": "2016",
+    "key_display_name": "2016",
+    "count": 1993266
+   },
+   {
+    "key": "2017",
+    "key_display_name": "2017",
+    "count": 1825430
+   },
+   {
+    "key": "2018",
+    "key_display_name": "2018",
+    "count": 1734899
+   },
+   {
+    "key": "2019",
+    "key_display_name": "2019",
+    "count": 1748496
+   },
+   {
+    "key": "2020",
+    "key_display_name": "2020",
+    "count": 1736717
+   },
+   {
+    "key": "2021",
+    "key_display_name": "2021",
+    "count": 1455164
+   },
+   {
+    "key": "2022",
+    "key_display_name": "2022",
+    "count": 1162237
+   },
+   {
+    "key": "2023",
+    "key_display_name": "2023",
+    "count": 1263507
+   },
+   {
+    "key": "2024",
+    "key_display_name": "2024",
+    "count": 1361499
+   },
+   {
+    "key": "2025",
+    "key_display_name": "2025",
+    "count": 1726196
+   }
+  ],
+  "results": []
+ }
+}
