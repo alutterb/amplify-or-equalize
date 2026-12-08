@@ -22,7 +22,7 @@ So an expert who is at least as good as the newcomer on the AI's steps can pull 
 
 *The rise in independent articles is the tools.* The 2024 and 2025 rates per 1,000 university articles are within 4% of constant growth from before the tools. Three other versions of the count, in the appendix, range from 23% below their line to 7% above it.
 
-*The 2025 doubling is the database taking in more records.* All sole-author articles grew 27% that year, against 131% for independent ones, and without the one repository whose intake jumped the count still doubled. We took out only that one source, and others that grew in 2025 could still be part of it.
+*The 2025 doubling is the database taking in more records.* All sole-author articles grew 27% that year, against 131% for independent ones, and without Zenodo, the one repository whose intake jumped, the count still doubled. We took out only that one source, and others that grew in 2025 could still be part of it.
 
 *The newcomer share rose because recent papers get fresh author profiles.* The same samples of sole-author university articles show a rise of 10 points, against 23 for independent authors. This removes the explanation only if profiles are split equally often in both groups. The database reports the accuracy of its author profiles as "precision 97.1% (±0.5) and recall 91.6% (±0.8)" [OpenAlexDocs] overall and not by group. Articles with no author profile also rose more in the independent sample, from 6% to 24%, than in the control, from 2% to 7%. So part or all of the remaining 13 points could still be this.
 

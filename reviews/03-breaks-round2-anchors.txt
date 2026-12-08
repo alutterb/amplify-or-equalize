@@ -1,0 +1,123 @@
+## Lean names cited in chunks/03-breaks.md
+
+===== gap_widens_of_taken_eq
+@gap_widens_of_taken_eq : ∀ {m : ℝ},
+  0 ≤ m → ∀ {x y : Person}, x.taken = y.taken → x.left < y.left → m < x.taken → gapBefore x y < gapAfter m x y
+===== leadAfter_eq_weighted
+@leadAfter_eq_weighted : ∀ {m : ℝ},
+  0 ≤ m →
+    ∀ (x y : Person), leadAfter m x y = m / Person.timeAfter m x * 1 + x.left / Person.timeAfter m x * leadLeft x y
+===== leadAfter_zero
+leadAfter_zero : ∀ (x y : Person), leadAfter 0 x y = leadLeft x y
+===== lead_narrows_iff
+lead_narrows_iff : ∀ (x y : Person), leadAfter 0 x y < leadBefore x y ↔ leadLeft x y < leadTaken x y
+===== lead_widens_iff
+lead_widens_iff : ∀ (x y : Person), leadBefore x y < leadAfter 0 x y ↔ leadTaken x y < leadLeft x y
+===== lead_widens_of_taken_eq
+@lead_widens_of_taken_eq : ∀ {m : ℝ},
+  0 ≤ m → ∀ {x y : Person}, x.taken = y.taken → x.left < y.left → m < x.taken → leadBefore x y < leadAfter m x y
+===== machine_time_can_reverse
+machine_time_can_reverse : ∃ x y m,
+  0 ≤ m ∧ leadTaken x y < leadLeft x y ∧ leadAfter m x y < leadBefore x y ∧ leadBefore x y < leadAfter 0 x y
+===== product_criterion_fails
+product_criterion_fails : ∃ qx qy lx ly f,
+  0 < qy ∧ qy ≤ qx ∧ 0 < lx ∧ 0 < ly ∧ qx / qy < lx / ly ∧ max qx f * lx / (max qy f * ly) < qx * lx / (qy * ly)
+===== quality_ratio_can_widen
+quality_ratio_can_widen : ∃ qx qy lx ly f,
+  0 < qx ∧ qx < qy ∧ 0 < lx ∧ 0 < ly ∧ 1 < qx * lx / (qy * ly) ∧ qx * lx / (qy * ly) < max qx f * lx / (max qy f * ly)
+===== quality_ratio_never_widens
+@quality_ratio_never_widens : ∀ {qx qy lx ly f : ℝ},
+  0 < qy → qy ≤ qx → 0 < lx → 0 < ly → max qx f * lx / (max qy f * ly) ≤ qx * lx / (qy * ly)
+===== quality_ratio_of_floor_ge
+@quality_ratio_of_floor_ge : ∀ {qx qy lx ly f : ℝ}, 0 < qy → qx ≤ f → qy ≤ f → max qx f * lx / (max qy f * ly) = lx / ly
+===== timeAfter_lt_timeBefore
+@timeAfter_lt_timeBefore : ∀ {m : ℝ} {p : Person}, m < p.taken → Person.timeAfter m p < p.timeBefore
+===== unequal_access_makes_a_lead
+@unequal_access_makes_a_lead : ∀ {mx my : ℝ}, 0 ≤ mx → mx < my → ∀ (p : Person), 1 < leadAfterAccess mx my p p
+
+## Ledger entries for the source keys cited in chunks/03-breaks.md
+
+### [AutorThompson25]
+David Autor and Neil Thompson. "Expertise." Journal of the European Economic Association 23(4):1203–1271, 2025. https://doi.org/10.1093/jeea/jvaf023 (copy read: https://economics.mit.edu/sites/default/files/2026-03/Expertise.pdf)
+Checked 2026-12-08. Read: abstract and introduction.
+- The question: "When job tasks are automated, does this augment or diminish the value of labor in the tasks that remain? We argue the answer depends on whether removing tasks raises or reduces the expertise required for remaining non-automated tasks."
+- Both at once: "Since the same task may be relatively expert in one occupation and inexpert in another, automation can simultaneously replace experts in some occupations while augmenting expertise in others."
+- Entry: "automation that decreases expertise requirements reduces wages but permits the entry of less expert workers; automation that increases expertise requirements increases wages but reduces the set of qualified workers."
+- The lecture it grew from was titled "Does Automation Replace Experts or Complement Expertise? The Answer is Yes."
+- Used for: the closest published statement of the idea that what automation does to expertise depends on the tasks that remain. It is about occupations, wages and employment across four decades of automation. It does not compare two people's output, and it is not about research.
+
+### [DellAcqua23]
+Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick and six others. "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality." Harvard Business School Working Paper 24-013, 2023. https://ssrn.com/abstract=4573321 (copy read: https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf)
+Checked 2026-12-08. Read: abstract and the results on skill levels.
+- Inside the frontier: "the average performance threshold increasing by 43% and those above increasing by 17% compared to their own scores."
+- "the bottomhalf-skill performers exhibited the most substantial surge in performance, 43%, compared to the top-half-skill subjects, 17%."
+- Used for: an experiment where, on tasks the AI handled well, the weaker half gained more than the stronger half.
+
+### [Filimonovic25]
+Dragan Filimonovic, Christian Rutzer and Conny Wunsch. "GenAI-Assisted Writing and Academic Performance: Evidence from the Social and Behavioral Sciences." arXiv:2510.02408v2, 23 October 2026. https://arxiv.org/abs/2510.02408
+Checked 2026-12-08. Read: abstract.
+- "we estimate a 72% increase in publication output among GenAI-assisted writers relative to matched comparison authors in 2025. Across alternative specifications, the estimates range from roughly 52% to 88%."
+- "Productivity gains are largest among early-career researchers and authors from countries linguistically distant from English, groups likely to face greater writing-related barriers to publication."
+- Used for: a second study of output after adopting AI for writing, with the larger gain going to early-career researchers.
+
+### [GansGoldfarb26]
+Joshua S. Gans and Avi Goldfarb. "O-Ring Automation." NBER Working Paper 34639, January 2026. http://www.nber.org/papers/w34639
+Checked 2026-12-08. Read: abstract, introduction, section 2 (model setup), section 6.
+- The result nearest ours: "labour income can rise under partial automation because automation scales the value of remaining bottleneck tasks."
+- The setting: "Output is the product of task qualities, as in an O-ring technology". "A single worker supplies a fixed time endowment".
+- "The relevant object is not average task exposure but the structure of bottlenecks and how automation reshapes worker time around them."
+- Used for: a published model in which automating some tasks raises the value of the rest. It has one worker, so it does not say what happens to the gap between two workers of different skill.
+
+### [GaricanoLiWu26]
+Luis Garicano, Jin Li and Yanhui Wu. "Weak Bundle, Strong Bundle: How AI Redraws Job Boundaries." CEPR Discussion Paper 21453, 2026. https://ideas.repec.org/p/cpr/ceprdp/21453.html
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read.
+- "We build a two-task model in which AI can either assist one task inside a bundled job or supply that task autonomously while a human supplies the residual task."
+- "In strong-bundle occupations where tasks are not independently reallocable, AI improves performance inside the job, but does not remove the human from the bundle."
+- Used for: a published two-task model, found through the last search. By its abstract it is about occupations, employment and workers' share of revenue, and about when a task can be split off from a job at all. It does not compare two people of different skill. It bears on our assumption that a result can be split into steps.
+
+### [Kusumegi25]
+Keigo Kusumegi, Xinyu Yang, Paul Ginsparg, Mathijs de Vaan, Toby Stuart and Yian Yin. "Scientific production in the era of Large Language Models." Science, 18 December 2025. https://doi.org/10.1126/science.adw3000 (author's version read: https://arxiv.org/abs/2601.13187)
+Checked 2026-12-08. Read: abstract, the sections on output and on language background, the conclusion.
+- The data: "2.1M preprints, 28K peer review reports, and 246M online accesses to scientific documents."
+- "scientists adopting LLMs to draft manuscripts demonstrate a large increase in paper production, ranging from 23.7-89.3% depending on scientific field and author background"
+- "The effect sizes for arXiv, bioRxiv, and SSRN are 36.2%, 52.9%, and 59.8%, respectively"
+- For scholars with Asian names at institutions in Asia: "ranges from a low of 43.0% in arXiv to 89.3% for bioRxiv and 88.9% for SSRN." For those with Caucasian names at institutions in English-speaking countries: "more modest but still significant productivity gains of 23.7% (arXiv) to 46.2% (SSRN)."
+- "the productivity effects we estimate are likely substantial enough to imply a shift in the market share of scientific production toward scholars in non-native English-speaking geographies."
+- "editors and reviewers may increasingly rely on status markers such as author pedigree and institutional affiliation as signals of quality, ironically counteracting LLMs' democratizing effects on scientific production."
+- Used for: the largest study of output after adopting LLMs for writing. The gain is larger for authors writing in a second language. The comparison is between adopters and similar non-adopters, so it is an association. It does not report authors outside institutions.
+
+### [NoyZhang23]
+Shakked Noy and Whitney Zhang. "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence." Working paper, 2 March 2023 (published in Science 381:187–192, 2023). https://economics.mit.edu/sites/default/files/inline-files/Noy_Zhang_1.pdf
+Checked 2026-12-08. Read: abstract and the section on productivity inequality.
+- "444 college-educated professionals"
+- "Inequality between workers decreases, as ChatGPT compresses the productivity distribution by benefiting low-ability workers more."
+- "ChatGPT mostly substitutes for worker effort rather than complementing worker skills"
+- Used for: an experiment where AI help narrowed the gap between workers on a writing task.
+
+### [OpenAlexDocs]
+OpenAlex documentation, https://help.openalex.org (pages: Example costs, OQL, Searching, Raw affiliation strings, Institution types, Work attributes, Authors, Author disambiguation, The corpus).
+Checked 2026-12-08. Read: the pages named, in full.
+- Access without a key: "Without a key you get $0.10/day"
+- "A **raw affiliation string** (RAS) is the exact affiliation text an author printed on a work, before OpenAlex matches it to an"
+- Matching to institutions: "It names exactly the right institutions for 89% of a random sample of OpenAlex strings, up from 73% for the previous version"
+- Institution types: "The vocabulary is derived directly from", "the Research Organization Registry, which assigns each organization a type."
+- "Universities, colleges, and medical schools that educate and employ researchers"
+- The top-tenth flag: "`value` is the share of works of the same type, publication year and subfield with fewer citations in the FWCI window (the publication year plus the three following years)." "a work with no citations in that window reads 0 and is never in the top 10% or top 1%"
+- Author profiles: "precision 97.1% (±0.5) and recall 91.6% (±0.8)"
+- Used for: what the fields we query mean, and the access limit that sized the analysis.
+
+### [Otis24]
+Nicholas G. Otis, Rowan Clarke, Solène Delecourt, David Holtz and Rembrand Koning. "The Uneven Impact of Generative AI on Entrepreneurial Performance." Working paper, February 2024 (later in Management Science, https://doi.org/10.1287/mnsc.2024.06909). Copy read: https://conference.nber.org/conf_papers/f194654.pdf
+Checked 2026-12-08. Read: abstract.
+- "field experiment with 640 Kenyan entrepreneurs"
+- "high performers benefited by just over 15% from AI advice, whereas low performers did about 8% worse with AI assistance."
+- "low performers did worse because they sought help on more challenging business tasks."
+- Used for: an experiment where AI help widened the gap. The AI gave advice, and choosing what to ask and acting on the answer stayed with the person.
+
+### [SoloAuthor26]
+Akira Matsui. "Return of the solo author: The changing division of labor in science in the age of generative AI." arXiv:2607.10780v1, 12 July 2026. https://arxiv.org/abs/2607.10780
+Checked 2026-12-08. Read: abstract.
+- "Analyzing over 300 million works across 26 fields, we find that the decades-long decline in solo authorship halted and partially reversed with ChatGPT's public release in late 2022."
+- "At the individual level, the recovery is not explained by the entry of new researchers or by changes in field composition."
+- Used for: the nearest published measurement to ours on the same database. It counts papers with one author, not authors outside institutions, and it finds the change among people who were already publishing.
+
