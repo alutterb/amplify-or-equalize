@@ -2,7 +2,7 @@
 
 *Written by an AI model and reviewed by a second AI model, on a question set by the author. No person has checked it. The part on accountability says who did what.*
 
-The title is the first of three candidates. The other two are *With the same AI for everyone, an expert's lead moves to the steps still done by hand* and *Whether AI amplifies or equalizes research expertise is decided by the steps it leaves to people*.
+The title is the first of three candidates. The other two are *With the same AI for everyone, an expert's lead moves to the steps still done by hand* and *Whether AI amplifies or equalizes research expertise is decided by which steps it takes over and which it leaves to people*.
 
 `[AUTHOR NEEDED]` The author's choice among the three titles.
 
@@ -12,14 +12,14 @@ In a Lean-checked model where step times add and all share one instant AI, an ex
 
 ## Claims ledger
 
-The claims keep the numbers of the plan, `chunks/00-plan.md`. Claim 3 is reworded from the plan's prediction to what the counts showed.
+The claims keep the numbers of the plan, `chunks/00-plan.md`. Claim 3 is reworded from the plan's prediction, whose tests are D1 to D3 in part 5, to what the counts showed.
 
 | # | Claim | Evidence | What would show it false | Status |
 | --- | --- | --- | --- | --- |
 | 1 | In a model where step times add up, with one instant AI for both people, the lead afterwards (how many times more one person produces than the other) is the lead on the steps left. It widens exactly when that exceeds the lead on the AI's steps, and narrows exactly when it is smaller. | Figure 1. `leadAfter_zero`, `lead_widens_iff`, `lead_narrows_iff`. Assumptions dropped: `unequal_access_makes_a_lead`, `machine_time_can_reverse`, `product_criterion_fails`. | Data cannot refute a proof. They can refute its use: a pair with equal access, a fast AI and both step leads measured, whose lead moved the other way. | Supported. Proved in Lean, not tested on people. |
 | 2 | With the AI, whether a person can finish a result in their time budget (the door) depends on that budget, the machine's time and their time on the steps left, no longer on their time on the AI's steps. The door can open while a lead widens, and the difference in outputs (the gap) can widen while the lead narrows. | `entry_ignores_taken`, `not_contributesAfter_of_left_gt`, `contributesAfter_of_left_lt`, `door_opens_and_lead_widens`, `gap_widens_while_lead_narrows`. | For its use: two people with the same AI, budget and time on the steps left, of whom only one contributes. | Supported. Proved in Lean, not tested on people. |
 | 3 | Independent articles, those by self-described independent researchers, grew about 26% a year against university articles from 2015 to 2022, and the total kept that pace through 2025. The sole-author ones doubled in 2025, and in a sample 47% of their authors with a profile had no earlier work in the database, against 24% in 2019. | Figure 2. Measurements M1 and M6, with M6's control. | A later snapshot with the 2025 sole-author count back on its trend, or a check by hand showing that the new profiles belong to earlier authors. | Partial. It describes and gives no cause. The plan's version passed tests that were too easy. |
-| 4 | As planned: the reach of independent articles (how much they are cited) did not follow their numbers, and among people already publishing the tools (the chat models since 2022) did not favour the most published. | Figure 3. Measurement M4 with look-up F1. Measurement M5, where R, the growth of the most published authors over that of the least, set against an earlier cohort, is 1.11 (0.64 to 1.87). | As registered: the threshold of prediction D4 is missed, or R is above 1.15. | Unsupported. Both thresholds were met, but sixteen journals move the citation figure and the interval for R is wider than its band. |
+| 4 | As planned: the reach of independent articles (how much they are cited) did not follow their numbers, and among people already publishing the tools (the chat models since 2022) did not favour the most published. | Figure 3 (in the appendix). Measurement M4 with look-up F1. Measurement M5, where R, the growth of the most published authors over that of the least, set against an earlier cohort, is 1.11 (0.64 to 1.87). | As registered: the threshold of prediction D4 is missed, or R is above 1.15. | Unsupported. Both thresholds were met, but sixteen journals move the citation figure and the interval for R is wider than its band. |
 | 5 | Under the premise that AI can solve hard research questions, the steps left are posing and checking. Newcomers get in where posed questions have machine-checkable answers, and experts keep a lead where checking needs them. | Claims 1 and 2, read against the record of AI work on Erdős's problems [TaoWiki] [ErdosCaveats] [ErdosWhatToDo]. | A field with public open questions and machine checking where outsiders still do not get in, or a field without them where they do. | Partial. A reading of one field and a handful of cases. |
 
 ## The finding
@@ -114,7 +114,7 @@ The predictions are in `records/predictions.md`, committed on 8 December 2026 at
 | --- | --- | --- |
 | A1 to A7: seven statements of the model can be proved | as stated | Held, all seven. |
 | A8: when step qualities multiply, the quality ratio never widens | as stated | Missed. It can widen (`quality_ratio_can_widen`) unless the expert is at least as good on the AI's steps. |
-| B1 to B5: what five sources report ([DellAcqua23], [Otis24], [IdeTalamas25], [Kusumegi25], [GansGoldfarb26]). B8: we find no published study of both the share and the citations of papers from authors outside institutions. D6: the database answers without a key | as stated | Held. For B8, none was found in fifteen searches. |
+| B1 to B5: what five sources report, recalled from training before they were opened ([DellAcqua23], [Otis24], [IdeTalamas25], [Kusumegi25], [GansGoldfarb26]). B8: we find no published study of both the share and the citations of papers from authors outside institutions. D6: the database answers without a key | as stated | Held. For B8, none was found in fourteen literature searches, three of them aimed at authors outside institutions. |
 | B6: the two-person condition of claim 1 is in no published source | none found | Held narrowly. [AutorThompson25] has the logic for occupations. |
 | B7: the Erdős record shows people without research posts with Lean-checked AI solutions | at least one | Held in part. One named case in a news report [TechCrunch26], whose tool it does not call Lean. |
 | D1: independent articles per 1,000 university articles, 2024–2025 over 2018–2019 | at least 1.5, and above a straight line | Held, 4.06. Steady growth passes both, so it tells little. |
@@ -144,7 +144,7 @@ So an expert who is at least as good as the newcomer on the AI's steps can pull 
 
 ### The record: one check for each other explanation
 
-*The rise in independent articles is the tools.* The 2024 and 2025 rates per 1,000 university articles are within 4% of constant growth from before the tools. Three other versions of the count, in the appendix, range from 23% below their line to 7% above it.
+*The rise in independent articles is the tools.* The 2024 and 2025 rates per 1,000 university articles are within 4% of constant growth from before the tools.
 
 *The 2025 doubling is the database taking in more records.* All sole-author articles grew 27% that year, against 131% for independent ones, and without Zenodo, the one repository whose intake jumped, the count still doubled. We took out only that one source, and others that grew in 2025 could still be part of it.
 
@@ -158,7 +158,7 @@ The label is weak. *Independent researcher* is a phrase people print by choice, 
 
 Four registered measurements gave no usable answer, as the finding reports. The marker-word share also fell for every group in 2025, and we did not test whether the same words still mark the same tools.
 
-The search for earlier work was fifteen web searches (`records/searches.md`), and several of the papers we cite were read only in abstract, as `sources/ledger.md` notes for each. An earlier statement of the two-person condition could have been missed.
+The search for earlier work was fourteen web searches (`records/searches.md`), and several of the papers we cite were read only in abstract, as `sources/ledger.md` notes for each. An earlier statement of the two-person condition could have been missed.
 
 The model leaves out four things that could each change its answer. It has no learning, so it cannot say whether a newcomer who never solves a problem still learns to pose and check one. It assumes checking can be separated from solving. If checking an answer takes most of the skill of finding it, the steps left are the hard ones for a newcomer and the door stays shut. It counts results and not their worth, so it is silent on which results get read once there are many more. And it takes the split of steps as given, though some work may not split at all. A published model of jobs sets apart work where "tasks are not independently reallocable" [GaricanoLiWu26], of which we read only the abstract.
 
@@ -172,7 +172,7 @@ The data years do not meet the premise, as the finding says. What we say under t
 
 *The occupations result.* [AutorThompson25] already has the logic for jobs and wages, where the effect of automation "depends on whether removing tasks raises or reduces the expertise required for remaining non-automated tasks". Ours is the same idea for two people and one result, as an exact condition, with entry kept apart from the lead.
 
-What it retires is the question as a question about the AI. In the model, *is AI an amplifier or an equalizer* has no answer from the AI alone. For a given pair, with equal access and an AI that takes no time, the answer is settled by which steps the AI leaves and by whether the pair's lead on those is larger than their lead on the steps it takes over (`lead_widens_iff`, `lead_narrows_iff`). It also retires the hope that equal access is enough to equalize. When two people were level on the AI's steps and one is faster on the rest, any machine faster than they were on those steps widens both the lead and the gap (`lead_widens_of_taken_eq`, `gap_widens_of_taken_eq`).
+What it retires is the question as a question about the AI. In the model, *is AI an amplifier or an equalizer* has no answer from the AI alone. For a given pair, with equal access and an AI that takes no time, the answer is settled by which steps the AI leaves and by whether the pair's lead on those is larger than their lead on the steps it takes over (`lead_widens_iff`, `lead_narrows_iff`). This assumes the one ahead is no slower on the steps left. If the other is faster there, the two change places (`leadAfter_zero`), and with equal step leads nothing moves (`lead_same_iff`). The model also retires the hope that equal access is enough to equalize. When two people were level on the AI's steps and one is faster on the rest, any machine faster than they were on those steps widens both the lead and the gap (`lead_widens_of_taken_eq`, `gap_widens_of_taken_eq`).
 
 ## Decision log
 
@@ -184,7 +184,7 @@ From the commits and reviews. Times are UTC on 8 December 2026.
 - **05:28 to 05:29.** Analysis plan (d44b0a5), plan (70d81dd), then the riskiest step (aec1aaf). The registered tests passed and were too easy, so a constant-growth test was added and claim 3 reworded.
 - **05:31 to 05:38, commits 159f55b to 6ad523b.** Each surprise led to a look-up, recorded as a dated amendment. The 2024 peaks sat in sixteen journals, which ended citations as a measure of reach. The doubled newcomer share led to the control sample. The comparison across fields had three fields, a dead end, and the cohort comparison could not tell.
 - **06:01, commit c76a7fe.** The reviewer scored the plan 84 and marked four points wrong, each a sentence that did not match its theorem or its records. The revision passed at 95 (cc86d8d).
-- **06:37 to 07:22, commits ea0e13b to 7defd68.** The reviewer scored the data section 82, the attempts to break it 86 and the summary parts 86. The newcomer share had counted articles where the text said authors, tied ranks were mishandled, the sentence on what the model retires had left out the lead on the AI's steps, and one draft forecast contradicted `machine_time_can_reverse`. The revisions passed at 94, 96 and 96.
+- **06:37 to 07:23, commits ea0e13b to 7defd68.** The reviewer scored the data section 82, the attempts to break it 86 and the summary parts 86. The newcomer share had counted articles where the text said authors, tied ranks were mishandled, the sentence on what the model retires had left out the lead on the AI's steps, and one draft forecast contradicted `machine_time_can_reverse`. The revisions passed at 94, 96 and 96.
 
 ## Standing prediction
 
@@ -203,7 +203,7 @@ This is the researcher model's draft. It is not yet a commitment by anyone.
 
 **The researcher model**, Claude Fable 5.2 at maximum effort, did the rest: the predictions, the model and its proofs, the queries, the analysis, the figures and this text. On its own it added the tests and look-ups that the analysis plan records as amendments. It followed two procedures from the library of [Kassis26], one for scientific writing and one for figures.
 
-**The reviewer model**, Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by OpenCode, read each section in a fresh session with read-only tools and gave a score. It could run the Lean build. It could not run the notebook or reach the web. Its reviews are in `reviews/`, one file a round, never edited.
+**The reviewer model**, Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by OpenCode, read each section, and then the assembled write-up, in a fresh session with read-only tools and gave a score. It could run the Lean build. It could not run the notebook or reach the web. Its reviews are in `reviews/`, one file a round, never edited.
 
 **What verified each claim.** Lean checks every proof when the build runs, and `lean/Audit.lean` fails the build on an unfinished proof or an added axiom. The reviewer was given the exact statement of each cited theorem, to set beside the sentence that names it. The notebook recomputes the data claims from the saved answers, and the reviewer was given its outputs. A script looks up every quoted passage in the saved text of its source.
 
@@ -252,13 +252,13 @@ The 2024 jump sits in sixteen journals. Each has at least 20 independent article
 
 **The door in three other versions (M1).** Two were registered. With *independent scholar* added to the phrase, the later rate is 3.17 times the earlier one and the rate grew 19% a year from 2015 to 2022. Constant growth gives 2.64 and 3.15 for 2024 and 2025, and we observed 2.73 and 3.37, which is 4% and 7% above. By the letter of the third test this version opened a little faster in the years of the tools. Counting journal articles only, the later rate is 3.87 times the earlier one. Constant growth gives 2.39 and 3.02, and we observed 2.32 and 2.72, which is 3% and 10% below.
 
-The third was computed after the first review of this section, from answers already saved. The database matched a growing share of articles to an education institution over the years of the trend, 428 per 1,000 in 2015 and 724 in 2022 (M0), so the denominator of the registered rate was itself changing. Per 1,000 of all articles the rate grew 36% a year from 2015 to 2022. Constant growth gives 1.97 and 2.67 for 2024 and 2025, and we observed 1.67 and 2.05, which is 15% and 23% below. For sole-author articles the same denominator gives 0.57 and 0.73 against 0.49 and 0.98 observed, so their 2025 value is 34% above its line. So across the four versions the total lies between 23% below its line and 7% above it, and the sole-author jump of 2025 shows under both denominators.
+The third was computed after the first review of the data section, from answers already saved. The database matched a growing share of articles to an education institution over the years of the trend, 428 per 1,000 in 2015 and 724 in 2022 (M0), so the denominator of the registered rate was itself changing. Per 1,000 of all articles the rate grew 36% a year from 2015 to 2022. Constant growth gives 1.97 and 2.67 for 2024 and 2025, and we observed 1.67 and 2.05, which is 15% and 23% below. For sole-author articles the same denominator gives 0.57 and 0.73 against 0.49 and 0.98 observed, so their 2025 value is 34% above its line. So across the four versions the total lies between 23% below its line and 7% above it, and the sole-author jump of 2025 shows under both denominators.
 
 **Kinds of institution (M0).** Articles with an author at an education institution were 428 per 1,000 articles in 2015, 724 in 2022, 717 in 2024 and 688 in 2025. The share of all articles with no matched institution rose in that last year, from 22.7% to 26.2% (look-up F2, added afterwards).
 
 ### The model predictions and their theorems
 
-A1 is `leadAfter_zero`. A2 is `lead_widens_iff` and `lead_narrows_iff`, with `lead_same_iff` for the case of no change. A3 is `lead_widens_iff_of_machine_time` and `lead_widens_of_less_machine_time`. A4 is `leadAfter_eq_one_of_left_eq`. A5 is `gap_widens_while_lead_narrows`. A6 is `entry_ignores_taken` and `door_opens_and_lead_widens`. A7 is `unequal_access_makes_a_lead`. A8 as stated is refuted by `quality_ratio_can_widen`, and holds with one more hypothesis as `quality_ratio_never_widens`.
+A1 is `leadAfter_zero`. A2 is `lead_widens_iff` and `lead_narrows_iff`, with `lead_same_iff` for the case of no change. A3 is `lead_widens_iff_of_machine_time` and `lead_widens_of_less_machine_time`. A4 is `leadAfter_eq_one_of_left_eq`. A5 is `gap_widens_while_lead_narrows`. A6 is `entry_ignores_taken` and `door_opens_and_lead_widens`. A7 is `unequal_access_makes_a_lead`, for two people with identical times, where both step leads are 1. A8 as stated is refuted by `quality_ratio_can_widen`, and holds with one more hypothesis as `quality_ratio_never_widens`.
 
 ### Predictions about the loop itself
 
@@ -267,8 +267,8 @@ From `records/predictions.md`, like the others.
 | Prediction | Threshold | Outcome |
 | --- | --- | --- |
 | C1: the reviewer marks a sentence wrong for saying more than its anchor | at least once | Held, in the first review. |
-| C2: every section passes review within three rounds | three | Held for the five sections: the plan passed in two rounds, the model in one, the data in two, the attempts to break it in two and the summary parts in two. The write-up itself had not been reviewed when this was written. |
-| C3: the reviewer's credit runs out before the write-up is reviewed | it does | Open when this was written. The credit had lasted through nine reviews, and the review of the write-up was the next call. |
+| C2: every section passes review within three rounds | three | Held. The plan passed in two rounds, the model in one, the data in two, the attempts to break it in two, the summary parts in two and the assembled write-up in one. |
+| C3: the reviewer's credit runs out before the write-up is reviewed | it does | Missed. The credit lasted through all ten reviews, the write-up's included. |
 
 ### Fetching the data afresh
 
