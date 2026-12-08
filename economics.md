@@ -10,7 +10,7 @@ In a Lean-checked model with one price per result, an expert's lead over a newco
 
 ## Claims ledger
 
-Claim 4 is reworded from the plan's to what the three scenarios gave. L1 is the lead with the AI and n the newcomers per expert. The *crowding* is the field's size counted in experts, after over before. The *break-even premium* is the pay ratio at which training just repays, and the *margin* is the actual premium over it, minus one.
+Claim 4 is reworded from the plan's (`chunks/e00-plan.md`) to what the three scenarios gave. The *lead* is the expert's output over the newcomer's, L1 its value with the AI, and n the newcomers per expert. ε is how many percent more results buyers take when results get 1% cheaper. The *crowding* is the field's size counted in experts, after over before. The *break-even premium* is the pay ratio at which training just repays, and the *margin* is the actual premium over it, minus one.
 
 | # | Claim | Evidence | What would show it false | Status |
 | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ The two numbers come from `paper.md`. There a *result*, a paper or a proof, cost
 
 The key insight was that a lead is an exchange rate and not a wage. It says how many newcomers add up to one expert: 16.1 before the AI and 4.5 with it. What an expert is paid depends on that rate only through how many newcomers there are to exchange, and on what the buyers of results spend.
 
-To say that exactly we need one assumption: results are interchangeable, and each sells for the same price whoever made it. A person's *pay* is then the price times their output, and the expert's pay over the newcomer's is the lead, at any price (`pay_ratio_at_one_price`).
+To say that exactly we need one assumption: results are interchangeable, and each sells for the same price whoever made it. A person's *pay* is then the price times their output, and the expert's pay over the newcomer's is the lead, at any positive price (`pay_ratio_at_one_price`).
 
 The level of pay comes from the buyers, who are funders and employers. The simplest case is a *fixed budget*: they spend a set amount whatever the price, so the price is the budget divided by the number of results. Count the field in *expert-equivalents*, its experts plus its newcomers divided by the lead (`expertEquivalents`). The field produces what that many experts would (`results_eq`), and each expert is paid the budget divided by that number (`pay_eq`), so pay moves only when that number moves (`fixed_budget_pay_unchanged_iff`).
 
@@ -41,11 +41,11 @@ In the first pair the newcomer could not contribute before the AI. `paper.md` ca
 
 Two things are absent from that factor. One is the lead before the AI: the newcomers were outside, and their old rate never applied. The other is the expert's own speed-up, 4 times here (`example_speedup`): the experts produce four times as much, the price falls to a quarter, and the two cancel.
 
-This is where the author's two numbers come in. The fall from 16.1 to 4.5 cuts no one's pay by itself: with no newcomer the factor is 1. It sets the rate at which newcomers count against the budget: each is paid 1/4.5 of an expert's pay, where at the old lead it would have been 1/16.1 (`pay_ratio_eq_lead`).
+The fall from 16.1 to 4.5 cuts no one's pay by itself: with no newcomer the factor is 1. It sets the rate at which newcomers count against the budget: each is paid 1/4.5 of an expert's pay, where at the old lead it would have been 1/16.1 (`pay_ratio_eq_lead`).
 
 ### When spending responds
 
-A fixed budget is one way buyers can behave. Let them respond to the price with a positive *elasticity* ε: at price p they want A × p^(−ε) results, so when results get 1% cheaper they take about ε% more. At ε = 1 spending does not change, which is the fixed budget (`payAt_one`). Above 1 they spend more when results get cheaper (`spending_rises_iff`), below 1 less (`spending_falls_iff`).
+Buyers may instead respond to the price, with a positive *elasticity* ε: at price p they want A × p^(−ε) results, so when results get 1% cheaper they take about ε% more. At ε = 1 spending does not change, which is the fixed budget (`payAt_one`). Above 1 they spend more when results get cheaper (`spending_rises_iff`), below 1 less (`spending_falls_iff`).
 
 Now the speed-up no longer cancels. Experts who are g times as fast make results cheaper, and a field of experts alone can then carry g^(ε−1) times as many of them at the old pay (`room_at_unchanged_pay`). Call that the *room*; for experts the AI makes faster it is above 1 exactly when ε is (`room_gt_one_iff`). Call the field's size in expert-equivalents with the AI over its size before the *crowding*. The expert's pay is multiplied by
 
@@ -57,7 +57,7 @@ For the first pair g is 4. With ε = 2 the room is 4: with no newcomer each expe
 
 ![An expert's pay with the AI over pay before, against newcomers per expert, for three ways buyers respond.](analysis/figures/e1-pay.png)
 
-*Figure 1. The first pair's expert: pay with the AI over pay before, against newcomers per expert through the door (the axis starts at 0.01). Coloured curves: the lead falls from 16.1 to 4.5. Dotted curve: the same newcomers at the old lead. The pair is invented, and Lean checks the factors named in the text. The grey band and the two dots, from US pay tables, mark where a doctorate stops repaying.*
+*Figure 1. The first pair's expert: pay with the AI over pay before, against newcomers per expert through the door. Coloured curves: the lead falls from 16.1 to 4.5. Dotted curve: the same newcomers at the old lead. The pair is invented, and Lean checks the factors named in the text. The grey band and the two dots, from US pay tables, mark where a doctorate stops repaying.*
 
 So the same fall in the lead goes with a raise, with no change, or with a cut. Nor does the lead's direction settle anything: there are numbers where the lead narrows and the expert's pay rises (`lead_narrows_pay_rises`), and numbers where it widens and the pay falls, because the AI that widened it also let the newcomer through the door (`lead_widens_pay_falls`). The lead tells the direction of pay in one case, which the appendix works through for the second pair of `paper.md`: a fixed budget with the same people in the field before and after, newcomers among them (`fixed_budget_pay_falls_iff_lead_narrows`).
 
@@ -84,15 +84,15 @@ For π we take US medians. Full-time workers with a doctorate earned $2,307 a we
 | 3%, none | 1.29 | 0.13 | 2.15 | 0.60 |
 | 3%, half | 1.15 | 0.28 | 4.46 | 1.25 |
 
-That is what the fall from 16.1 to 4.5 does to viability. It leaves the margin where it was, and it divides by 3.6 the newcomers the margin can absorb: 0.60 to 1.57 for each expert, where 2.15 to 5.64 would have fit at the old lead. In Figure 1, 0.60 and 1.57 are the two dots.
+That is what the fall from 16.1 to 4.5 does to viability. It leaves the margin where it was, and it divides by 3.6 the newcomers the margin can absorb: 0.60 to 1.57 for each expert, where 2.15 to 5.64 would have fit at the old lead.
 
-If spending responds to the price, the count moves with it (`career_repays_door_iff`): with ε = 2 the first pair's career absorbs 19 to 28 newcomers per expert, and with ε = 1/2 it fails with none. The one measurement of ε we found, for firms, is just under 1 in the long run (under *What this explains and retires*).
+If spending responds to the price, the count moves with it (`career_repays_door_iff`): with ε = 2 the first pair's career absorbs 19 to 28 newcomers per expert, and with ε = 1/2 it fails with none. The one measurement of ε we found, for firms, is just under 1 in the long run [BloomGriffithVanReenen02].
 
 ### How many have come in
 
 The margin is a bound on c, and c can be counted for one visible group. `paper.md` counted, in the database OpenAlex, the articles on which an author prints *independent researcher* as the affiliation, against the articles with an author at a university. On 8 December 2026, with the year not yet over, the database held 30,886 of the first dated 2026 and 4,829,234 of the second. That makes c 0.0064, up from 0.0030 for 2025. If every one of those articles were paid from the experts' budget at the experts' price, an expert's pay would be 0.6% lower (`fixed_budget_door`). The margin is 21 to 55 times c.
 
-The count more than doubled in a year, mostly outside journals, and in physics and astronomy, the field of the example below, 82% of the 2026 count is deposits in one repository; the appendix has those look-ups. So the count measures the door for one group and does not bound the fall in researchers' pay: it cannot show that any of these authors is paid, and it misses newcomers inside universities and under other labels. It is a record of today's tools, and cannot say what happens if the premise comes to hold, that AI models solve hard research questions.
+The count more than doubled in a year, mostly outside journals, and in physics and astronomy 82% of the 2026 count is deposits in one repository; the appendix has those look-ups. So the count measures the door for one group and does not bound the fall in researchers' pay: it cannot show that any of these authors is paid, and it misses newcomers inside universities and under other labels. It is a record of today's tools, and cannot say what happens if the premise comes to hold, that AI models solve hard research questions. The theorems behind claims 1 to 3 hold for any split of the work, premise or not; claim 4's split depends on it.
 
 ### One open problem, step by step
 
@@ -104,7 +104,7 @@ The key insight was to take one result, a paper that tests an explanation agains
 
 The researcher's column rests on three assumptions, set out in the appendix. Four discovery papers were first posted 71, 374, at most 38 and 42 days after their observation [Carnall23] [Glazebrook24] [deGraaff25] [Weibel25], so we take 2 months from data to posted paper, split by our own choice into 1.5 for the work and 0.5 for checking. Posing the question costs what one proposal costs, 116 hours in a survey of grant proposals [vonHippel15].
 
-We found no measurement of a newcomer's time on any step. So the newcomer is the researcher's time multiplied, by one multiple on the steps the AI takes and another on the steps it leaves: 20 and 5 if the tools are the barrier, 10 and 10 if even, 5 and 20 if judgment is. The three scenarios were fixed before any lead was computed from these inputs (an earlier trial used different numbers).
+With nothing measured for the newcomer, their time is the researcher's multiplied, by one multiple on the steps the AI takes and another on the steps it leaves: 20 and 5 if the tools are the barrier, 10 and 10 if even, 5 and 20 if judgment is. The three scenarios were fixed before any lead was computed from these inputs (an earlier trial used different numbers).
 
 | Months for one paper | Researcher | Newcomer, if the tools are the barrier | If even | If judgment is the barrier |
 | --- | --- | --- | --- | --- |
@@ -127,7 +127,7 @@ The example cannot show the real lead. Every number on the newcomer's side is as
 
 ## Predictions registered in advance
 
-`records/predictions-economics.md` was committed on 8 December 2026 at 17:35 UTC (58c6ff9), before any search, query or proof of this round, and the thresholds of D1 to D3 in `analysis/plan-economics.md` at 18:32 (2656bd9), before any analysis code or new query. The appendix has every outcome, and three predictions about the loop itself.
+`records/predictions-economics.md` was committed on 8 December 2026 at 17:35 UTC (58c6ff9), before any search, query or proof of this round, with the ranges of D1 to D3. `analysis/plan-economics.md` fixed their formulas and queries, and D2's test by occupation, at 18:32 (2656bd9), after the pay tables were opened and before any analysis code or new query. The appendix has every outcome, and three predictions about the loop itself.
 
 | Prediction | Threshold | Outcome |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ The headline theorem, `expert_pay_change_door`, rests on six assumptions beyond 
 
 - *Every result sells for one price.* If a newcomer's result sells for a share q of an expert's, the crowding under a fixed budget is 1 + q × n/L1 (`fixed_budget_door_discount`): for q below 1, with any newcomers, the expert is paid more than at one price (`discount_softens`).
 - *The newcomers' results count toward what the buyers wanted.* A budget open to the experts only pays each of them the budget over their number, whatever anyone outside produces (`pay_ring_fenced`). Results given away still count: where buyers want a quantity of results, the experts' sell at the price they would have had with the newcomers paid (`free_results_clear`).
-- *The AI costs nothing.* If each result costs its maker something in AI services, an expert's pay falls under a fixed budget with no newcomer at all (`ai_price_lowers_pay`). A seller's share of each result's price comes off the expert's pay (`netPay_share`), and on the US medians, under a fixed budget with no newcomer, a share of 12% to 26% uses up the whole margin (`career_repays_iff`).
+- *The AI costs nothing.* If each result costs its maker something in AI services, an expert's pay falls under a fixed budget with no newcomer at all (`ai_price_lowers_pay`). The AI seller's share of each result's price comes off the expert's pay (`netPay_share`), and on the US medians, under a fixed budget with no newcomer, a share of 12% to 26% uses up the whole margin (`career_repays_iff`).
 - *Demand has one elasticity at every price.* With a straight-line demand the same fourfold speed-up, with no newcomers, leaves pay unchanged in one market and multiplies it by 2.5 in a larger one (`line_demand_depends_on_size`).
 - *The number of experts stays the same.* Needed only for the form 1 + n/L1: with a different number after, the crowding is still the field's size after over before (`pay_factor`). If more people train where pay rises, they fill the room, which is then a number of jobs and not a raise (`room_at_unchanged_pay`).
 - *The newcomers were outside before.* If they were already in, the lead before comes back: the factor under a fixed budget is (1 + n/L0)/(1 + n/L1) (`fixed_budget_both_in`), 0.87 for the first pair with one newcomer per expert, where the door case gave 0.82.
@@ -179,7 +179,7 @@ The tables are for the United States and describe 2023 to 2025, and by the readi
 
 *The rule for jobs.* For one kind of worker, a faster technology adds jobs when demand is elastic [Bessen17]. The room is that rule, and the crowding is what a second, slower kind adds.
 
-*The newcomer's side.* In the case of claim 3, with a budget the experts alone shared before, a newcomer earns at least the outside job's pay exactly when the lead with the AI plus the newcomers per expert is at most the premium (`newcomer_living_iff`). For the first pair and the US premium of 1.46 that never holds: research pays a newcomer at most 1.46/4.5 of the outside job, about a third (`fixed_budget_door`, `pay_ratio_at_one_price`), and under a tenth at the old lead (`pay_ring_fenced`). The fall opens the door to contributing and not to a living, which fits the hobbyists the author pictured in `paper.md` better than new professionals.
+*The newcomer's side.* In the case of claim 3, with a budget the experts alone shared before, a newcomer earns at least the outside job's pay exactly when the lead with the AI plus the newcomers per expert is at most the premium (`newcomer_living_iff`). For the first pair and the US premium of 1.46 that never holds: research pays a newcomer at most 1.46/4.5 of the outside job, about a third (`fixed_budget_door`, `pay_ratio_at_one_price`), and under a tenth at the old lead (`pay_ring_fenced`, `example_numbers`). The fall opens the door to contributing and not to a living.
 
 What it retires is the reading of the lead as a wage. *The lead fell from 16 to 4, so expertise is worth a quarter* confuses a ratio with a level: under a fixed budget with no newcomer the fall cuts nothing (`fixed_budget_door`). *AI makes researchers more productive, so they will be paid more* holds, in the door case with the number of experts unchanged, only where buyers spend more when results get cheaper and entry fills less than the room (`expert_pay_rises_iff_door`). *If AI amplifies experts, experts are safe* fails too, since the lead can widen while the expert's pay falls (`lead_widens_pay_falls`).
 
@@ -220,7 +220,7 @@ Counterexamples go to the repository's issue page, https://github.com/alutterb/a
 
 **The reviewer model**, Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by OpenCode, read each section and then the assembled write-up, each in a fresh session with read-only tools, and gave a score. It could run the Lean build, but not the notebook, and could not reach the web. Its reviews are in `reviews/`, one file a round, never edited. After the write-up passes, a third model, Claude Opus 5.5 at high effort, reads it once without the plan, the sections or the earlier reviews. It cannot run the Lean build. That read is advisory, and its place is `reviews/economics-heldout.md`.
 
-**What verified each claim.** Lean checks every proof when the build runs, and `lean/Audit.lean` fails the build on an unfinished proof or an added axiom. The reviewer was given the exact statement of each cited theorem, to set beside the sentence that names it. The notebook recomputes every number from the table of published inputs and the database's saved answers, and the reviewer was given its outputs. A script looks up every quoted passage in the saved text of its source.
+**What verified each claim.** Lean checks every proof when the build runs, and `lean/Audit.lean` fails the build on an unfinished proof or an added axiom. The reviewer was given each cited theorem's exact statement, to set beside the sentence that names it. The notebook recomputes every number from the table of published inputs and the database's saved answers, and the reviewer was given its outputs. A script looks up every quoted passage in the saved text of its source.
 
 **No person has tested these claims.** The loop ran without a person in it.
 
@@ -374,6 +374,7 @@ Each entry is in `sources/ledger.md` with its link, how much of it was read and 
 - **[Weibel25]** Andrea Weibel and twenty-eight others. "RUBIES Reveals a Massive Quiescent Galaxy at z=7.3." arXiv:2409.03829v2, 25 February 2025 (accepted by The Astrophysical Journal). https://arxiv.org/abs/2409.03829
 - **[vonHippel15]** Ted von Hippel and Courtney von Hippel. "To Apply or Not to Apply: A Survey Analysis of Grant Writing Costs and Benefits." PLOS ONE, 4 March 2015. https://doi.org/10.1371/journal.pone.0118494 (copy read: https://arxiv.org/abs/1503.04201)
 - **[Stern04]** Scott Stern. "Do Scientists Pay to Be Scientists?" Management Science 50(6):835–853, 2004. https://doi.org/10.1287/mnsc.1040.0241 (page read: https://ideas.repec.org/a/inm/ormnsc/v50y2004i6p835-853.html)
+- **[BloomGriffithVanReenen02]** Nick Bloom, Rachel Griffith and John Van Reenen. "Do R&D tax credits work? Evidence from a panel of countries 1979–1997." Journal of Public Economics 85(1):1–31, 2002. https://ideas.repec.org/a/eee/pubeco/v85y2002i1p1-31.html
 - **[Weller25]** Emma Jane Weller, Fabio Pacucci, Yueying Ni, Lars Hernquist and Minjung Park. "Discrepancies Between JWST Observations and Simulations of Quenched Massive Galaxies at $z > 3$: A Comparative Study With IllustrisTNG and ASTRID." The Astrophysical Journal 979(2), 2025. https://doi.org/10.3847/1538-4357/ada360 (copy read: https://arxiv.org/abs/2406.02664)
 - **[DJA]** Cosmic Dawn Center. "NIRSpec spectra", the DAWN JWST Archive. https://dawn-cph.github.io/dja/spectroscopy/nirspec
 - **[Mephisto24]** Zechang Sun, Yuan-Sen Ting, Yaobo Liang, Nan Duan, Song Huang and Zheng Cai. "Interpreting Multi-band Galaxy Observations with Large Language Model-Based Agents." arXiv:2409.14807v2, 4 August 2025. https://arxiv.org/abs/2409.14807
@@ -389,7 +390,6 @@ Each entry is in `sources/ledger.md` with its link, how much of it was read and 
 - **[Goolsbee98]** Austan Goolsbee. "Does Government R&D Policy Mainly Benefit Scientists and Engineers?" NBER Working Paper 6532, 1998 (American Economic Review 88(2):298–302). https://www.nber.org/papers/w6532 (page read: https://ideas.repec.org/p/nbr/nberwo/6532.html)
 - **[AutorThompson25]** David Autor and Neil Thompson. "Expertise." Journal of the European Economic Association 23(4):1203–1271, 2025. https://doi.org/10.1093/jeea/jvaf023 (copy read: https://economics.mit.edu/sites/default/files/2026-03/Expertise.pdf)
 - **[Bessen17]** James Bessen. "Automation and Jobs: When technology boosts employment." Boston University School of Law, Law & Economics Paper No. 17-09, 12 April 2017. https://www.bu.edu/law/files/2017/04/autogro.pdf
-- **[BloomGriffithVanReenen02]** Nick Bloom, Rachel Griffith and John Van Reenen. "Do R&D tax credits work? Evidence from a panel of countries 1979–1997." Journal of Public Economics 85(1):1–31, 2002. https://ideas.repec.org/a/eee/pubeco/v85y2002i1p1-31.html
 - **[AgrawalMcHaleOettl26]** Ajay K. Agrawal, John McHale and Alexander Oettl. "AI in Science." NBER Working Paper 34953, 2026. https://ideas.repec.org/p/nbr/nberwo/34953.html
 - **[Kassis26]** Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents." arXiv:2609.00065, 2026. https://arxiv.org/abs/2609.00065
 - **[JWSTSelection]** Space Telescope Science Institute. "JWST Proposal Selection Procedures - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-proposal-selection-procedures-cycle-4
