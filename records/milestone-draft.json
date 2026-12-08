@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "title": "Economics round: one open problem, step by step",
-  "summary": "For the author's example, why some massive galaxies stopped forming stars early, a researcher's months on each step rest on published dates and three assumptions; every month of the newcomer is assumed. If an AI takes the steps whose output can be handed over, and takes no time, the researcher's lead in output over the newcomer, 10 to 13 times before, narrows to 5, stays at 10 or widens to 20 in three scenarios that no measurement tells apart.",
-  "chunk": "chunks/e03-example.md",
-  "review": "reviews/e03-example-round1.md",
+  "title": "Economics round: attempts to break it, where it fails, what it explains",
+  "summary": "Each of the six assumptions behind the formula for an expert's pay was dropped in computer-checked proofs. Under a fixed research budget, a discount on newcomers' results softens the cut in experts' pay, a budget closed to newcomers removes it, and an AI that charges for its work cuts pay with no newcomer at all; researchers are paid salaries, which the model treats as a price per result, and no person has tested it.",
+  "chunk": "chunks/e04-breaks.md",
+  "review": "reviews/e04-breaks-round1.md",
   "rounds": 1
 }

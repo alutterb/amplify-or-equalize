@@ -1,0 +1,208 @@
+## Lean names cited in chunks/e04-breaks.md
+
+===== ai_price_lowers_pay
+@ai_price_lowers_pay : ∀ {M E s s' t t' c : ℝ},
+  0 < E → 0 < s → 0 < s' → 0 < t → 0 < t' → 0 < c → netPay M E 0 s' t' c < pay M E 0 s t
+===== career_repays_iff
+@career_repays_iff : ∀ {VT VW σ w π ρ : ℝ},
+  0 < VW → 0 < w → (untrainedValue VT VW w ≤ trainedValue VT VW σ w (π * ρ * w) ↔ breakEven VT VW σ ≤ π * ρ)
+===== career_repays_outside_iff
+@career_repays_outside_iff : ∀ {VT VW σ w π ω M E N m : ℝ},
+  0 < VW →
+    0 < w →
+      0 < ω →
+        0 < breakEven VT VW σ →
+          0 < M →
+            0 < E →
+              0 ≤ N →
+                0 ≤ m →
+                  ∀ (x y : Person),
+                    untrainedValue VT VW (ω * w) ≤
+                        trainedValue VT VW σ (ω * w)
+                          (π *
+                              (pay M E N (Person.timeAfter m x) (Person.timeAfter m y) /
+                                pay M E 0 x.timeBefore y.timeBefore) *
+                            w) ↔
+                      N / E ≤ leadAfter m x y * (π / (ω * breakEven VT VW σ) - 1)
+===== discount_softens
+@discount_softens : ∀ {M E N m q : ℝ},
+  0 < M →
+    0 < E →
+      0 < N →
+        0 ≤ m →
+          0 < q →
+            q < 1 →
+              ∀ (x y : Person),
+                pay M E N (Person.timeAfter m x) (Person.timeAfter m y) <
+                  pay M E N (Person.timeAfter m x) (Person.timeAfter m y / q)
+===== expert_pay_change_door
+@expert_pay_change_door : ∀ {A ε E N m : ℝ},
+  0 < A →
+    0 < ε →
+      0 < E →
+        0 ≤ N →
+          0 ≤ m →
+            ∀ (x y : Person),
+              payAt A ε E N (Person.timeAfter m x) (Person.timeAfter m y) / payAt A ε E 0 x.timeBefore y.timeBefore =
+                (speedup m x ^ (ε - 1) / (1 + N / E / leadAfter m x y)) ^ (1 / ε)
+===== expert_pay_rises_iff_door
+@expert_pay_rises_iff_door : ∀ {A ε E N m : ℝ},
+  0 < A →
+    0 < ε →
+      0 < E →
+        0 ≤ N →
+          0 ≤ m →
+            ∀ (x y : Person),
+              payAt A ε E 0 x.timeBefore y.timeBefore < payAt A ε E N (Person.timeAfter m x) (Person.timeAfter m y) ↔
+                1 + N / E / leadAfter m x y < speedup m x ^ (ε - 1)
+===== fixed_budget_both_in
+@fixed_budget_both_in : ∀ {M E N m : ℝ},
+  0 < M →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            pay M E N (Person.timeAfter m x) (Person.timeAfter m y) / pay M E N x.timeBefore y.timeBefore =
+              (1 + N / E / leadBefore x y) / (1 + N / E / leadAfter m x y)
+===== fixed_budget_door
+@fixed_budget_door : ∀ {M E N m : ℝ},
+  0 < M →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            pay M E N (Person.timeAfter m x) (Person.timeAfter m y) / pay M E 0 x.timeBefore y.timeBefore =
+              1 / (1 + N / E / leadAfter m x y)
+===== fixed_budget_door_discount
+@fixed_budget_door_discount : ∀ {M E N m q : ℝ},
+  0 < M →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          0 < q →
+            ∀ (x y : Person),
+              pay M E N (Person.timeAfter m x) (Person.timeAfter m y / q) / pay M E 0 x.timeBefore y.timeBefore =
+                1 / (1 + q * (N / E) / leadAfter m x y)
+===== free_results_clear
+@free_results_clear : ∀ {A ε E N s t : ℝ},
+  0 < A → 0 < ε → 0 < E → 0 ≤ N → 0 < s → 0 < t → A * priceAt A ε (results E N s t) ^ (-ε) - N / t = E / s
+===== lead_widens_pay_falls
+lead_widens_pay_falls : ∃ x y B M E N,
+  0 < M ∧
+    0 < E ∧
+      0 < N ∧
+        contributesBefore B x ∧
+          ¬contributesBefore B y ∧
+            contributesAfter B 0 y ∧
+              leadBefore x y < leadAfter 0 x y ∧
+                pay M E N (Person.timeAfter 0 x) (Person.timeAfter 0 y) < pay M E 0 x.timeBefore y.timeBefore
+===== line_demand_depends_on_size
+line_demand_depends_on_size : payLine 5 1 0 (1 / 4) 1 / payLine 5 1 0 1 1 = 1 ∧
+  payLine 9 1 0 (1 / 4) 1 / payLine 9 1 0 1 1 = 5 / 2
+===== machine_time_can_reverse
+machine_time_can_reverse : ∃ x y m,
+  0 ≤ m ∧ leadTaken x y < leadLeft x y ∧ leadAfter m x y < leadBefore x y ∧ leadBefore x y < leadAfter 0 x y
+===== netPay_share
+netPay_share : ∀ (M E N s t κ : ℝ), netPay M E N s t (κ * (M / results E N s t)) = (1 - κ) * pay M E N s t
+===== newcomer_living_iff
+@newcomer_living_iff : ∀ {w π M E N m : ℝ},
+  0 < w →
+    0 < E →
+      0 ≤ N →
+        0 ≤ m →
+          ∀ (x y : Person),
+            pay M E 0 x.timeBefore y.timeBefore = π * w →
+              (w ≤ pay M N E (Person.timeAfter m y) (Person.timeAfter m x) ↔ leadAfter m x y + N / E ≤ π)
+===== pay_factor
+@pay_factor : ∀ {A ε E E' N N' s s' t t' : ℝ},
+  0 < A →
+    0 < ε →
+      0 < E →
+        0 < E' →
+          0 ≤ N →
+            0 ≤ N' →
+              0 < s →
+                0 < s' →
+                  0 < t →
+                    0 < t' →
+                      payAt A ε E' N' s' t' / payAt A ε E N s t =
+                        ((s / s') ^ (ε - 1) * (expertEquivalents E N s t / expertEquivalents E' N' s' t')) ^ (1 / ε)
+===== pay_ratio_eq_lead
+@pay_ratio_eq_lead : ∀ {M E N s t : ℝ}, 0 < M → 0 < E → 0 < N → 0 < s → 0 < t → pay M E N s t / pay M N E t s = t / s
+===== pay_ring_fenced
+@pay_ring_fenced : ∀ {M E s t : ℝ}, 0 < E → 0 < s → 0 < t → pay M E 0 s t = M / E
+===== room_at_unchanged_pay
+@room_at_unchanged_pay : ∀ {A ε E s s' t t' : ℝ},
+  0 < A →
+    0 < ε → 0 < E → 0 < s → 0 < s' → 0 < t → 0 < t' → payAt A ε (E * (s / s') ^ (ε - 1)) 0 s' t' = payAt A ε E 0 s t
+
+## Ledger entries for the source keys cited in chunks/e04-breaks.md
+
+### [AutorThompson25]
+David Autor and Neil Thompson. "Expertise." Journal of the European Economic Association 23(4):1203–1271, 2025. https://doi.org/10.1093/jeea/jvaf023 (copy read: https://economics.mit.edu/sites/default/files/2026-03/Expertise.pdf)
+Checked 2026-12-08. Read: abstract and introduction.
+- The question: "When job tasks are automated, does this augment or diminish the value of labor in the tasks that remain? We argue the answer depends on whether removing tasks raises or reduces the expertise required for remaining non-automated tasks."
+- Both at once: "Since the same task may be relatively expert in one occupation and inexpert in another, automation can simultaneously replace experts in some occupations while augmenting expertise in others."
+- Entry: "automation that decreases expertise requirements reduces wages but permits the entry of less expert workers; automation that increases expertise requirements increases wages but reduces the set of qualified workers."
+- The lecture it grew from was titled "Does Automation Replace Experts or Complement Expertise? The Answer is Yes."
+- Used for: the closest published statement of the idea that what automation does to expertise depends on the tasks that remain. It is about occupations, wages and employment across four decades of automation. It does not compare two people's output, and it is not about research.
+
+### [Bessen17]
+James Bessen. "Automation and Jobs: When technology boosts employment." Boston University School of Law, Law & Economics Paper No. 17-09, 12 April 2017. https://www.bu.edu/law/files/2017/04/autogro.pdf
+Checked 2026-12-08. Read: abstract, introduction and the statement of the model's employment condition.
+- "Sometimes productivity-enhancing technology increases industry employment instead."
+- The condition: "If the demand is elastic" ... "technical change will increase employment; if demand is"
+- "Using two centuries of data, a simple model of demand accurately explains the rise and fall of employment in the US textile, steel, and automotive industries."
+- Used for: the published rule that whether a faster technology adds or removes jobs in an industry turns on whether demand is elastic, with one kind of worker. The sentence quoted in two pieces says elastic means an elasticity above 1 and that with inelastic demand jobs are lost.
+
+### [Canaries26]
+Erik Brynjolfsson, Bharat Chandar and Ruyu Chen. "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence." Stanford Digital Economy Lab, version of August 2026. https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+Checked 2026-12-08. Read: abstract and introduction.
+- "employment of young workers (ages 22–25) in AI-exposed occupations now stands 19% below where it would be had it kept pace with that of their less-exposed peers; experienced workers show no comparable gap"
+- "It operates primarily through reduced hiring of young workers rather than increased separations."
+- "Adjustment is occurring through employment rather than base compensation."
+- Their own caution: "We interpret these facts as early, descriptive indicators—canaries in the coal mine—rather than causal estimates"
+- Used for: US payroll records through June 2026, in which the change so far is in who is hired, and pay has not moved. It covers all occupations, not research.
+
+### [Goolsbee98]
+Austan Goolsbee. "Does Government R&D Policy Mainly Benefit Scientists and Engineers?" NBER Working Paper 6532, 1998 (American Economic Review 88(2):298–302). https://www.nber.org/papers/w6532 (page read: https://ideas.repec.org/p/nbr/nberwo/6532.html)
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read: the NBER site returned errors that day.
+- "The majority of R&D spending is actually just salary payments for R&D workers. Their labor supply, however, is quite inelastic so when the government funds R&D, a significant fraction of the increased spending goes directly into higher wages."
+- "conventional estimates of the effectiveness of R&D policy may be 30 to 50% too high"
+- Used for: the closest published statement of pay as a budget divided among a number of researchers that is slow to change. It is about more money for the same researchers. It does not treat more researchers for the same money, and it has no second kind of researcher.
+
+### [MariniHenseke23]
+G. Marini and G. Henseke. "Is a PhD worth more than a Master's in the UK labour market? The role of specialization and managerial position." Studies in Higher Education, 2023. https://doi.org/10.1080/03075079.2023.2254806 (copy read: the authors' accepted manuscript at https://discovery.ucl.ac.uk/id/eprint/10176970/)
+Checked 2026-12-08. Read: abstract and introduction of the accepted manuscript.
+- "We also provide a cost-benefit analysis over a life course showing that such a premium is overall modest"
+- "although a PhD is arguably mostly driven by taste for scientific pursuit, a PhD has on average also an economic pay-off"
+- Used for: a published estimate of whether a doctorate repays against a master's degree, for the United Kingdom. It finds a small margin. It does not ask what entry by newcomers does to that margin.
+
+### [NIHcap25]
+National Institutes of Health. "Supporting Fairness and Originality in NIH Research Applications." Notice NOT-OD-25-132, released 17 July 2025. https://www.grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html
+Checked 2026-12-08. Read in full.
+- "there is evidence that the use of AI tools has enabled Principal Investigators to submit more than 40 distinct applications in a single application submission round"
+- "NIH will only accept six new, renewal, resubmission, or revision applications from an individual Principal Investigator/Program Director or Multiple Principal Investigator for all council rounds in a calendar year."
+- "The percentage of applications from Principal Investigators submitting an average of more than six applications per year is relatively low"
+- The reason given: "the rapid submission of large numbers of research applications from a single Principal Investigator may unfairly strain NIH’s application review processes"
+- Used for: a funder with a set budget meeting AI-written applications and answering with a cap on applications per person.
+
+### [NSCG23]
+National Center for Science and Engineering Statistics. National Survey of College Graduates 2023 (NSF 25-322), Table 4-1, "Median annual salary of full-time employed college graduates, by major occupation, age, level of highest degree, and sex: 2023". https://ncses.nsf.gov/pubs/nsf25322/assets/data-tables/tables/nsf25322-tab004-001.pdf
+Checked 2026-12-08. Read: the table and its notes, in the PDF and in the spreadsheet version.
+- The columns are all degrees, bachelor's, master's, doctorate and professional, each as total, female and male. "All occupations | 85,000 | 75,000 | 100,000 | 78,000 | 66,000 | 90,000 | 93,000 | 80,000 | 118,000 | 110,000 | 98,000 | 121,000"
+- "S&E occupations | 110,000 | 98,000 | 116,000 | 102,000 | 91,000 | 106,000 | 122,000 | 105,000 | 130,000 | 120,000 | 103,000 | 127,000"
+- "Biological, agricultural, and other life scientists | 80,000 | 79,000 | 82,000 | 62,000 | 60,000 | 62,000 | 70,000 | 70,000 | 70,000 | 107,000"
+- "Computer and mathematical scientists | 120,000 | 109,000 | 120,000 | 110,000 | 100,000 | 113,000 | 133,000 | 120,000 | 140,000 | 146,000"
+- "Physical and related scientists | 83,000 | 77,000 | 88,000 | 70,000 | 70,000 | 70,000 | 80,000 | 76,000 | 83,000 | 119,000"
+- "Social and related scientists | 86,000 | 84,000 | 90,000 | 87,000 | 85,000 | 87,000 | 83,000 | 76,000 | 92,000 | 90,000"
+- "Engineers | 115,000 | 105,000 | 116,000 | 104,000 | 99,000 | 105,000 | 130,000 | 116,000 | 134,000 | 130,000"
+- Used for: the pay of doctorate holders against bachelor's and master's degree holders within one kind of occupation, from one survey.
+
+### [Stern04]
+Scott Stern. "Do Scientists Pay to Be Scientists?" Management Science 50(6):835–853, 2004. https://doi.org/10.1287/mnsc.1040.0241 (page read: https://ideas.repec.org/a/inm/ormnsc/v50y2004i6p835-853.html)
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read.
+- "Using a dataset composed of multiple job offers to postdoctoral biologists, the results suggest a negative relationship between wages and science."
+- "Conditional on perceived ability, scientists do indeed pay to be scientists."
+- Used for: evidence that researchers accept lower pay for the chance to do science, so a test of whether training repays in money understates how long people keep choosing research.
+
