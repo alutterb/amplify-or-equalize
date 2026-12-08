@@ -13,12 +13,14 @@ one result.
 
 Take two people, `x` and `y`. The *lead* of `x` over `y` is the ratio of their outputs, which is
 the ratio of their times turned over: `y`'s time divided by `x`'s. Think of `x` as the expert and
-`y` as the newcomer, although nothing below assumes who is faster.
+`y` as the newcomer, although the definitions do not assume who is faster, and a theorem that needs
+it says so.
 
 The results.
 
 * Before the AI, the lead is an average of the lead on the taken steps and the lead on the steps
-  left, weighted by how `x` splits their time (`leadBefore_eq_weighted`).
+  left, weighted by how `x` splits their time (`leadBefore_eq_weighted`). So it lies between the
+  two (`leadBefore_between`).
 * With the AI, the lead is an average of 1 and the lead on the steps left
   (`leadAfter_eq_weighted`). With free machine time it is exactly the lead on the steps left
   (`leadAfter_zero`).
@@ -111,6 +113,30 @@ theorem leadBefore_eq_weighted (x y : Person) :
   unfold leadBefore leadTaken leadLeft
   unfold Person.timeBefore at *
   field_simp
+
+/-- Before the AI the lead lies between the lead on the steps taken and the lead on the steps
+left. -/
+theorem leadBefore_between (x y : Person) :
+    min (leadTaken x y) (leadLeft x y) ≤ leadBefore x y ∧
+      leadBefore x y ≤ max (leadTaken x y) (leadLeft x y) := by
+  rw [leadBefore_eq_weighted]
+  have hT := x.timeBefore_pos
+  have ha : 0 ≤ x.taken / x.timeBefore := div_nonneg x.taken_pos.le hT.le
+  have hb : 0 ≤ x.left / x.timeBefore := div_nonneg x.left_pos.le hT.le
+  have hab : x.taken / x.timeBefore + x.left / x.timeBefore = 1 := by
+    rw [← add_div]
+    exact div_self hT.ne'
+  constructor
+  · have h1 := mul_le_mul_of_nonneg_left (min_le_left (leadTaken x y) (leadLeft x y)) ha
+    have h2 := mul_le_mul_of_nonneg_left (min_le_right (leadTaken x y) (leadLeft x y)) hb
+    have h3 : (x.taken / x.timeBefore + x.left / x.timeBefore) * min (leadTaken x y) (leadLeft x y)
+        = min (leadTaken x y) (leadLeft x y) := by rw [hab, one_mul]
+    linarith
+  · have h1 := mul_le_mul_of_nonneg_left (le_max_left (leadTaken x y) (leadLeft x y)) ha
+    have h2 := mul_le_mul_of_nonneg_left (le_max_right (leadTaken x y) (leadLeft x y)) hb
+    have h3 : (x.taken / x.timeBefore + x.left / x.timeBefore) * max (leadTaken x y) (leadLeft x y)
+        = max (leadTaken x y) (leadLeft x y) := by rw [hab, one_mul]
+    linarith
 
 /-- With the AI, the lead is an average of 1 and the lead on the steps left. The weight on 1 is
 the share of `x`'s time that is machine time. -/
@@ -318,6 +344,31 @@ theorem lead_narrows_gap_widens_door_opens :
   refine ⟨exampleExpert, exampleNewcomer, 24, h1, h2, h3, ?_, ?_⟩
   · rw [h4, h5]; norm_num
   · rw [h6, h7]; norm_num
+
+/-- The two step leads of the example: the newcomer needs 20 times as long as the expert on the step
+the AI takes, and 9/2 times as long on the steps it leaves. -/
+theorem example_step_leads :
+    leadTaken exampleExpert exampleNewcomer = 20 ∧
+      leadLeft exampleExpert exampleNewcomer = 9 / 2 := by
+  refine ⟨?_, ?_⟩ <;> norm_num [exampleExpert, exampleNewcomer, leadTaken, leadLeft]
+
+/-- The first person of the write-up's second pair, in months: 4 on the step the AI takes and 1 on
+the steps it leaves. -/
+noncomputable def exampleQuick : Person := ⟨4, 1, by norm_num, by norm_num⟩
+
+/-- The second person of that pair: 4 months on the step the AI takes and 4 on the steps it
+leaves. -/
+noncomputable def exampleSlow : Person := ⟨4, 4, by norm_num, by norm_num⟩
+
+/-- The numbers of the second pair, with a machine that takes no time. The two are level on the
+step the AI takes, the lead on the steps left is 4, and the lead on the whole result rises from
+8/5 to 4. -/
+theorem example_amplifying_numbers :
+    leadTaken exampleQuick exampleSlow = 1 ∧ leadLeft exampleQuick exampleSlow = 4 ∧
+      leadBefore exampleQuick exampleSlow = 8 / 5 ∧ leadAfter 0 exampleQuick exampleSlow = 4 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    norm_num [exampleQuick, exampleSlow, leadTaken, leadLeft, leadBefore, leadAfter,
+      Person.timeBefore, Person.timeAfter]
 
 /-- A collective against one expert. `N` people like `y` together produce more than one person
 like `x` exactly when `N` is larger than the lead of `x` over `y`. -/

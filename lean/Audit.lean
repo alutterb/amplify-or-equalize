@@ -53,6 +53,7 @@ open AmplifyOrEqualize
 #print axioms leadBefore_eq_output_ratio
 #print axioms leadAfter_eq_output_ratio
 #print axioms leadBefore_eq_weighted
+#print axioms leadBefore_between
 #print axioms leadAfter_eq_weighted
 #print axioms leadAfter_zero
 
@@ -74,6 +75,8 @@ open AmplifyOrEqualize
 #print axioms contributesAfter_of_left_lt
 #print axioms door_opens_and_lead_widens
 #print axioms example_numbers
+#print axioms example_step_leads
+#print axioms example_amplifying_numbers
 #print axioms lead_narrows_gap_widens_door_opens
 #print axioms collective_outproduces_iff
 

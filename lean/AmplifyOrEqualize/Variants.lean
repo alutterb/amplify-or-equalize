@@ -83,11 +83,13 @@ theorem product_criterion_fails :
   refine ⟨2, 1, 3, 1, 2, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
 
 /-- `quality_ratio_never_widens` needs `x` to be at least as good as `y` on the AI's steps. If `x`
-is worse there, the floor lifts `x` more and the ratio widens: here from 1/2 to 1. -/
+is worse there, the floor lifts `x` more and the ratio can widen, even when `x` makes the better
+result overall: here `x` is half as good on the AI's steps and ten times as good on the steps left,
+and the ratio rises from 5 to 10. -/
 theorem quality_ratio_can_widen :
-    ∃ qx qy lx ly f : ℝ, 0 < qx ∧ qx < qy ∧ 0 < lx ∧ 0 < ly ∧
+    ∃ qx qy lx ly f : ℝ, 0 < qx ∧ qx < qy ∧ 0 < lx ∧ 0 < ly ∧ 1 < (qx * lx) / (qy * ly) ∧
       (qx * lx) / (qy * ly) < (max qx f * lx) / (max qy f * ly) := by
-  refine ⟨1, 2, 1, 1, 2, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
+  refine ⟨1, 2, 10, 1, 2, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
 
 /-- Once the floor is above both people's quality on the AI's steps, the ratio of their results'
 quality is the ratio of their quality on the steps left. -/
