@@ -118,3 +118,8 @@ The figure also gains one curve beyond those planned: the fixed budget with the 
 **4. 8 December 2026, after the first review of the second section.** One check is added for the newcomer's side. It changes no number already reported.
 
 - A newcomer's pay from research over the outside job's pay, at the experts' price under a fixed budget: π0/(L + n), where L is the lead with the AI and n the newcomers per expert (`newcomer_living_iff`). It is printed at n = 0, where it is largest, for the first pair's leads of 16.125 and 4.5 with the premium of E1, and for the three scenarios of E8 with the premium of physical and related scientists. A newcomer makes a living from research where it is at least 1.
+
+**5. 8 December 2026, after the second section passed review.** Two computations on counts already fetched are added. Neither changes a number already reported.
+
+- The share of the rise in independent articles from 2025 to 2026 that is outside journals, which the second section states in words.
+- For the baseline of the standing prediction: the yearly growth of the journals-only rate from 2015 to 2022, and that pace carried on from 2022 to 2026 and 2027, as the first write-up's third test did for all works.
