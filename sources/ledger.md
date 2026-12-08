@@ -419,7 +419,7 @@ Checked 2026-12-08. Read: abstract, the methods section on observations, and the
 - "RUBIES-EGS-QG-1 (R.A. 214.9155459, Dec. 52.9490183) was observed in March 2024"
 - First posted: "[v1] Mon, 8 Apr 2024"
 - Its data: "publicly available in the DAWN JWST Archive"
-- Used for: a third discovery, posted at most 39 days after its observation, with its data in a public archive.
+- Used for: a third discovery, posted at most 38 days after its observation, with its data in a public archive.
 
 ### [Weibel25]
 Andrea Weibel and twenty-eight others. "RUBIES Reveals a Massive Quiescent Galaxy at z=7.3." arXiv:2409.03829v2, 25 February 2025 (accepted by The Astrophysical Journal). https://arxiv.org/abs/2409.03829
@@ -450,6 +450,19 @@ Checked 2026-12-08. Read in full.
 - "They were submitted by a worldwide community of 6,730 unique investigators from 61 countries"
 - One step of the panels' work: "Reviewed team expertise for top ranked proposals."
 - Used for: the telescope's fixed budget of observing time and how it is given out.
+
+### [JWSTSubmission]
+Space Telescope Science Institute. "JWST Proposal Submission Policies - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-proposal-submission-policies-cycle-4
+Checked 2026-12-08. Read: the body of the page. The saved text also holds the site's menus.
+- "Investigators of any nationality or affiliation may submit and be included on JWST proposals. Institutional endorsement is not required for proposal submission. All proposals are reviewed without regard to the nationalities or affiliations of the investigators."
+- Used for: who may ask for time on the telescope.
+
+### [JWSTSelection]
+Space Telescope Science Institute. "JWST Proposal Selection Procedures - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-proposal-selection-procedures-cycle-4
+Checked 2026-12-08. Read: the body of the page. The saved text also holds the site's menus.
+- "The review panels will follow dual anonymous protocols, with the exception of a team expertise review for the highest-ranked proposals after ranking has been completed."
+- "Reviewers will be instructed to evaluate these criteria based on what is written in the proposal."
+- Used for: how proposals for telescope time are judged. The reviewers do not see who wrote a proposal until the ranking is done.
 
 ### [JWSTDataRights]
 Space Telescope Science Institute. "JWST Data Rights and Duplications - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-data-rights-and-duplications-cycle-4

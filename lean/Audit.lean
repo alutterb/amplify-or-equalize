@@ -134,3 +134,4 @@ open AmplifyOrEqualize
 #print axioms room_gt_one_iff
 #print axioms career_repays_fixed_budget_door_iff
 #print axioms career_repays_fixed_budget_door_zero_iff
+#print axioms training_repays_with_ai_iff

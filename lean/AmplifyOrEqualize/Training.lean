@@ -115,6 +115,16 @@ theorem career_repays_door_iff {b π r c ε : ℝ} (hb : 0 < b) (hπ : 0 < π) (
     rw [← Real.inv_rpow hpb.le, inv_div]
   rw [hstep, hinv, le_div_iff₀ h1, inv_mul_le_iff₀ hpbε, mul_comm]
 
+/-- Against untrained research with an AI that takes no time: at any one price `p`, training
+repays exactly when the lead on the steps left is at least the break-even premium. -/
+theorem training_repays_with_ai_iff {VT VW σ p : ℝ} (hVW : 0 < VW) (hp : 0 < p) (x y : Person) :
+    untrainedValue VT VW (p * (1 / y.timeAfter 0)) ≤
+        trainedValue VT VW σ (p * (1 / y.timeAfter 0)) (p * (1 / x.timeAfter 0)) ↔
+      breakEven VT VW σ ≤ leadLeft x y := by
+  rw [training_repays_in_research_iff hVW hp (x.timeAfter_pos le_rfl) (y.timeAfter_pos le_rfl),
+    ← leadAfter_zero]
+  rfl
+
 /-- The whole of the fixed-budget test in one statement. Research paid `π` times an outside job
 before the AI, and that job's pay `w` does not change. The budget `M` and the number of experts
 `E` are the same before and after, and `N` newcomers who were outside the door before now

@@ -1,6 +1,6 @@
 # Web searches of the economics round
 
-The web searches run for this round, word for word, in the order they were run on 8 December 2026. All were run after `records/predictions-economics.md` was committed. The pages and papers these turned up were then downloaded and read, and the ones used are in `sources/ledger.md` under "The economics round".
+The web searches run for this round, word for word, in the order they were run on 8 December 2026. All were run after `records/predictions-economics.md` was committed. The last two were run after the plan chunk's first review round had started. The pages and papers these turned up were then downloaded and read, and the ones used are in `sources/ledger.md` under "The economics round".
 
 1. "Why did some massive galaxies stop forming stars within the first two billion years after the Big Bang"
 2. model AI automation effect on scientists' wages and employment research labor market 2025 2026 paper
@@ -35,6 +35,8 @@ The web searches run for this round, word for word, in the order they were run o
 31. NCSES National Survey of College Graduates 2023 data tables median salary by highest degree bachelor's master's doctorate field of degree
 32. DAWN JWST Archive public reduced NIRSpec spectra msaexp all public JWST data uniformly reduced released
 33. star formation history priors massive quiescent galaxies high redshift formation time depends on SFH prior Bagpipes Prospector systematic uncertainty JWST
+34. time to first first-author publication astronomy PhD students years into graduate school study
+35. JWST General Observer proposals who may submit eligibility open to anyone regardless of affiliation or nationality Call for Proposals
 
 What each looked for.
 
@@ -43,6 +45,6 @@ What each looked for.
 - *Public statistics on pay and on the length of training:* 6, 7, 8, 27 and 31.
 - *How a researcher's time divides among the steps of one result:* 10 and 30. Neither turned up a measurement of the split into posing, solving and checking.
 - *Grant applications and AI:* 17.
-- *The worked example:* 1 for the question as the author worded it, 12, 23 and 33 for the published work on it, 14, 24 and 32 for the telescope's rules and its public archive, 29 for the cost of a telescope proposal, 20 and 28 for AI systems and newcomers in astronomy. Search 28 turned up no measurement of how long a newcomer takes on any step. Search 29 turned up no survey of the hours a telescope proposal takes.
+- *The worked example:* 1 for the question as the author worded it, 12, 23 and 33 for the published work on it, 14, 24, 32 and 35 for the telescope's rules and its public archive, 29 for the cost of a telescope proposal, 20, 28 and 34 for AI systems and newcomers in astronomy. Search 28 turned up no measurement of how long a newcomer takes on any step. Search 29 turned up no survey of the hours a telescope proposal takes. Search 34 turned up no measurement of how long a doctoral student in astronomy takes to a first paper.
 
 This is not a systematic review.
