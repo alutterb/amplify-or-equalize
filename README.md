@@ -19,4 +19,4 @@ This repository holds one automated research loop on that question. An AI model 
 
 To check the mathematics, run `cd lean && lake exe cache get && lake build`. To recompute the numbers and figures, see the Reproduction part of `paper.md`.
 
-One point in `paper.md` waits for the author and is marked `[AUTHOR NEEDED]`: the author's own check of any claim.
+Two points in `paper.md` wait for the author and are marked `[AUTHOR NEEDED]`: the commitment to the first of the two forecasts, which is still a draft, and the author's own check of any claim.
