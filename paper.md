@@ -189,13 +189,13 @@ The researcher model drafted both forecasts. On 8 December 2026 the author commi
 1. *The door (draft).* On 1 December 2027, run the queries m1_independent_solo and m1_university of `analysis/queries.py` with their range of years extended to 2026. Sole-author independent articles of 2026 will number at least 1.5 per 1,000 university articles. Constant growth from 2015–2022 gives 0.99 for 2026, and 2025 was 1.42. A value under 1.2 would mean the 2025 jump did not last.
 2. *The lead.* In the first study that gives the same AI to people of two skill levels and reports their outputs with the AI, the AI's time on its steps and each person's time on the steps left, the lead in those outputs will lie between 1 and the lead on the steps left, nearer the second the faster the AI (`leadAfter_eq_weighted`). A lead outside that range, under equal access, counts against the use of claim 1. If no such study has appeared by 1 December 2027, the check records the forecast as untested and carries it forward.
 
-`[AUTHOR NEEDED]` The author's commitment to forecast 1, or to a changed one. Its year, 2026, was nearly over when it was drafted, and the count so far could already be looked up, so as worded it is hardly a forecast.
+`[AUTHOR NEEDED]` The author's commitment to forecast 1, or to a changed one. Its year, 2026, was nearly over when it was drafted, so as worded it is hardly a forecast.
 
 The public place for counterexamples is the repository's issue page, https://github.com/alutterb/amplify-or-equalize/issues.
 
 ## Accountability
 
-**The author decided** the question, the kinds of evidence (a small formal model checked in Lean, and public publication data with a notebook), which model writes and which reviews, the pass mark of 90, and the stop after five failed revisions. On 8 December 2026, after the write-up passed review, the author turned down the researcher model's three titles and asked for a plainer one, committed to the second forecast only, and agreed to the issue page for counterexamples. An AI assistant acting for the author then wrote the title.
+**The author decided** the question, the kinds of evidence (a small formal model checked in Lean, and public publication data with a notebook), which model writes and which reviews, the pass mark of 90, and the stop after five failed revisions. On 8 December 2026 the author turned down the researcher model's three titles and asked for a plainer one, committed to the second forecast only, and agreed to the issue page for counterexamples. An AI assistant acting for the author then wrote the title.
 
 **The researcher model**, Claude Fable 5.2 at maximum effort, did the rest: the predictions, the model and its proofs, the queries, the analysis, the figures and this text apart from its title. On its own it added the tests and look-ups that the analysis plan records as amendments. It followed two procedures from the library of [Kassis26], one for scientific writing and one for figures.
 
