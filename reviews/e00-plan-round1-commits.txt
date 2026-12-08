@@ -1,0 +1,8 @@
+5f8dbfc  2026-12-08 04:46 UTC  Initial commit
+26b8a9c  2026-12-08 13:29 UTC  feat: add the amplify-or-equalize write-up with its Lean model, OpenAlex analysis and review loop (#1)
+99f18c1  2026-12-08 14:22 UTC  docs: apply the author's decisions on title, forecasts and counterexample page (#2)
+58c6ff9  2026-12-08 17:35 UTC  Economics round: predictions written before any search, data query or proof
+82a1752  2026-12-08 18:26 UTC  Economics round: pay and training theorems in Lean
+446573a  2026-12-08 18:26 UTC  Economics round: the searches run and the sources read
+99d4e4e  2026-12-08 18:26 UTC  Economics round: reviewer instructions for this round's chunks and write-up
+493fa37  2026-12-08 18:26 UTC  Economics round: the plan, as sent to review round 1

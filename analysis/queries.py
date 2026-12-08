@@ -76,3 +76,13 @@ FOLLOWUPS = {
         f"get the count of articles where {INDEPENDENT} and authors count is 1 and it has an abstract {YEARS}"
     ),
 }
+
+# The economics round (analysis/plan-economics.md). M1's two queries with 2026 added, then the
+# same two split by field.
+YEARS_2026 = "by year from 2015–2026"
+ECONOMICS = {
+    "e1_independent_2026": f"get the count of articles where {INDEPENDENT} {YEARS_2026}",
+    "e1_university_2026": f"get the count of articles where {UNIVERSITY} {YEARS_2026}",
+    "e1_independent_field_2026": f"get the count of articles where {INDEPENDENT} {YEARS_2026} and field",
+    "e1_university_field_2026": f"get the count of articles where {UNIVERSITY} {YEARS_2026} and field",
+}

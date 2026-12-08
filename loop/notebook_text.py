@@ -1,6 +1,6 @@
 """Print a notebook as plain text: each cell's source and its text output.
 
-Usage: python3 loop/notebook_text.py analysis/blind_spots.ipynb
+Usage: python3 loop/notebook_text.py analysis/analysis.ipynb
 
 loop/review.sh uses this to put the notebook into the reviewer's message. The figures saved
 inside the notebook are left out. They are most of the file's size, and the same figures are

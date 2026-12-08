@@ -236,3 +236,267 @@ Checked 2026-12-08. Read: abstract.
 - "We present Scientific Agent Skills, an open library of 163 such procedures in 16 areas of practice"
 - "We report no task-level evaluation and no host selection rate."
 - Used for: the two procedures the researcher model followed, one for scientific writing and one for figures. Named in the accountability part.
+
+# The economics round
+
+The sources below were added for the second write-up, `economics.md`. The rules are the same as above. All were read on 8 December 2026, after `records/predictions-economics.md` was committed.
+
+## What sets a researcher's pay
+
+### [Goolsbee98]
+Austan Goolsbee. "Does Government R&D Policy Mainly Benefit Scientists and Engineers?" NBER Working Paper 6532, 1998 (American Economic Review 88(2):298–302). https://www.nber.org/papers/w6532 (page read: https://ideas.repec.org/p/nbr/nberwo/6532.html)
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read: the NBER site returned errors that day.
+- "The majority of R&D spending is actually just salary payments for R&D workers. Their labor supply, however, is quite inelastic so when the government funds R&D, a significant fraction of the increased spending goes directly into higher wages."
+- "conventional estimates of the effectiveness of R&D policy may be 30 to 50% too high"
+- Used for: the closest published statement of pay as a budget divided among a number of researchers that is slow to change. It is about more money for the same researchers. It does not treat more researchers for the same money, and it has no second kind of researcher.
+
+### [BloomGriffithVanReenen02]
+Nick Bloom, Rachel Griffith and John Van Reenen. "Do R&D tax credits work? Evidence from a panel of countries 1979–1997." Journal of Public Economics 85(1):1–31, 2002. https://ideas.repec.org/a/eee/pubeco/v85y2002i1p1-31.html
+Checked 2026-12-08. Read: the abstract on the RePEc page, which says it was borrowed from another version of the paper. The paper itself was not read.
+- "We estimate that a 10% fall in the cost of R&D stimulates just over a 1% rise in the level of R&D in the short-run, and just under a 10% rise in R&D in the long-run."
+- The data: "tax changes and R&D spending in nine OECD countries over a 19-year period (1979–1997)"
+- Used for: the one measured response of research spending to its cost that we cite. It is for firms' own research and a change in its tax price, not for public funders and not for a fall in cost caused by AI.
+
+### [Bessen17]
+James Bessen. "Automation and Jobs: When technology boosts employment." Boston University School of Law, Law & Economics Paper No. 17-09, 12 April 2017. https://www.bu.edu/law/files/2017/04/autogro.pdf
+Checked 2026-12-08. Read: abstract, introduction and the statement of the model's employment condition.
+- "Sometimes productivity-enhancing technology increases industry employment instead."
+- The condition: "If the demand is elastic" ... "technical change will increase employment; if demand is"
+- "Using two centuries of data, a simple model of demand accurately explains the rise and fall of employment in the US textile, steel, and automotive industries."
+- Used for: the published rule that whether a faster technology adds or removes jobs in an industry turns on whether demand is elastic, with one kind of worker. The sentence quoted in two pieces says elastic means an elasticity above 1 and that with inelastic demand jobs are lost.
+
+### [AgrawalMcHaleOettl26]
+Ajay K. Agrawal, John McHale and Alexander Oettl. "AI in Science." NBER Working Paper 34953, 2026. https://ideas.repec.org/p/nbr/nberwo/34953.html
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read.
+- "We decompose knowledge production into a multi-stage process to shed light on the "jagged frontier" of AI in science"
+- "Drawing on a task-based model that distinguishes "ordinary" from AI-expert scientists, we describe how exogenous improvements in AI yield nonlinear productivity gains amplified by the share of scientists that are AI-experts"
+- Used for: the closest recent model of AI in science that has two kinds of scientist. By its abstract it is about how much is produced, not about what either kind is paid.
+
+### [MyersContests24]
+Kyle R. Myers. "Some Tradeoffs of Competition in Grant Contests." arXiv:2207.02379, revised 2024. https://arxiv.org/abs/2207.02379
+Checked 2026-12-08. Read: abstract and introduction.
+- "When funding public goods, resources are often allocated via mechanisms that resemble contests, especially in the case of research grants."
+- "Ensuring that scientists exert socially valuable effort to obtain grants is increasingly important as grant contests become more competitive."
+- Used for: a published model of research grants as a contest for a given amount of money. It is about the effort spent applying, not about pay when a second, slower kind of applicant enters.
+
+### [Stern04]
+Scott Stern. "Do Scientists Pay to Be Scientists?" Management Science 50(6):835–853, 2004. https://doi.org/10.1287/mnsc.1040.0241 (page read: https://ideas.repec.org/a/inm/ormnsc/v50y2004i6p835-853.html)
+Checked 2026-12-08. Read: the abstract on the RePEc page. The paper itself was not read.
+- "Using a dataset composed of multiple job offers to postdoctoral biologists, the results suggest a negative relationship between wages and science."
+- "Conditional on perceived ability, scientists do indeed pay to be scientists."
+- Used for: evidence that researchers accept lower pay for the chance to do science, so a test of whether training repays in money understates how long people keep choosing research.
+
+### [BloomJones20]
+Nicholas Bloom, Charles I. Jones, John Van Reenen and Michael Webb. "Are Ideas Getting Harder to Find?" American Economic Review 110(4):1104–1144, 2020. https://doi.org/10.1257/aer.20180338 (copy read: https://web.stanford.edu/~chadj/IdeaPF.pdf)
+Checked 2026-12-08. Read: abstract and introduction.
+- "research effort is rising substantially while research productivity is declining sharply"
+- "The number of researchers required today to achieve the famous doubling of computer chip density is more than 18 times larger than the number required in the early 1970s."
+- Used for: evidence that the number of researchers paid to keep up a given rate of progress has grown for decades.
+
+### [MariniHenseke23]
+G. Marini and G. Henseke. "Is a PhD worth more than a Master's in the UK labour market? The role of specialization and managerial position." Studies in Higher Education, 2023. https://doi.org/10.1080/03075079.2023.2254806 (copy read: the authors' accepted manuscript at https://discovery.ucl.ac.uk/id/eprint/10176970/)
+Checked 2026-12-08. Read: abstract and introduction of the accepted manuscript.
+- "We also provide a cost-benefit analysis over a life course showing that such a premium is overall modest"
+- "although a PhD is arguably mostly driven by taste for scientific pursuit, a PhD has on average also an economic pay-off"
+- Used for: a published estimate of whether a doctorate repays against a master's degree, for the United Kingdom. It finds a small margin. It does not ask what entry by newcomers does to that margin.
+
+## AI and pay so far
+
+### [HumlumVestergaard25]
+Anders Humlum and Emilie Vestergaard. "Large Language Models, Small Labor Market Effects." Becker Friedman Institute Working Paper 2025-56, May 2025. https://bfi.uchicago.edu/wp-content/uploads/2025/04/BFI_WP_2025-56-3.pdf
+Checked 2026-12-08. Read: abstract and introduction.
+- The data: "two large-scale adoption surveys (late 2023 and 2024) covering 11 exposed occupations (25,000 workers, 7,000 workplaces), linked to matched employer-employee data in Denmark"
+- "AI chatbots have had no significant impact on earnings or recorded hours in any occupation, with confidence intervals ruling out effects larger than 1%."
+- "Modest productivity gains (average time savings of 3%), combined with weak wage pass-through, help explain these limited labor market effects."
+- Used for: the measured effect of AI chatbots on pay through 2024, in eleven occupations in Denmark. Researchers are not one of the eleven as far as the abstract says, and the tools are chat assistants, not the AI of the author's premise.
+
+### [Canaries26]
+Erik Brynjolfsson, Bharat Chandar and Ruyu Chen. "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence." Stanford Digital Economy Lab, version of August 2026. https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf
+Checked 2026-12-08. Read: abstract and introduction.
+- "employment of young workers (ages 22–25) in AI-exposed occupations now stands 19% below where it would be had it kept pace with that of their less-exposed peers; experienced workers show no comparable gap"
+- "It operates primarily through reduced hiring of young workers rather than increased separations."
+- "Adjustment is occurring through employment rather than base compensation."
+- Their own caution: "We interpret these facts as early, descriptive indicators—canaries in the coal mine—rather than causal estimates"
+- Used for: US payroll records through June 2026, in which the change so far is in who is hired, and pay has not moved. It covers all occupations, not research.
+
+## Funders and AI-written applications
+
+### [NIHcap25]
+National Institutes of Health. "Supporting Fairness and Originality in NIH Research Applications." Notice NOT-OD-25-132, released 17 July 2025. https://www.grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html
+Checked 2026-12-08. Read in full.
+- "there is evidence that the use of AI tools has enabled Principal Investigators to submit more than 40 distinct applications in a single application submission round"
+- "NIH will only accept six new, renewal, resubmission, or revision applications from an individual Principal Investigator/Program Director or Multiple Principal Investigator for all council rounds in a calendar year."
+- "The percentage of applications from Principal Investigators submitting an average of more than six applications per year is relatively low"
+- Used for: a funder with a set budget meeting AI-written applications and answering with a cap on applications per person.
+
+### [LLMFunding26]
+Yifan Qian, Zhe Wen, Alexander C. Furnas, Yue Bai, Erzhuo Shao and Dashun Wang. "The Rise of Large Language Models and the Direction and Impact of US Federal Research Funding." arXiv:2601.15485v3, 5 July 2026 (its first page says it is forthcoming in PNAS). https://arxiv.org/abs/2601.15485
+Checked 2026-12-08. Read: abstract.
+- "We find that LLM use rises sharply beginning in 2023 and exhibits a bimodal distribution, indicating a clear split between minimal and substantive use."
+- "LLM use is positively associated with proposal success and higher early-stage publication output at NIH, whereas no comparable associations are observed at NSF."
+- Used for: the one study we found of AI use in US federal grant proposals. It does not report what happened to anyone's pay or to success rates overall.
+
+## Public statistics on pay and training
+
+### [BLSEducationPays26]
+US Bureau of Labor Statistics. "Education pays", Table 5.1, "Unemployment rates and earnings by educational attainment, 2025", last modified 1 September 2026. https://www.bls.gov/emp/tables/unemployment-earnings-education.htm
+Checked 2026-12-08. Read: the table and its notes. The page refuses a plain download, so it was read through a web-fetch tool, and the saved text is that tool's copy of the table. The second of the table's notes came back as a paraphrase and is not quoted.
+- Median usual weekly earnings in dollars and the unemployment rate in percent: "Doctoral degree | 2,307 | 1.8", "Master's degree | 1,876 | 2.6", "Bachelor's degree | 1,578 | 2.8"
+- "Data are for persons age 25 and over."
+- Not quoted, from the tool's paraphrase: earnings are for full-time wage and salary workers, and the 2025 figures are averages of eleven months, because October 2025 was not collected.
+- Used for: the pay of doctorate holders over that of bachelor's and master's degree holders, all fields and all ages from 25. It compares everyone holding each degree and does not hold ability or field fixed.
+
+### [SED24]
+National Center for Science and Engineering Statistics. Survey of Earned Doctorates 2024 (NSF 25-349), Table 1-12, "Median years to research doctorate, by trend broad field of doctorate: Selected years, 1974–2024". https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab001-012.pdf
+Checked 2026-12-08. Read: the table and its notes, in the PDF and in the spreadsheet version.
+- All fields, the last three columns being 2014, 2019 and 2024: "Since starting doctoral programa | na | na | na | na | na | na | na | na | 5.7 | 5.8 | 5.7"
+- All fields: "Since starting graduate school | 7.3 | 7.7 | 8.5 | 8.7 | 8.7 | 8.2 | 8.0 | 7.7 | 7.3 | 7.5 | 7.3"
+- Science and engineering: "Since starting doctoral programa | na | na | na | na | na | na | na | na | 5.7 | 5.7 | 5.6"
+- Its note: "Time to doctorate from doctoral program start is based on master's degree entry if the master's degree was at the doctoral institution in the same field of study or was a prerequisite to the doctorate; otherwise, it is based on doctoral program entry."
+- Used for: the length of doctoral training in the United States, 5.7 years at the median in 2024 from the start of the doctoral program and 7.3 from the start of graduate school.
+
+### [SDR23]
+National Center for Science and Engineering Statistics. Survey of Doctorate Recipients 2023 (NSF 25-321), Table 53, "Median annual salary of U.S. residing full-time employed doctoral scientists and engineers, by field of doctorate and years since doctorate: 2023". https://ncses.nsf.gov/pubs/nsf25321/assets/data-tables/tables/nsf25321-tab053.pdf
+Checked 2026-12-08. Read: the table and its notes, in the PDF and in the spreadsheet version.
+- Median salary and its standard error, for all full-time employed and then for those at most 5 years from the doctorate: "All fields | 137,000 | 1,500 | 105,000 | 500"
+- "Astronomy and astrophysics | 130,000 | 5,500 | 82,000 | 6,500"
+- "Median annual salary are for principal job and are rounded to nearest $1,000."
+- Used for: what doctoral scientists and engineers in the United States are paid, overall and in astronomy.
+
+### [NSCG23]
+National Center for Science and Engineering Statistics. National Survey of College Graduates 2023 (NSF 25-322), Table 4-1, "Median annual salary of full-time employed college graduates, by major occupation, age, level of highest degree, and sex: 2023". https://ncses.nsf.gov/pubs/nsf25322/assets/data-tables/tables/nsf25322-tab004-001.pdf
+Checked 2026-12-08. Read: the table and its notes, in the PDF and in the spreadsheet version.
+- The columns are all degrees, bachelor's, master's, doctorate and professional, each as total, female and male. "All occupations | 85,000 | 75,000 | 100,000 | 78,000 | 66,000 | 90,000 | 93,000 | 80,000 | 118,000 | 110,000 | 98,000 | 121,000"
+- "S&E occupations | 110,000 | 98,000 | 116,000 | 102,000 | 91,000 | 106,000 | 122,000 | 105,000 | 130,000 | 120,000 | 103,000 | 127,000"
+- "Biological, agricultural, and other life scientists | 80,000 | 79,000 | 82,000 | 62,000 | 60,000 | 62,000 | 70,000 | 70,000 | 70,000 | 107,000"
+- "Computer and mathematical scientists | 120,000 | 109,000 | 120,000 | 110,000 | 100,000 | 113,000 | 133,000 | 120,000 | 140,000 | 146,000"
+- "Physical and related scientists | 83,000 | 77,000 | 88,000 | 70,000 | 70,000 | 70,000 | 80,000 | 76,000 | 83,000 | 119,000"
+- "Social and related scientists | 86,000 | 84,000 | 90,000 | 87,000 | 85,000 | 87,000 | 83,000 | 76,000 | 92,000 | 90,000"
+- "Engineers | 115,000 | 105,000 | 116,000 | 104,000 | 99,000 | 105,000 | 130,000 | 116,000 | 134,000 | 130,000"
+- Used for: the pay of doctorate holders against bachelor's and master's degree holders within one kind of occupation, from one survey.
+
+## How researchers spend their time
+
+### [Myers26]
+Kyle Myers, Wei Yang Tham, Jerry Thursby, Marie Thursby, Nina Cohodes, Karim Lakhani, Rachel Mural and Yilun Xu. "New Facts and Data about Professors and their Research." arXiv:2312.01442v1, 3 December 2023. https://arxiv.org/abs/2312.01442
+Checked 2026-12-08. Read: abstract, the description of the survey and Finding 4.
+- "We introduce a new survey of professors at roughly 150 of the most research-intensive institutions of higher education in the US."
+- "Despite time being a key scientific input, the difficulty of observing even a proxy of researchers’ time allocations has severely limited our understanding of the labor component of the scientific production function."
+- Its categories of time: "research (including supervising others); fundraising"
+- Used for: the best survey we found of how US professors divide their time. Its categories are whole activities, such as research, fundraising and teaching. It does not divide the time on one result into posing the question, solving it and checking the answer.
+
+### [vonHippel15]
+Ted von Hippel and Courtney von Hippel. "To Apply or Not to Apply: A Survey Analysis of Grant Writing Costs and Benefits." PLOS ONE, 4 March 2015. https://doi.org/10.1371/journal.pone.0118494 (copy read: https://arxiv.org/abs/1503.04201)
+Checked 2026-12-08. Read: abstract, methods and the first results section.
+- "We find that the average proposal takes 116 PI hours and 55 CI hours to write"
+- "116 PI and 55 CI hours likely represents a minimum commitment of one month of" full-time effort.
+- Used for: the time one grant proposal takes its lead author, from a survey of astronomers and psychologists. It is about grant proposals, not proposals for telescope time.
+
+## The worked example: early galaxies that stopped forming stars
+
+### [Carnall23]
+A. C. Carnall and twelve others. "A massive quiescent galaxy at redshift 4.658." Nature, 2023. https://doi.org/10.1038/s41586-023-06158-6 (copy read: https://arxiv.org/abs/2301.11413v2)
+Checked 2026-12-08. Read: abstract, the methods section on data, and the data availability statement. The arXiv page was read for the dates.
+- "Here we report the spectroscopic confirmation of a massive quiescent galaxy, GS-9209, at redshift, z = 4.658, just 1.25 billion years after the Big Bang, using JWST NIRSpec."
+- "The spectroscopic data shown in Figure 1 were taken on 16th November 2022."
+- First posted: "[v1] Thu, 26 Jan 2023"
+- "This programme has a 12-month proprietary period, and data will automatically become publicly available via MAST on 16th November 2023."
+- Used for: one of the discoveries behind the open problem, and the 71 days between its observation and its first posting.
+
+### [Glazebrook24]
+Karl Glazebrook and seventeen others. "A massive galaxy that formed its stars at z ∼ 11." Nature, 2024. https://doi.org/10.1038/s41586-024-07191-9 (copy read: https://arxiv.org/abs/2308.05606v3)
+Checked 2026-12-08. Read: the opening paragraphs, the methods section on observations and fitting, and the author contributions. The arXiv page was read for the dates.
+- "We observed the galaxy ZF-UDS-7329 with JWST on August 1st 2022"
+- First posted: "[v1] Thu, 10 Aug 2023"
+- Two fitting codes, to bound the error of method: "the potential systematic errors we also fit the spectrum using the code Prospector"
+- "All software packages used in this analysis are publicly available."
+- Used for: a second discovery, which took 374 days from observation to first posting, and for how its authors check an inferred history of star formation.
+
+### [deGraaff25]
+Anna de Graaff and twenty-four others. "Efficient formation of a massive quiescent galaxy at redshift 4.9." arXiv:2404.05683v3, 1 October 2024. https://arxiv.org/abs/2404.05683
+Checked 2026-12-08. Read: abstract, the methods section on observations, and the data availability statement. The arXiv page was read for the dates.
+- "According to current galaxy formation models, systems with such rapid stellar mass growth and early quenching are too rare to plausibly occur in the small area probed spectroscopically with JWST."
+- "RUBIES-EGS-QG-1 (R.A. 214.9155459, Dec. 52.9490183) was observed in March 2024"
+- First posted: "[v1] Mon, 8 Apr 2024"
+- Its data: "publicly available in the DAWN JWST Archive"
+- Used for: a third discovery, posted at most 38 days after its observation, with its data in a public archive.
+
+### [Weibel25]
+Andrea Weibel and twenty-eight others. "RUBIES Reveals a Massive Quiescent Galaxy at z=7.3." arXiv:2409.03829v2, 25 February 2025 (accepted by The Astrophysical Journal). https://arxiv.org/abs/2409.03829
+Checked 2026-12-08. Read: abstract and the section on observations. The arXiv page was read for the dates.
+- "NIRSpec spectra for RUBIES-UDS-QG-z7 were obtained on July 25, 2024"
+- First posted: "[v1] Thu, 5 Sep 2024"
+- Used for: a fourth discovery, posted 42 days after its observation.
+
+### [Weller25]
+Emma Jane Weller, Fabio Pacucci, Yueying Ni, Lars Hernquist and Minjung Park. "Discrepancies Between JWST Observations and Simulations of Quenched Massive Galaxies at $z > 3$: A Comparative Study With IllustrisTNG and ASTRID." The Astrophysical Journal 979(2), 2025. https://doi.org/10.3847/1538-4357/ada360 (copy read: https://arxiv.org/abs/2406.02664)
+Checked 2026-12-08. Read: abstract and introduction.
+- "both simulations significantly underestimate the comoving number density of quenched massive galaxies at z ≳ 3 compared to JWST observations by up to ∼ 2 dex"
+- "our findings suggest the need for improved physical models of AGN feedback in galaxy formation simulations"
+- Used for: why the question is open. Two leading simulations produce up to about a hundred times too few of these galaxies.
+
+### [Nanayakkara25]
+Themiya Nanayakkara and others. "The formation histories of massive and quiescent galaxies in the 3 < z < 4.5 Universe." arXiv:2410.02076. https://arxiv.org/abs/2410.02076
+Checked 2026-12-08. Read: abstract.
+- "The assumed SFH prior influences the star formation rate at early times, where spectral diagnostic power is limited."
+- "extending spectral fitting beyond the rest-frame optical regime reduces the inferred average star formation rates in the earliest time bins of the SFH reconstruction"
+- Used for: what checking means in this problem. The inferred history of a galaxy's star formation depends on choices the analyst makes, and the data cannot settle them alone. SFH is the paper's abbreviation for star-formation history.
+
+### [JWSTCycle4TAC]
+Space Telescope Science Institute. "JWST Cycle 4 TAC Results." STScI Newsletter, volume 42, issue 1, 2025. https://www.stsci.edu/contents/newsletters/2025-volume-42-issue-01/jwst-cycle-4-tac-results
+Checked 2026-12-08. Read in full.
+- "The total time request of the submitted 2,377 proposals was 75,138 hours (for 8,500 hours available in Cycle 4), corresponding to an over-subscription of around 9:1."
+- "The Science Program is comprised of 274 proposals, with an acceptance rate of 1 in 8.6 for proposals and 1 in 8.7 for hours."
+- "They were submitted by a worldwide community of 6,730 unique investigators from 61 countries"
+- One step of the panels' work: "Reviewed team expertise for top ranked proposals."
+- Used for: the telescope's fixed budget of observing time and how it is given out.
+
+### [JWSTSubmission]
+Space Telescope Science Institute. "JWST Proposal Submission Policies - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-proposal-submission-policies-cycle-4
+Checked 2026-12-08. Read: the body of the page. The saved text also holds the site's menus.
+- "Investigators of any nationality or affiliation may submit and be included on JWST proposals. Institutional endorsement is not required for proposal submission. All proposals are reviewed without regard to the nationalities or affiliations of the investigators."
+- Used for: who may ask for time on the telescope.
+
+### [JWSTSelection]
+Space Telescope Science Institute. "JWST Proposal Selection Procedures - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-proposal-selection-procedures-cycle-4
+Checked 2026-12-08. Read: the body of the page. The saved text also holds the site's menus.
+- "The review panels will follow dual anonymous protocols, with the exception of a team expertise review for the highest-ranked proposals after ranking has been completed."
+- "Reviewers will be instructed to evaluate these criteria based on what is written in the proposal."
+- Used for: how proposals for telescope time are judged. The reviewers do not see who wrote a proposal until the ranking is done.
+
+### [JWSTDataRights]
+Space Telescope Science Institute. "JWST Data Rights and Duplications - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-data-rights-and-duplications-cycle-4
+Checked 2026-12-08. Read: the section on the exclusive access period.
+- "For Very Small, Small and Medium GO proposals and for Survey proposals, by default this period is 12 months following the date on which the data are archived."
+- "At the end of the exclusive access period, the data become available without restriction through the MAST Archive."
+- "Data taken under the Treasury, Calibration, and Large Program categories will by default have no exclusive access period."
+- Used for: when the telescope's data become public.
+
+### [DJA]
+Cosmic Dawn Center. "NIRSpec spectra", the DAWN JWST Archive. https://dawn-cph.github.io/dja/spectroscopy/nirspec
+Checked 2026-12-08. Read: the page's introduction.
+- "Here you can find various ways to access uniformly-reduced public NIRSpec datasets"
+- "Searchable table of all public spectra reduced so far"
+- "The msaexp software used to process the"
+- Used for: that the spectra of this telescope's public programs are published already reduced, with the software that reduced them.
+
+### [MASTImpact25]
+Richard A. Shaw, Jenny L. Novacescu and thirty-two others. "The Impact of the MAST Data Archive." arXiv:2512.18101, 19 December 2025. https://arxiv.org/abs/2512.18101
+Checked 2026-12-08. Read: abstract and the passage on the share of archival papers.
+- "For HST in general, a first publication appears within 1.5 yr for 50% of observing programs, and within 3.8 yr for 80% of programs."
+- On this telescope: "the fraction of non-GO papers (about one-third) is quite large considering that science operations began only in 2022 July"
+- Used for: how long a first paper usually takes after an observation on the older space telescope, and that about a third of the papers using this telescope's data already come from people other than the team that won the observing time.
+
+### [ReplicationBench25]
+Christine Ye and twelve others. "ReplicationBench: Can AI Agents Replicate Astrophysics Research Papers?" arXiv:2510.24591v2, 23 November 2025. https://arxiv.org/abs/2510.24591
+Checked 2026-12-08. Read: abstract and introduction.
+- "ReplicationBench is extremely challenging for current frontier language models: even the best-performing language models score under 20%."
+- "Astrophysics, where research relies heavily on archival data and computational study while requiring little real-world experimentation, is a particularly useful testbed for AI agents in scientific research."
+- Used for: a measured test of AI agents on redoing published astrophysics papers. By it, the author's premise did not hold for this field in late 2025.
+
+### [Mephisto24]
+Zechang Sun, Yuan-Sen Ting, Yaobo Liang, Nan Duan, Song Huang and Zheng Cai. "Interpreting Multi-band Galaxy Observations with Large Language Model-Based Agents." arXiv:2409.14807v2, 4 August 2025. https://arxiv.org/abs/2409.14807
+Checked 2026-12-08. Read: abstract.
+- "mephisto attains near-human proficiency in reasoning about galaxies’ physical scenarios"
+- "This represents the first demonstration of agentic research in astronomy"
+- Used for: a published AI system that does one of the example's steps, fitting models of a galaxy's light to observations.
