@@ -4,7 +4,8 @@ Usage, from the repo root:
   python3 analysis/openalex.py check              what each query of the plan would cost (free)
   python3 analysis/openalex.py run <name> ...     run the named queries and save the responses
   python3 analysis/openalex.py run smallest       run the riskiest step's three queries
-  python3 analysis/openalex.py run all            run every query not yet saved
+  python3 analysis/openalex.py run all            run every query of the plan not yet saved
+  python3 analysis/openalex.py run followups      run the look-ups added by the second amendment
 
 A response is saved under analysis/data/raw/<name>.json together with the query, the time and the
 credits it cost. A query whose file exists is not sent again, so the saved files are the record
@@ -18,7 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from queries import QUERIES, SMALLEST
+from queries import FOLLOWUPS, QUERIES, SMALLEST
 
 API = "https://api.openalex.org/"
 RAW = pathlib.Path(__file__).parent / "data" / "raw"
@@ -79,5 +80,7 @@ if __name__ == "__main__":
             names = SMALLEST
         elif names == ["all"]:
             names = list(QUERIES)
+        elif names == ["followups"]:
+            names = list(FOLLOWUPS)
         for name in names:
-            run(name, QUERIES[name])
+            run(name, {**QUERIES, **FOLLOWUPS}[name])

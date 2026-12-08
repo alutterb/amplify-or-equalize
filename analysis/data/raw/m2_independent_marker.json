@@ -1,0 +1,220 @@
+{
+ "name": "m2_independent_marker",
+ "oql": "get the count of articles where raw affiliation has \"independent researcher\" and abstract has (\"delve\" OR \"delves\" OR \"delved\" OR \"delving\" OR \"underscores\" OR \"showcasing\" OR \"intricate\" OR \"meticulously\" OR \"pivotal\" OR \"realm\") by year from 2015–2025",
+ "fetched": "2026-12-08T05:30:14Z",
+ "credits_used_today": "10",
+ "credits_remaining_today": "947",
+ "response": {
+  "meta": {
+   "count": 3258,
+   "db_response_time_ms": 87,
+   "page": 1,
+   "per_page": 200,
+   "groups_count": 11,
+   "rows_count": 11,
+   "more_groups": false,
+   "next_cursor": null,
+   "measures": [
+    {
+     "key": "count",
+     "measure": "count",
+     "column_id": null,
+     "oql": "count"
+    }
+   ],
+   "splits": [
+    {
+     "oql": "year",
+     "column_id": "publication_year",
+     "kind": "column",
+     "has_ids": false,
+     "key_order": "year"
+    }
+   ],
+   "es_calls": 1,
+   "elapsed_ms": 95,
+   "steps": [
+    {
+     "step": "calculating the groups",
+     "at_ms": 1
+    },
+    {
+     "step": "naming the groups",
+     "at_ms": 95
+    }
+   ],
+   "cost": {
+    "credits": 10,
+    "usd": 0.001,
+    "steps": [
+     {
+      "what": "the starting set (a search)",
+      "credits": 10
+     }
+    ]
+   },
+   "x_query": {
+    "oql": "get the count of articles with (\"delve\" OR \"delves\" OR \"delved\" OR \"delving\" OR \"underscores\" OR \"showcasing\" OR \"intricate\" OR \"meticulously\" OR \"pivotal\" OR \"realm\") in the abstract where raw affiliation has \"independent researcher\" by year from 2015–2025",
+    "x_new_oql": "get the count of articles with (\"delve\" OR \"delves\" OR \"delved\" OR \"delving\" OR \"underscores\" OR \"showcasing\" OR \"intricate\" OR \"meticulously\" OR \"pivotal\" OR \"realm\") in the abstract where raw affiliation has \"independent researcher\" by year from 2015–2025",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "type",
+       "value": "article"
+      },
+      {
+       "column_id": "raw_affiliation_strings.search.exact",
+       "value": "\"independent researcher\"",
+       "operator": "has"
+      },
+      {
+       "join": "or",
+       "filters": [
+        {
+         "column_id": "abstract.search.exact",
+         "value": "delve",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "delves",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "delved",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "delving",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "underscores",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "showcasing",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "intricate",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "meticulously",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "pivotal",
+         "operator": "has"
+        },
+        {
+         "column_id": "abstract.search.exact",
+         "value": "realm",
+         "operator": "has"
+        }
+       ]
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2015,
+       "operator": ">="
+      },
+      {
+       "column_id": "publication_year",
+       "value": 2025,
+       "operator": "<="
+      }
+     ],
+     "group_by": [
+      {
+       "column_id": "publication_year"
+      }
+     ],
+     "calculate": [
+      {
+       "measure": "count"
+      }
+     ]
+    },
+    "url": null,
+    "order": "oldest first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "summary": {
+   "all": {
+    "key": "all",
+    "key_display_name": "all works",
+    "count": 3258
+   }
+  },
+  "group_by": [
+   {
+    "key": "2015",
+    "key_display_name": "2015",
+    "count": 9
+   },
+   {
+    "key": "2016",
+    "key_display_name": "2016",
+    "count": 19
+   },
+   {
+    "key": "2017",
+    "key_display_name": "2017",
+    "count": 13
+   },
+   {
+    "key": "2018",
+    "key_display_name": "2018",
+    "count": 22
+   },
+   {
+    "key": "2019",
+    "key_display_name": "2019",
+    "count": 36
+   },
+   {
+    "key": "2020",
+    "key_display_name": "2020",
+    "count": 74
+   },
+   {
+    "key": "2021",
+    "key_display_name": "2021",
+    "count": 127
+   },
+   {
+    "key": "2022",
+    "key_display_name": "2022",
+    "count": 179
+   },
+   {
+    "key": "2023",
+    "key_display_name": "2023",
+    "count": 514
+   },
+   {
+    "key": "2024",
+    "key_display_name": "2024",
+    "count": 1486
+   },
+   {
+    "key": "2025",
+    "key_display_name": "2025",
+    "count": 779
+   }
+  ],
+  "results": []
+ }
+}

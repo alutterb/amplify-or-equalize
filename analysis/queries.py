@@ -46,3 +46,21 @@ QUERIES = {
 
 # The riskiest step: run these first.
 SMALLEST = ["m0_institution_types", "m1_independent", "m1_university"]
+
+# Added on 8 December 2026 after the queries above had been run (second amendment of the plan).
+TOP = "get the count and percent top 10% cited of articles"
+FOLLOWUPS = {
+    "m4_university_top": f"{TOP} where {UNIVERSITY} {YEARS}",
+    "f1_independent_source_2023": f"{TOP} from 2023 where {INDEPENDENT} by source",
+    "f1_independent_source_2024": f"{TOP} from 2024 where {INDEPENDENT} by source",
+    "f1_independent_source_2025": f"{TOP} from 2025 where {INDEPENDENT} by source",
+    "f1_independent_solo_source_2024": (
+        f"get the count of articles from 2024 where {INDEPENDENT} and authors count is 1 by source"
+    ),
+    "f1_independent_solo_source_2025": (
+        f"get the count of articles from 2025 where {INDEPENDENT} and authors count is 1 by source"
+    ),
+    "f1_independent_marker_source_2024": (
+        f"get the count of articles from 2024 where {INDEPENDENT} and abstract has {MARKERS} by source"
+    ),
+}

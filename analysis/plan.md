@@ -82,3 +82,16 @@ Then M2, M3 and M4 (about 100 credits), then M5 and M6 (about 250 credits).
 - The same for M3: beside the quotient of test 1, each field also gets the observed mean of r over 2024–2025 divided by what constant growth from 2015–2022 gives for those years. The rank correlation of D3 is reported for both.
 
 `analysis/door.py` computes the three tests. Its output on the first run is `analysis/data/m1_smallest.txt`.
+
+**8 December 2026, after M1's variants, M2, M3 and M4 were run, before M5 and M6.** Three things in the counts were not expected.
+
+- Sole-author Independent articles about doubled from 2024 to 2025, after years of steadier growth.
+- The marker share among Independent articles jumped to about 15% in 2024 and fell back to about 6% in 2025.
+- In every year the percentage of Independent articles in the top tenth by citations is about twice that of All, and it jumped in 2024.
+
+The third means All is the wrong yardstick for M4. All holds a large number of records that are never cited, so a group of indexed papers with printed affiliations beats it for that reason alone. We keep the registered quotient and add, marked as added after seeing results:
+
+- M4b: the same percentage for University, and the quotient Independent over University.
+- F1: Independent articles of 2023, 2024 and 2025 counted by source (the journal or repository), with the percentage in the top tenth, to see whether a few sources account for the jumps. The same count for sole-author articles of 2024 and 2025, and for 2024 articles with a marker word.
+
+F1 is a look-up to explain surprises. It is not a test, and whatever it shows is reported as found afterwards.
