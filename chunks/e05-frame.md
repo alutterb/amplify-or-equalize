@@ -6,7 +6,7 @@
 
 1. An expert's lead is an exchange rate, not a wage: what an AI that narrows it does to a researcher's living
 2. Does a narrower lead make research a worse living? It depends on who shares the budget
-3. A narrower lead cuts an expert's pay only through the newcomers it lets in
+3. Where newcomers were shut out, a narrower lead cuts an expert's pay only through entrants
 
 ## Note
 
@@ -18,17 +18,17 @@ The title is the first of three candidates.
 
 ## Abstract
 
-In a Lean-checked model with one price per result, an expert's lead over a newcomer is an exchange rate, not a wage: pay is what buyers spend divided by the field's size counted in experts, so where newcomers were shut out, an invented fall from 16.1 to 4.5 cuts pay only through entrants. On US medians a doctorate pays 1.46 times a bachelor's degree and, on assumed career terms, breaks even at 1.08 to 1.29; under a fixed budget that margin absorbs 0.60 to 1.57 newcomers per expert at a lead of 4.5, against 2.15 to 5.64 at 16.1. With assumptions dropped, a discount on newcomers' results softens the cut, a closed budget removes it, a priced AI cuts pay by itself. Counted entrants publish under 1% as many articles as universities, the astronomy example's newcomer times are assumed, salaries are not prices, and no person has tested the claims.
+In a Lean-checked model with one price per result, an expert's lead over a newcomer is an exchange rate, not a wage: pay is buyers' spending divided by the field's size in experts, so under a fixed budget with newcomers shut out, an invented fall from 16.1 to 4.5 cuts pay only through entrants and divides by 3.6 how many a career absorbs. Six of eight advance model predictions held as stated, as did the data thresholds: on US medians a doctorate pays 1.46 times a bachelor's degree against a break-even of 1.08 to 1.29 on assumed career terms, and counted entrants publish under 1% as many articles as universities. With assumptions dropped, a discount on newcomers' results softens the cut, a closed budget removes it, a priced AI cuts pay by itself. Salaries are not prices, the astronomy example's newcomer times are assumed, and nobody has tested the claims.
 
 ## Claims ledger
 
-The claims keep the plan's numbers (`chunks/e00-plan.md`); claim 4 is reworded to what the three scenarios gave. L1 is the lead with the AI and n the newcomers per expert. The *break-even premium* is the pay ratio at which training just repays, and the *margin* is the actual premium over it, minus one.
+The claims keep the plan's numbers (`chunks/e00-plan.md`); claim 4 is reworded to what the three scenarios gave. L1 is the lead with the AI and n the newcomers per expert. The *crowding* is the field's size counted in experts, after over before. The *break-even premium* is the pay ratio at which training just repays, and the *margin* is the actual premium over it, minus one.
 
 | # | Claim | Evidence | What would show it false | Status |
 | --- | --- | --- | --- | --- |
-| 1 | At one price, with demand of one positive elasticity ε, an expert's pay changes by the factor (room ÷ crowding)^(1/ε). The room is the expert's own speed-up to the power ε − 1. With newcomers who could not contribute before and the same number of experts, the crowding is 1 + n/L1. The lead's direction does not fix that of pay. | Figure 1. `pay_factor`, `expert_pay_change_door`, `expert_pay_rises_iff_door`, `lead_narrows_pay_rises`, `lead_widens_pay_falls`. Each assumption is dropped in part 6. | Data cannot refute a proof, only its use: a field with one price per result and a measured speed-up, ε, n and L1, whose experts' pay moved the other way. | Supported. Proved in Lean, not tested on any field. |
-| 2 | Against research without the training, at one price and with an instant AI, a career repays its training exactly when the lead on the steps left is at least the break-even premium. For a US doctorate that premium is 1.08 to 1.29, far below the invented pair's 4.5. | `training_repays_with_ai_iff`, [SED24], and the break-even premiums in the notebook. | A break-even premium above 4.5 from the measured training time, in any of the four combinations. None is. | Supported in the model. The career's length, the discount rate and the trainee's pay are assumed. |
-| 3 | With an outside job's pay unchanged, a fixed budget, the same number of experts, an instant AI and newcomers unable to contribute before it, a career repays exactly while newcomers per expert are at most the lead on the steps left times the margin, 0.13 to 0.35 on US medians. Counted entrants publish under 1% as many articles as universities. | The table of margins. `career_repays_fixed_budget_door_zero_iff`, [BLSEducationPays26], [NSCG23], and the counts of 8 December 2026. | As registered, a missed threshold of D1 or D3; neither was. Or spending on research shown to rise when results get cheaper, which would make the fixed budget too dark a case. | Partial. The theorem is proved. The premium compares medians, and the count is of one label people choose for themselves. |
+| 1 | At one price, with demand of one positive elasticity ε, an expert's pay changes by the factor (room ÷ crowding)^(1/ε). The room is the expert's own speed-up to the power ε − 1. With newcomers who could not contribute before and the same number of experts, the crowding is 1 + n/L1. The lead's direction does not fix that of pay. | Figure 1. `pay_factor`, `expert_pay_change_door`, `expert_pay_rises_iff_door`, `lead_narrows_pay_rises`, `lead_widens_pay_falls`. Six assumptions are dropped in part 6. | Data cannot refute a proof, only its use: a field with one price per result and a measured speed-up, ε, n and L1, whose experts' pay moved the other way. | Supported. Proved in Lean, not tested on any field. |
+| 2 | Against research without the training, at one positive price and with an instant AI, a career repays its training exactly when the lead on the steps left is at least the break-even premium. For a US doctorate that premium is 1.08 to 1.29, far below the invented pair's 4.5. | `training_repays_with_ai_iff`, [SED24], and the break-even premiums in the notebook. | A break-even premium above 4.5 from the measured training time, in any of the four combinations. None is. | Supported in the model. The career's length, the discount rate and the trainee's pay are assumed. |
+| 3 | At one price, with an outside job's pay unchanged, a fixed budget, the same experts, an instant AI and newcomers shut out before it, a career repays exactly while newcomers per expert are at most the lead on the steps left times the margin, 0.13 to 0.35 on US medians. Counted entrants publish under 1% as many articles as universities. | The table of margins. `career_repays_fixed_budget_door_zero_iff`, [BLSEducationPays26], [SED24], [NSCG23], and the counts of 8 December 2026. | As registered, a missed threshold of D1 or D3; neither was. Or spending on research shown to rise when results get cheaper, which would make the fixed budget too dark a case. | Partial. The theorem is proved. The premium compares medians, and the count is of one label people choose for themselves. |
 | 4 | For the author's open problem the researcher's times rest on published dates and three assumptions, and every newcomer time is assumed. With an instant AI that leaves posing and checking, the lead narrows to 5, stays at 10 or widens to 20 in three scenarios that no measurement tells apart. | The table of the worked example. `galaxy_scenarios`, `lead_narrows_iff`, [Carnall23], [Glazebrook24], [deGraaff25], [Weibel25], [vonHippel15]. | A measured time of a newcomer on any step would replace a scenario. An AI shown to check such a result with no person would move checking into the steps taken. | Unsupported as an estimate. It is an illustration with one side grounded. |
 
 ## Predictions registered in advance
@@ -40,8 +40,8 @@ The claims keep the plan's numbers (`chunks/e00-plan.md`); claim 4 is reworded t
 | E1 to E8: eight statements of the pay model can be proved | as stated | Six held as stated. E4 and E6 needed one more hypothesis, that the AI makes the expert faster. |
 | B1 to B5, B7, B10 and G1 to G6: what the tables and papers would say, recalled before they were opened | as stated | Held. B3 was checked for one of its two papers. |
 | B6: the fall in employment of workers aged 22 to 25 in AI-exposed occupations | about 13% | Missed. The version we read says 19% [Canaries26]. |
-| B8, B11: how much less pay scientists accept; the number of US doctorate holders and their median salary | about a quarter; 1.15 to 1.35 million, $115,000 to $140,000 | B8's direction held, and B11's salary, $137,000 [SDR23]. B8's size and B11's count were not checked. |
-| B9: a paper of 2025 or 2026 on what AI does to scientists' pay or employment, and none with the lead as an exchange rate | one, and none | The first missed as worded: [AgrawalMcHaleOettl26] is about how much is produced. The second held over thirty-five searches. |
+| B8, B11: how much less pay scientists accept; the number of US doctorate holders and their median salary | about a quarter; 1.15 to 1.35 million, $115,000 to $140,000 | B8's direction held [Stern04], and B11's salary, $137,000 [SDR23]. B8's size and B11's count were not checked. |
+| B9: a paper of 2025 or 2026 on what AI does to scientists' pay or employment, and none with the lead as an exchange rate | one, and none | The first missed as worded: [AgrawalMcHaleOettl26] is, by its abstract, about how much is produced. The second held over thirty-five searches. |
 | D1: the margin over a bachelor's degree | 0.05 to 0.45 | Held, 0.13 to 0.35. |
 | D2: a negative margin in at least one field | one | Held for kinds of occupation, which is what the table has: social scientists. |
 | D3: independent articles of 2026 per 1,000 university articles | 5 to 9 | Held, 6.4. The writer already knew a part of that count. |
@@ -52,7 +52,7 @@ The claims keep the plan's numbers (`chunks/e00-plan.md`); claim 4 is reworded t
 Times are UTC on 8 December 2026.
 
 - **17:35 (58c6ff9).** Predictions committed. The first idea was already the exchange rate.
-- **Proving, by 18:26 (82a1752).** E4 and E6 were false as stated: an expert the AI does not speed up gains nothing from elastic demand. The hypothesis went into Lean.
+- **Proving, by 18:26 (82a1752).** E4 was false as stated: an expert the AI does not speed up gains nothing from elastic demand. The hypothesis went into Lean, and E6's at 18:35 (4d88510), after the plan's first review asked for it.
 - **Searching, by 18:26 (446573a).** [Goolsbee98] has pay as a budget over a slow-moving number of researchers, and [AgrawalMcHaleOettl26] has two kinds of scientist. Neither has the lead as an exchange rate, which is what we claim as new.
 - **As the round started.** The author added the open problem in astronomy. It became a section.
 - **18:32 to 18:38 (2656bd9 to c4a0ab8).** The analysis plan, then the code, then the riskiest step. D1 and D3 held, and the fallback was not needed.
@@ -79,7 +79,7 @@ Counterexamples go to the repository's issue page, https://github.com/alutterb/a
 
 **The researcher model**, Claude Fable 5.2 at maximum effort, did the rest: the predictions, the theorems and their proofs, the searches, the choice of tables and queries, the three scenarios of the worked example, the analysis, the figure and this text, its title included. It followed three procedures from the library of [Kassis26], for scientific writing, citations and figures.
 
-**The reviewer model**, Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by OpenCode, read each section and then the assembled write-up, each in a fresh session with read-only tools, and gave a score. It could run the Lean build. It could not run the notebook or reach the web. Its reviews are in `reviews/`, one file a round, never edited. After the write-up passed, a third model, Claude Opus 5.5 at high effort, read it once without the plan, the sections or the earlier reviews. That read is advisory and is `reviews/economics-heldout.md`.
+**The reviewer model**, Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by OpenCode, read each section and then the assembled write-up, each in a fresh session with read-only tools, and gave a score. It could run the Lean build. It could not run the notebook or reach the web. Its reviews are in `reviews/`, one file a round, never edited. After the write-up passes, a third model, Claude Opus 5.5 at high effort, reads it once without the plan, the sections or the earlier reviews. It cannot run the Lean build. That read is advisory, and its place is `reviews/economics-heldout.md`.
 
 **What verified each claim.** Lean checks every proof when the build runs, and `lean/Audit.lean` fails the build on an unfinished proof or an added axiom. The reviewer was given the exact statement of each cited theorem, to set beside the sentence that names it. The notebook recomputes every number from the table of published inputs and the database's saved answers, and the reviewer was given its outputs. A script looks up every quoted passage in the saved text of its source.
 
@@ -110,7 +110,7 @@ It takes a few seconds on a laptop processor (Intel Core i7-1280P) and needs no 
 
 ### The model predictions and their theorems
 
-E1 is `pay_ratio_at_one_price`, and `pay_ratio_eq_lead` under a fixed budget. E2 is `fixed_budget_door`. E3 is `fixed_budget_both_in`, `fixed_budget_pay_falls_iff_lead_narrows`, `fixed_budget_both_in_bound` and, for the newcomer, `newcomer_fixed_budget_both_in`. E4 is `expert_pay_change_door` with `pay_factor_two_parts`, and its last part holds as `expert_pay_rises_alone_iff`, for an expert the AI makes faster. E5 is `lead_narrows_pay_rises` and `lead_widens_pay_falls`. E6 is `room_at_unchanged_pay`, with `room_gt_one_iff` under the same added hypothesis. E7 is `training_repays_iff`, `breakEven_undiscounted` and `training_repays_in_research_iff`. E8 is `career_repays_fixed_budget_door_iff`.
+E1 is `pay_ratio_at_one_price`, and `pay_ratio_eq_lead` under a fixed budget. E2 is `fixed_budget_door`. E3 is `fixed_budget_both_in`, `fixed_budget_pay_falls_iff_lead_narrows`, `fixed_budget_both_in_bound` and, for the newcomer, `newcomer_fixed_budget_both_in`. E4 is `expert_pay_change_door` with `pay_factor_two_parts`. Its sentence about no newcomers holds as `expert_pay_rises_alone_iff`, for an expert the AI makes faster, and its sentence about ε = 1 is `payAt_one`. E5 is `lead_narrows_pay_rises` and `lead_widens_pay_falls`. E6 is `room_at_unchanged_pay`, with `room_gt_one_iff` under the same added hypothesis. E7 is `training_repays_iff`, `breakEven_undiscounted` and `training_repays_in_research_iff`. E8 is `career_repays_fixed_budget_door_iff`.
 
 ### Predictions about the loop itself
 
@@ -142,7 +142,7 @@ From `records/predictions-economics.md`, like the others. The write-up fills in 
 
 ### Margins by kind of occupation
 
-Median salaries of full-time employed college graduates in 2023, by the kind of occupation they hold [NSCG23]. Each range is the lowest and the highest of the four margins. The second row is science and engineering occupations taken together.
+Median salaries of full-time employed college graduates in 2023, by the kind of occupation they hold [NSCG23]. Each range is the lowest and the highest of the four margins, all with the 5.7 years of training of all fields [SED24] and a career of 40 years. The margins over a master's degree are lower bounds. The second row is science and engineering occupations taken together.
 
 | Kind of occupation | Doctorate over bachelor's | Margins | Doctorate over master's | Margins |
 | --- | --- | --- | --- | --- |
