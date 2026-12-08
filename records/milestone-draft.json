@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "title": "The write-up passed review",
-  "summary": "The full write-up passed review by a second AI model, and no person has checked it. Its computer-checked model, in which step times add up and the AI takes no time, shows the same AI narrowing one expert's lead and widening another's, depending on whether the pair differs more on the steps the AI takes or leaves, and publication counts ending in 2025 cannot test it.",
-  "chunk": "paper.md",
-  "review": "reviews/paper-round1.md",
+  "title": "Economics round: plan accepted",
+  "summary": "The second round asks what a narrower lead of experts over newcomers (how many times more an expert produces) does to a researcher's living. Its plan reads the lead as an exchange rate, the number of newcomers who add up to one expert; computer-checked proofs show that at one price per result, an expert's pay turns on how many newcomers enter and whether spending grows when results get cheaper.",
+  "chunk": "chunks/e00-plan.md",
+  "review": "reviews/e00-plan-round1.md",
   "rounds": 1
 }
