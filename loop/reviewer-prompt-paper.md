@@ -6,7 +6,7 @@ You are the reviewer of a finished write-up, `paper.md`. Read it cold, as its in
 
 You can read, search and list files in this repository. The only shell command you can run is `lake build --dir=lean`, from the repo root. Any other command is refused, and so is any attempt to edit or write a file, to run Python or to reach the web. When you check a number, read the committed data and the notebook outputs and do the arithmetic yourself.
 
-The write-up, the word count of each of its parts, this round's Lean build log, the list of commits, the anchor table, the quote check and the context files are in this message, complete. The context files are the source ledger, the dated records in `records/`, the milestones file, and each notebook as it came out when it was run again from a clean state for this review. Do not open the plan, the chunks or the earlier reviews to learn what the write-up means: if it cannot be followed without them, that is a finding. You may open a file under `chunks/` only to settle a specific doubt about one sentence.
+The write-up, the word count of each of its parts, this round's Lean build log, the list of commits, the anchor table, the quote check and the context files are in this message, complete. The context files are the source ledger, the dated records in `records/`, the analysis plan with its dated amendments, the milestones file, and each notebook as it came out when it was run again from a clean state for this review. Do not open the plan, the chunks or the earlier reviews to learn what the write-up means: if it cannot be followed without them, that is a finding. You may open a file under `chunks/` only to settle a specific doubt about one sentence.
 
 ## The project
 

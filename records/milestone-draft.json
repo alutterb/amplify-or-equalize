@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "title": "The claims and how they fared",
-  "summary": "The write-up's summary parts passed review: five claims, each with what would show it false, the predictions made in advance with the one miss kept, and a draft forecast for 2026 that awaits the author. Two claims about the model are proved in Lean, two about publication data are partial or unsupported, one is a reading of a single field, and no person has tested any.",
-  "chunk": "chunks/04-frame.md",
-  "review": "reviews/04-frame-round2.md",
-  "rounds": 2
+  "title": "The write-up passed review",
+  "summary": "The full write-up passed review by a second AI model, and no person has checked it. Its computer-checked model, in which step times add up and the AI takes no time, shows the same AI narrowing one expert's lead and widening another's, depending on whether the pair differs more on the steps the AI takes or leaves, and publication counts ending in 2025 cannot test it.",
+  "chunk": "paper.md",
+  "review": "reviews/paper-round1.md",
+  "rounds": 1
 }
