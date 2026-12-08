@@ -2,7 +2,7 @@
 
 *Written by an AI model and reviewed by a second AI model, on a question set by the author. No person has checked it. The part on accountability says who did what. It builds on the first write-up, `paper.md`.*
 
-`[AUTHOR NEEDED]` The author's choice of title. This one is the first of three candidates listed in the appendix.
+`[AUTHOR NEEDED]` The author's choice of title. This is the first of three candidates in the appendix.
 
 ## Abstract
 
@@ -69,7 +69,7 @@ The key insight was that a research career is bought with years of training at l
 
 Training repays exactly when the trained pay is at least b times the untrained pay, for a number b that we call the *break-even premium* (`training_repays_iff`; the appendix has its formula). With no discounting and no pay in training, b is the length of the career over its working years (`breakEven_undiscounted`). The median US doctorate takes 5.7 years from the start of the doctoral program [SED24]. We assume a career of 40 years including them, a discount rate of 0 or 3% a year, and a trainee paid nothing or half the untrained pay. The four combinations give b between 1.08 and 1.29.
 
-One alternative is the newcomer's route: do the research untrained. Both then sell results at one price, so trained pay over untrained pay is the lead. With an AI that takes no time, training repays exactly when the lead on the steps left is at least b, at any positive price and with any number of entrants (`training_repays_with_ai_iff`). A lead of 4.5 is far above 1.29, as 16.1 was, so on this test the fall changes nothing. Training would stop repaying only if the AI left nothing but steps on which a trained person is under about 1.3 times as fast.
+One alternative is the newcomer's route: do the research untrained. Both then sell results at one price, so trained pay over untrained pay is the lead. With an AI that takes no time, training repays exactly when the lead on the steps left is at least b, at any positive price, and so with any number of entrants (`training_repays_with_ai_iff`). A lead of 4.5 is far above 1.29, as 16.1 was, so on this test the fall changes nothing. Training would stop repaying only if the AI left nothing but steps on which a trained person is under about 1.3 times as fast.
 
 ### Against a job outside research
 
@@ -86,7 +86,7 @@ For π we take US medians. Full-time workers with a doctorate earned $2,307 a we
 
 That is what the fall from 16.1 to 4.5 does to viability. It leaves the margin where it was, and it divides by 3.6 the newcomers the margin can absorb: 0.60 to 1.57 for each expert, where 2.15 to 5.64 would have fit at the old lead.
 
-If spending responds to the price, the count moves with it (`career_repays_door_iff`): with ε = 2 the first pair's career absorbs 19 to 28 newcomers per expert, and with ε = 1/2 it fails with none. The one measurement of ε we found, for firms, is just under 1 in the long run [BloomGriffithVanReenen02].
+If spending responds to the price, the count moves with it (`career_repays_door_iff`): with ε = 2 the first pair's career absorbs 19 to 28 newcomers per expert, and with ε = 1/2 it fails with none. The one measurement we found, for firms, reads as an ε just under 1 in the long run [BloomGriffithVanReenen02].
 
 ### How many have come in
 
@@ -115,7 +115,7 @@ With nothing measured for the newcomer, their time is the researcher's multiplie
 | What is left with the AI: posing and checking | 1.25 | 6.25 | 12.5 | 25 |
 | The researcher's lead, before and with the AI | | 13.2 to 5 | 10 to 10 | 11.8 to 20 |
 
-The second row is what the AI takes under the premise: the steps whose output can be handed over, a fourth assumption. Today that holds in part. Reduced spectra from JWST's public programs are already published, by people [DJA], and one AI system interprets multi-band observations of galaxies with what its authors call "near-human proficiency" in reasoning about their physical scenarios [Mephisto24]. But on a test of redoing whole astrophysics papers "even the best-performing language models score under 20%" [ReplicationBench25]. Checking stays with the person because the inferred history of star formation depends on an assumed prior "at early times, where spectral diagnostic power is limited" [Nanayakkara25].
+The second row is what the AI takes under the premise: the steps whose output can be handed over, a fourth assumption. Today that holds in part. One AI system interprets multi-band observations of galaxies with what its authors call "near-human proficiency" in reasoning about their physical scenarios [Mephisto24]. But on a test of redoing whole astrophysics papers "even the best-performing language models score under 20%" [ReplicationBench25]. We assume checking stays with the person, because the inferred history of star formation depends on an assumed prior "at early times, where spectral diagnostic power is limited" [Nanayakkara25].
 
 Before the AI the three newcomers look alike: two to three years for a paper, and a lead of 10 to 13 for the researcher. With an AI that takes no time they come apart. The lead becomes the multiple on posing and checking (`leadAfter_zero`, `galaxy_scenarios`), and it narrows exactly when the newcomer was further behind on the tools than on the judgment (`lead_narrows_iff`).
 
@@ -131,7 +131,7 @@ The example cannot show the real lead. Every number on the newcomer's side is as
 
 | Prediction | Threshold | Outcome |
 | --- | --- | --- |
-| E1 to E8: eight statements of the pay model can be proved | as stated | Six held as stated. E4 and E6 needed one more hypothesis, that the AI makes the expert faster. |
+| E1 to E8: eight statements of the pay model can be proved | as stated | Six held as stated, E3's bound read for a narrowing lead. E4 and E6 needed one more hypothesis, that the AI makes the expert faster. |
 | B1 to B11 and G1 to G6: what the tables and papers would say, recalled before they were opened | as stated | Thirteen held. B6 missed: a fall in young workers' employment recalled as 13% is 19% in the version we read [Canaries26]. B9's first part missed as worded. B8's size and B11's count were not checked. |
 | D1: the margin over a bachelor's degree | 0.05 to 0.45 | Held, 0.13 to 0.35. |
 | D2: a negative margin in at least one field | one | Held, for kinds of occupation: social scientists. |
@@ -157,7 +157,7 @@ The theorem holds for a machine that takes any time; claims 2 and 3 use the lead
 
 ### The estimate: its soft inputs
 
-The premium is not what a doctorate adds: it compares everyone who holds each degree, and people who take doctorates would differ in pay without them. A study for the United Kingdom finds the premium over a master's degree modest over a life course [MariniHenseke23], and our comparison with master's degree holders gives margins from −0.05 to 0.14, a lower bound. Nor is the alternative the median bachelor's job. Within science and engineering occupations taken together, doctorate holders earn 1.18 times bachelor's degree holders, and the four margins run from −0.09 to 0.09 [NSCG23]: against that alternative the doctorate about breaks even in money before any newcomer arrives. The appendix has the margins by kind of occupation. And the count cannot say that the AI let the entrants in: `paper.md` found the same group growing about 26% a year from 2015, before the tools.
+The premium is not what a doctorate adds: it compares everyone who holds each degree, and people who take doctorates would differ in pay without them. A study for the United Kingdom finds the premium over a master's degree modest over a life course [MariniHenseke23], and our comparison with master's degree holders gives margins from −0.05 to 0.14, a lower bound. Nor is the alternative the median bachelor's job. Within science and engineering occupations taken together, doctorate holders earn 1.18 times bachelor's degree holders, and the four margins run from −0.09 to 0.09 [NSCG23]: against that alternative the doctorate about breaks even in money before any newcomer arrives (the appendix has each kind of occupation). And the count cannot say that the AI let the entrants in: `paper.md` found the same group growing about 26% a year from 2015, before the tools.
 
 ## Where it fails
 
@@ -192,14 +192,14 @@ In the model, what decides a researcher's living is not the AI alone. It is also
 Times are UTC on 8 December 2026.
 
 - **17:35 (58c6ff9).** Predictions committed. The first idea was already the exchange rate.
-- **By 18:26 (82a1752).** E4 was false as stated: an expert the AI does not speed up gains nothing from elastic demand. The hypothesis went into Lean, and E6's at 18:35 (4d88510), after the plan's first review asked for it.
-- **By 18:26 (446573a).** [Goolsbee98] has pay as a budget over a slow-moving number of researchers, and [AgrawalMcHaleOettl26] has two kinds of scientist. Neither has the lead as an exchange rate, which is what we claim as new.
-- **As the round started.** The author added the open problem in astronomy. It became a section.
-- **18:32 to 18:38 (2656bd9 to c4a0ab8).** The analysis plan, the code, then the riskiest step: D1 and D3 held, and the fallback was not needed.
+- **By 18:26 (82a1752).** E4 was false as stated: an expert the AI does not speed up gains nothing from elastic demand. The hypothesis went into Lean, and E6's at 18:35 (4d88510), after the plan's first review, committed at 18:38, asked for it.
+- **By 18:26 (446573a).** [Goolsbee98] has pay as a budget over a slow-moving number of researchers, and [AgrawalMcHaleOettl26] has two kinds of scientist. Neither has the lead as an exchange rate, which we claim as new.
+- **As the round started.** The author added the open problem in astronomy, which became a section.
+- **18:32 to 18:38 (2656bd9 to c4a0ab8).** The analysis plan, the code, then the riskiest step: D1 and D3 held, so no fallback was needed.
 - **18:38 (d12e6de).** The reviewer scored the plan 84 and marked three points wrong. One was that claims 2 and 3 had lost hypotheses, so each claim got one theorem that states them all. The revision passed at 94.
-- **18:45 (644c6db).** Physics and astronomy stood at 40 per 1,000. Three look-ups added by amendment showed most of that to be deposits in one repository, which ended any reading of the count as crowding.
+- **18:45 to 18:47 (644c6db, d6cccfe).** Physics and astronomy stood at 40 per 1,000. Three look-ups added by amendment showed most of that to be deposits in one repository, which ended any reading of that field's count as crowding.
 - **19:20 (ec17138).** The reviewer scored the estimate 85. One sentence had the count bounding the fall in pay, which is backwards, and one read a cap on applications as a limit on entry. The revision passed at 96.
-- **19:20 (1a8573d).** The newcomer's own pay was missing. One theorem and one check were added by amendment.
+- **19:20 (1a8573d).** The newcomer's own pay was missing; an amendment added one theorem and one check.
 - **Assembly.** The sections ran 737 words over the cap, so detail went to the appendix. A second forecast, on the pay premium, was dropped: its range was not set against earlier years.
 
 ## Standing prediction
@@ -218,7 +218,7 @@ Counterexamples go to the repository's issue page, https://github.com/alutterb/a
 
 **The researcher model**, Claude Fable 5.2 at maximum effort, did the rest: the predictions, the theorems and their proofs, the searches, the choice of tables and queries, the three scenarios of the worked example, the analysis, the figure and this text, its title included. It followed three procedures from the library of [Kassis26], for scientific writing, citations and figures.
 
-**The reviewer model**, Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by OpenCode, read each section and then the assembled write-up, each in a fresh session with read-only tools, and gave a score. It could run the Lean build, but not the notebook, and could not reach the web. Its reviews are in `reviews/`, one file a round, never edited. After the write-up passes, a third model, Claude Opus 5.5 at high effort, reads it once without the plan, the sections or the earlier reviews. It cannot run the Lean build. That read is advisory, and its place is `reviews/economics-heldout.md`.
+**The reviewer model**, Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by OpenCode, read each section and then the assembled write-up, each in a fresh session with read-only tools, and gave a score. It could run the Lean build, but not the notebook, and could not reach the web. Its reviews are in `reviews/`, one file a round, never edited. After the write-up passed, a third model, Claude Opus 5.5 at high effort, read it once without the plan, the sections or the earlier reviews, and could not run the Lean build. That advisory read is `reviews/economics-heldout.md`; its points were applied after the reviewer's last read.
 
 **What verified each claim.** Lean checks every proof when the build runs, and `lean/Audit.lean` fails the build on an unfinished proof or an added axiom. The reviewer was given each cited theorem's exact statement, to set beside the sentence that names it. The notebook recomputes every number from the table of published inputs and the database's saved answers, and the reviewer was given its outputs. A script looks up every quoted passage in the saved text of its source.
 
@@ -319,11 +319,11 @@ Four discovery papers were first posted 71, 374, at most 38 and 42 days after th
 
 The fourth yearly round of JWST had 8,500 hours, asked for about nine times over, and accepted one proposal in 8.6 [JWSTCycle4TAC]. The contest is open: "Investigators of any nationality or affiliation may submit" [JWSTSubmission]. Panels rank the proposals before they see who wrote them, "with the exception of a team expertise review for the highest-ranked proposals after ranking has been completed" [JWSTSelection]. If a proposal costs its lead author the 116 hours of a grant proposal [vonHippel15], the 8.6 written for each one accepted cost about 1,000 hours. So a newcomer's proposal competes for the same hours.
 
-The other track is the archive. By default a program's data become public 12 months after they are archived, and the largest programs' at once [JWSTDataRights]. About a third of the papers using JWST data already come from people other than the team that won the time [MASTImpact25]. On that track the premise hands the AI everything between the archive and the manuscript.
+The other track is the archive. By default a program's data become public 12 months after they are archived, and the largest programs' at once [JWSTDataRights]. Reduced spectra from JWST's public programs are already published, by people [DJA]. About a third of the papers using JWST data already come from people other than the team that won the time [MASTImpact25]. On that track the premise hands the AI everything between the archive and the manuscript.
 
 ### The model predictions and their theorems
 
-E1 is `pay_ratio_at_one_price`, and `pay_ratio_eq_lead` under a fixed budget. E2 is `fixed_budget_door`. E3 is `fixed_budget_both_in`, `fixed_budget_pay_falls_iff_lead_narrows`, `fixed_budget_both_in_bound` and, for the newcomer, `newcomer_fixed_budget_both_in`. E4 is `expert_pay_change_door` with `pay_factor_two_parts`. Its sentence about no newcomers holds as `expert_pay_rises_alone_iff`, for an expert the AI makes faster, and its sentence about ε = 1 is `payAt_one`. E5 is `lead_narrows_pay_rises` and `lead_widens_pay_falls`. E6 is `room_at_unchanged_pay`, with `room_gt_one_iff` under the same added hypothesis. E7 is `training_repays_iff`, `breakEven_undiscounted` and `training_repays_in_research_iff`. E8 is `career_repays_fixed_budget_door_iff`.
+E1 is `pay_ratio_at_one_price`, and `pay_ratio_eq_lead` under a fixed budget. E2 is `fixed_budget_door`. E3 is `fixed_budget_both_in`, `fixed_budget_pay_falls_iff_lead_narrows`, `fixed_budget_both_in_bound`, whose bound is for a lead that narrows, and, for the newcomer, `newcomer_fixed_budget_both_in`. E4 is `expert_pay_change_door` with `pay_factor_two_parts`. Its sentence about no newcomers holds as `expert_pay_rises_alone_iff`, for an expert the AI makes faster, and its sentence about ε = 1 is `payAt_one`. E5 is `lead_narrows_pay_rises` and `lead_widens_pay_falls`. E6 is `room_at_unchanged_pay`, with `room_gt_one_iff` under the same added hypothesis. E7 is `training_repays_iff`, `breakEven_undiscounted` and `training_repays_in_research_iff`. E8 is `career_repays_fixed_budget_door_iff`.
 
 ### The predictions about sources, one by one
 
@@ -376,7 +376,6 @@ Each entry is in `sources/ledger.md` with its link, how much of it was read and 
 - **[Stern04]** Scott Stern. "Do Scientists Pay to Be Scientists?" Management Science 50(6):835–853, 2004. https://doi.org/10.1287/mnsc.1040.0241 (page read: https://ideas.repec.org/a/inm/ormnsc/v50y2004i6p835-853.html)
 - **[BloomGriffithVanReenen02]** Nick Bloom, Rachel Griffith and John Van Reenen. "Do R&D tax credits work? Evidence from a panel of countries 1979–1997." Journal of Public Economics 85(1):1–31, 2002. https://ideas.repec.org/a/eee/pubeco/v85y2002i1p1-31.html
 - **[Weller25]** Emma Jane Weller, Fabio Pacucci, Yueying Ni, Lars Hernquist and Minjung Park. "Discrepancies Between JWST Observations and Simulations of Quenched Massive Galaxies at $z > 3$: A Comparative Study With IllustrisTNG and ASTRID." The Astrophysical Journal 979(2), 2025. https://doi.org/10.3847/1538-4357/ada360 (copy read: https://arxiv.org/abs/2406.02664)
-- **[DJA]** Cosmic Dawn Center. "NIRSpec spectra", the DAWN JWST Archive. https://dawn-cph.github.io/dja/spectroscopy/nirspec
 - **[Mephisto24]** Zechang Sun, Yuan-Sen Ting, Yaobo Liang, Nan Duan, Song Huang and Zheng Cai. "Interpreting Multi-band Galaxy Observations with Large Language Model-Based Agents." arXiv:2409.14807v2, 4 August 2025. https://arxiv.org/abs/2409.14807
 - **[ReplicationBench25]** Christine Ye and twelve others. "ReplicationBench: Can AI Agents Replicate Astrophysics Research Papers?" arXiv:2510.24591v2, 23 November 2025. https://arxiv.org/abs/2510.24591
 - **[Nanayakkara25]** Themiya Nanayakkara and others. "The formation histories of massive and quiescent galaxies in the 3 < z < 4.5 Universe." arXiv:2410.02076. https://arxiv.org/abs/2410.02076
@@ -393,6 +392,7 @@ Each entry is in `sources/ledger.md` with its link, how much of it was read and 
 - **[AgrawalMcHaleOettl26]** Ajay K. Agrawal, John McHale and Alexander Oettl. "AI in Science." NBER Working Paper 34953, 2026. https://ideas.repec.org/p/nbr/nberwo/34953.html
 - **[Kassis26]** Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel and Aubrey M. Brueckner. "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents." arXiv:2609.00065, 2026. https://arxiv.org/abs/2609.00065
 - **[JWSTSelection]** Space Telescope Science Institute. "JWST Proposal Selection Procedures - Cycle 4." JWST User Documentation. https://jwst-docs.stsci.edu/jwst-opportunities-and-policies/past-jwst-proposal-opportunities/jwst-call-for-proposals-for-cycle-4/jwst-proposal-selection-procedures-cycle-4
+- **[DJA]** Cosmic Dawn Center. "NIRSpec spectra", the DAWN JWST Archive. https://dawn-cph.github.io/dja/spectroscopy/nirspec
 - **[HumlumVestergaard25]** Anders Humlum and Emilie Vestergaard. "Large Language Models, Small Labor Market Effects." Becker Friedman Institute Working Paper 2025-56, May 2025. https://bfi.uchicago.edu/wp-content/uploads/2025/04/BFI_WP_2025-56-3.pdf
 - **[BloomJones20]** Nicholas Bloom, Charles I. Jones, John Van Reenen and Michael Webb. "Are Ideas Getting Harder to Find?" American Economic Review 110(4):1104–1144, 2020. https://doi.org/10.1257/aer.20180338 (copy read: https://web.stanford.edu/~chadj/IdeaPF.pdf)
 - **[Myers26]** Kyle Myers, Wei Yang Tham, Jerry Thursby, Marie Thursby, Nina Cohodes, Karim Lakhani, Rachel Mural and Yilun Xu. "New Facts and Data about Professors and their Research." arXiv:2312.01442v1, 3 December 2023. https://arxiv.org/abs/2312.01442
