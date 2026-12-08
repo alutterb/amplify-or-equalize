@@ -1,0 +1,16 @@
+5f8dbfc  2026-12-08 04:46 UTC  Initial commit
+5e90d83  2026-12-08 04:57 UTC  Predictions written before any search, data query or proof
+22b73a9  2026-12-08 05:28 UTC  Loop scripts, the Lean model with its axiom audit, the source ledger and the list of searches
+d44b0a5  2026-12-08 05:28 UTC  Analysis plan and its queries, committed before any query that returns data
+70d81dd  2026-12-08 05:28 UTC  Plan (chunk 00) as written before the riskiest step was run
+aec1aaf  2026-12-08 05:29 UTC  Riskiest step run: independent-researcher papers can be counted, and their rise began before the tools
+159f55b  2026-12-08 05:31 UTC  Counts for M1 to M4 as returned, and a second amendment adding look-ups before they are run
+f2bbf95  2026-12-08 05:33 UTC  Look-ups by source as returned, and a third amendment adding two more before they are run
+147ca49  2026-12-08 05:34 UTC  Two look-ups as returned; the code for the author samples (M5, M6), committed before they are drawn
+f9c825a  2026-12-08 05:35 UTC  M6 as drawn: newcomers among sole-author independent papers; a control added before it is drawn
+c9c0b70  2026-12-08 05:35 UTC  M6b as drawn: the same newcomer count for sole-author university papers
+72da995  2026-12-08 05:38 UTC  M5 as drawn: two cohorts of authors; a fifth amendment adding look-ups before they are run
+6ad523b  2026-12-08 05:38 UTC  Control look-ups as returned: sole-author counts for everyone, and marker words among sole authors
+c76a7fe  2026-12-08 06:01 UTC  Review of the plan, round 1: 84, below the pass mark of 90
+4d0d128  2026-12-08 06:01 UTC  Notebook that recomputes every data number and draws three figures; Lean statements for the first figure
+98c2007  2026-12-08 06:01 UTC  Plan revised after round 1: four errors and five qualifications fixed, one more source read
