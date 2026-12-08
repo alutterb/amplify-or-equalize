@@ -101,3 +101,7 @@ F1 is a look-up to explain surprises. It is not a test, and whatever it shows is
 - F2: all articles in that repository by year, and all articles with no matched institution by year.
 
 **8 December 2026, before M5 and M6 were run.** One addition to M6: for the sampled authors we also report how many works their profile shows in the article's year (the median, and the share with five or more). A newcomer with many papers in a first year is a different thing from a newcomer with one. `analysis/cohorts.py` draws the samples and writes the two tables; the tables hold counts and no author names or identifiers.
+
+**8 December 2026, after M6 was run, before M5.** The newcomer share came out about twice as high in 2025 as in 2019. Part of that could come from the database and not from people: it builds author profiles as papers arrive, and a recent paper is more often left without a profile or put on a fresh one. So we add a control, marked as added after seeing M6:
+
+- M6b: the same draw and the same count for sole-author articles of the University group, 500 for 2019 and 500 for 2025. If the newcomer share rises as much there, the rise in M6 says nothing about independent researchers.

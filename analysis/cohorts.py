@@ -4,6 +4,7 @@ author's count of works in every year, and write one small table per measurement
 Usage, from the repo root:
   python3 analysis/cohorts.py m5      two cohorts of authors already publishing (about 120 credits)
   python3 analysis/cohorts.py m6      authors of sole-author independent-researcher articles (about 110)
+  python3 analysis/cohorts.py m6b     the same for sole-author university articles, as a control (about 20)
 
 The pages the database returns are large, so they are kept outside the repository, in the folder
 named by the environment variable BIG_DIR (default analysis/data/big, which git ignores). The
@@ -24,6 +25,7 @@ SEED = 20261208
 DATA = pathlib.Path(__file__).parent / "data"
 BIG = pathlib.Path(os.environ.get("BIG_DIR", DATA / "big"))
 INDEPENDENT_SOLO = 'raw_affiliation_strings.search.exact:"independent researcher",authors_count:1,type:article'
+UNIVERSITY_SOLO = "authorships.institutions.type:education,authors_count:1,type:article"
 
 
 def cached(name, url):
@@ -40,8 +42,8 @@ def cached(name, url):
 
 
 def sample_works(name, filters, n):
-    """n random works matching the filters, the same ones every time. Returns (works, matches)."""
-    works, matches = [], None
+    """n random works matching the filters, the same ones every time."""
+    works = []
     for page in range(1, n // 100 + 1):
         query = urllib.parse.urlencode({
             "filter": filters, "sample": n, "seed": SEED, "per_page": 100, "page": page,
@@ -49,8 +51,7 @@ def sample_works(name, filters, n):
         })
         body = cached(f"{name}_page{page:02d}", API + "works?" + query)
         works += body["results"]
-        matches = body["meta"]["count"]
-    return works, matches
+    return works
 
 
 def author_years(name, author_ids):
@@ -78,7 +79,7 @@ def m5():
     rng = random.Random(SEED)
     rows, notes = [], []
     for cohort in (2019, 2013):
-        works, matches = sample_works(f"m5_{cohort}", f"publication_year:{cohort},type:article", 3000)
+        works = sample_works(f"m5_{cohort}", f"publication_year:{cohort},type:article", 3000)
         picked, without_profile = [], 0
         for work in works:
             ids = [short(a["author"]["id"]) for a in work["authorships"] if a["author"].get("id")]
@@ -93,8 +94,8 @@ def m5():
             prior = sum(count for year, count in y.items() if year < cohort)
             rows.append([cohort, prior, y.get(cohort, 0)] + [y.get(cohort + k, 0) for k in range(1, 7)])
         notes.append(
-            f"cohort {cohort}: {matches} articles to draw from, {len(works)} drawn, {without_profile} with no"
-            f" author profile, {len(picked)} authors picked, {len(set(picked))} distinct, {len(kept)} profiles read"
+            f"cohort {cohort}: {len(works)} articles drawn, {without_profile} with no author profile,"
+            f" {len(picked)} authors picked, {len(set(picked))} distinct, {len(kept)} profiles read"
         )
     with open(DATA / "m5_authors.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
@@ -104,31 +105,36 @@ def m5():
     print("\n".join(notes))
 
 
-def m6():
+def m6(name="m6", filters=INDEPENDENT_SOLO):
     """One row per sampled article: its year, whether its author has a profile, the author's works
     before that year and in that year."""
     rows, notes = [], []
     for year in (2019, 2025):
-        works, matches = sample_works(f"m6_{year}", f"{INDEPENDENT_SOLO},publication_year:{year}", 500)
+        works = sample_works(f"{name}_{year}", f"{filters},publication_year:{year}", 500)
         authors = []
         for work in works:
             ids = [short(a["author"]["id"]) for a in work["authorships"] if a["author"].get("id")]
             authors.append(ids[0] if ids else None)
-        years = author_years(f"m6_{year}", [a for a in authors if a])
+        years = author_years(f"{name}_{year}", [a for a in authors if a])
         for author in authors:
             if author in years:
                 y = years[author]
                 rows.append([year, 1, sum(c for yr, c in y.items() if yr < year), y.get(year, 0)])
             else:
                 rows.append([year, 0, "", ""])
-        notes.append(f"{year}: {matches} articles to draw from, {len(works)} drawn")
-    with open(DATA / "m6_authors.csv", "w", newline="") as handle:
+        with_profile = sum(1 for a in authors if a in years)
+        notes.append(f"{year}: {len(works)} articles drawn, {with_profile} with an author profile that was read")
+    with open(DATA / f"{name}_authors.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["article_year", "has_profile", "works_before", "works_that_year"])
         writer.writerows(rows)
-    (DATA / "m6_notes.txt").write_text("\n".join(notes) + "\n")
+    (DATA / f"{name}_notes.txt").write_text("\n".join(notes) + "\n")
     print("\n".join(notes))
 
 
+def m6b():
+    m6("m6b", UNIVERSITY_SOLO)
+
+
 if __name__ == "__main__":
-    {"m5": m5, "m6": m6}[sys.argv[1]]()
+    {"m5": m5, "m6": m6, "m6b": m6b}[sys.argv[1]]()
