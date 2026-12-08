@@ -69,7 +69,7 @@ From the dated commits and the reviews. Times are UTC on 8 December 2026.
 This is the researcher model's draft. It is not yet a commitment by anyone.
 
 1. *The door.* On 1 December 2027, run the queries m1_independent_solo and m1_university of `analysis/queries.py` with their range of years extended to 2026. Sole-author independent articles of 2026 will number at least 1.5 per 1,000 university articles. Constant growth from 2015–2022 gives 0.99 for 2026, and 2025 was 1.42. A value under 1.2 would mean the 2025 jump did not last.
-2. *The lead.* In the first study that gives the same AI to people of two skill levels and reports the AI's time on its steps and each person's time on the steps left, the lead with the AI will lie between 1 and the lead on the steps left, nearer the second the faster the AI (`leadAfter_eq_weighted`). A lead outside that range, under equal access, counts against the use of claim 1.
+2. *The lead.* In the first study that gives the same AI to people of two skill levels and reports their outputs with the AI, the AI's time on its steps and each person's time on the steps left, the lead in those outputs will lie between 1 and the lead on the steps left, nearer the second the faster the AI (`leadAfter_eq_weighted`). A lead outside that range, under equal access, counts against the use of claim 1.
 
 `[AUTHOR NEEDED]` Whether the author commits to these forecasts or to changed ones, and the check date.
 
@@ -126,4 +126,4 @@ From `records/predictions.md`, like the others.
 
 ## Appendix: fetching the data afresh
 
-The saved answers are the record the notebook reads, and a query whose answer is saved is not sent again. To fetch everything afresh, delete `analysis/data/raw/` and run `python3 analysis/openalex.py run all` and `python3 analysis/openalex.py run followups`, then `python3 analysis/cohorts.py` three times, with the argument m5, then m6, then m6b. All of it fits in the 1,000 credits a day that the database allows without a key. The database keeps taking in records, so fresh counts can differ from the saved ones. The notebook's check reports the difference for two of the queries.
+The saved answers are the record the notebook reads, and a query whose answer is saved is not sent again. To fetch everything afresh, delete `analysis/data/raw/`, and `analysis/data/big/` if the cohort draws were run on that machine before, since they keep their pages there. Then run `python3 analysis/openalex.py run all` and `python3 analysis/openalex.py run followups`, then `python3 analysis/cohorts.py` three times, with the argument m5, then m6, then m6b. All of it fits in the 1,000 credits a day that the database allows without a key. The database keeps taking in records, so fresh counts can differ from the saved ones. The notebook's check reports the difference for two of the queries.
