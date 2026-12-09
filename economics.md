@@ -251,7 +251,7 @@ It takes a few seconds on a laptop processor (Intel Core i7-1280P) and needs no 
 2. Does a narrower lead make research a worse living? It depends on who shares the budget
 3. Where newcomers were shut out, a narrower lead cuts an expert's pay only through entrants
 
-The author chose the third, after the reviews. Every review in `reviews/` read the write-up under the first.
+The author chose the third, after the reviews. The review of chunk e05, the review of the whole write-up and the held-out read all read it under the first.
 
 ### The second pair, when no one new comes in
 
