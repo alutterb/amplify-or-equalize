@@ -3,6 +3,7 @@
 #
 # Usage, from the repo root:
 #   SOURCES_DIR=<folder of saved source texts> loop/review.sh <chunk.md> <round> [context files...]
+#   SOURCES_DIR=<folder of saved source texts> loop/review.sh <write-up.md> heldout [context files...]
 #
 # The reviewer is Gemini 4 Neon at xhigh effort, reached through OpenRouter and run by
 # OpenCode as the read-only agent in loop/reviewer-opencode.json (it can read, grep and
@@ -17,6 +18,11 @@
 #
 # The saved source texts are kept outside this repository, because most are under copyright.
 # SOURCES_DIR names their folder, one subfolder per source key.
+#
+# The held-out read. With the word `heldout` in place of the round, the same message goes once
+# to a different model: Claude Opus 5.5 at high effort, run by Claude Code with read-only tools
+# (it can read, grep and glob, and cannot run anything). Its read is advisory and is written to
+# reviews/<name>-heldout.md.
 set -eu
 
 LEAN_ROOT=AmplifyOrEqualize
@@ -28,7 +34,11 @@ shift 2
 for file in "$chunk" "$@"; do
   [ -f "$file" ] || { echo "no such file: $file" >&2; exit 1; }
 done
-name="$(basename "$chunk" .md)-round$round"
+if [ "$round" = heldout ]; then
+  name="$(basename "$chunk" .md)-heldout"
+else
+  name="$(basename "$chunk" .md)-round$round"
+fi
 out="reviews/$name.md"
 log="reviews/$name-lake-build.txt"
 commits="reviews/$name-commits.txt"
@@ -41,9 +51,12 @@ if [ -e "$out" ]; then
 fi
 mkdir -p reviews
 
-# The full write-up is read cold, with its own instructions.
+# A full write-up is read cold, with its own instructions. The chunks of the economics round
+# (chunks/e00-plan.md onward) and its write-up, economics.md, have instructions of their own.
 case "$chunk" in
   paper.md) prompt=loop/reviewer-prompt-paper.md ;;
+  economics.md) prompt=loop/reviewer-prompt-economics-paper.md ;;
+  chunks/e[0-9]*) prompt=loop/reviewer-prompt-economics.md ;;
   *) prompt=loop/reviewer-prompt.md ;;
 esac
 
@@ -117,9 +130,9 @@ part_words() {
 
 # Print the second part of the message: the file under review, then everything that goes with it.
 contents() {
-  if [ "$chunk" = paper.md ]; then
-    echo "Words in each part of paper.md (the line of a heading is not counted, nor is a token with no letter or digit in it, such as a table rule):"
-    part_words paper.md
+  if [ "$chunk" = paper.md ] || [ "$chunk" = economics.md ]; then
+    echo "Words in each part of $chunk (the line of a heading is not counted, nor is a token with no letter or digit in it, such as a table rule):"
+    part_words "$chunk"
     echo
   fi
   echo "The contents of the files named above follow, each under a line with its path, so you do"
@@ -142,13 +155,23 @@ contents() {
 # OpenCode caps a reply at 32,000 output tokens unless told otherwise, and the reviewer's thinking
 # counts toward that, so the cap is raised to the model's own limit.
 raw=$(mktemp)
-contents "$@" |
-OPENCODE_DISABLE_CLAUDE_CODE=1 OPENCODE_DISABLE_EXTERNAL_SKILLS=1 \
-OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX=65536 \
-OPENCODE_CONFIG_CONTENT="$(cat loop/reviewer-opencode.json)" \
-  opencode run --pure --agent reviewer --model openrouter/google/gemini-4-neon --variant xhigh \
-  --title "Review of $chunk, round $round" "$message" \
-  2>&1 | clean > "$raw"
+if [ "$round" = heldout ]; then
+  # The whole message goes in on stdin. The user's own settings are left out, so that no hook,
+  # plugin or personal instruction reaches the reader, and nothing is kept of the session.
+  { printf '%s\n\n' "$message"; contents "$@"; } |
+  claude -p --model claude-opus-5-5 --effort high --tools "Read,Grep,Glob" \
+    --permission-prompts none --strict-mcp-config --disable-slash-commands \
+    --setting-sources project --no-session-persistence \
+    2>&1 | clean > "$raw"
+else
+  contents "$@" |
+  OPENCODE_DISABLE_CLAUDE_CODE=1 OPENCODE_DISABLE_EXTERNAL_SKILLS=1 \
+  OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX=65536 \
+  OPENCODE_CONFIG_CONTENT="$(cat loop/reviewer-opencode.json)" \
+    opencode run --pure --agent reviewer --model openrouter/google/gemini-4-neon --variant xhigh \
+    --title "Review of $chunk, round $round" "$message" \
+    2>&1 | clean > "$raw"
+fi
 
 # Keep the output as a review only if the reviewer finished with a score.
 if ! grep -q '^SCORE:' "$raw"; then

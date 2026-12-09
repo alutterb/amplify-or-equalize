@@ -46,5 +46,61 @@
     "chunk": "paper.md",
     "review": "reviews/paper-round1.md",
     "rounds": 1
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Economics round: plan accepted",
+    "summary": "The second round asks what a narrower lead of experts over newcomers (how many times more an expert produces) does to a researcher's living. Its plan reads the lead as an exchange rate, the number of newcomers who add up to one expert; computer-checked proofs show that at one price per result, an expert's pay turns on how many newcomers enter and whether spending grows when results get cheaper.",
+    "chunk": "chunks/e00-plan.md",
+    "review": "reviews/e00-plan-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Economics round: what a lead is worth",
+    "summary": "A lead, how many times more an expert produces than a newcomer, is a ratio between two people, while a living is money. Computer-checked proofs show that at one price per result an expert's pay is what buyers spend divided by the field's size counted in experts, so the same fall in the lead goes with a raise, no change or a cut.",
+    "chunk": "chunks/e01-pay.md",
+    "review": "reviews/e01-pay-round1.md",
+    "rounds": 1
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Economics round: what the pay premium can absorb",
+    "summary": "A research career repays its training while trained pay is at least 1.08 to 1.29 times the alternative, on US figures. In the first write-up's invented example an expert's lead in output over a newcomer falls from 16.1-fold to 4.5-fold; under a fixed research budget that divides by 3.6 the newcomers per expert that doctorate pay can absorb, and the independent researchers we can count publish under 1% as many articles as university authors.",
+    "chunk": "chunks/e02-estimate.md",
+    "review": "reviews/e02-estimate-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Economics round: one open problem, step by step",
+    "summary": "For the author's example, why some massive galaxies stopped forming stars early, a researcher's months on each step rest on published dates and three assumptions; every month of the newcomer is assumed. If an AI takes the steps whose output can be handed over, and takes no time, the researcher's lead in output over the newcomer, 10 to 13 times before, narrows to 5, stays at 10 or widens to 20 in three scenarios that no measurement tells apart.",
+    "chunk": "chunks/e03-example.md",
+    "review": "reviews/e03-example-round1.md",
+    "rounds": 1
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Economics round: attempts to break it, where it fails, what it explains",
+    "summary": "Each of the six assumptions behind the formula for an expert's pay was dropped in computer-checked proofs. Under a fixed research budget, a discount on newcomers' results softens the cut in experts' pay, a budget closed to newcomers removes it, and an AI that charges for its work cuts pay with no newcomer at all; researchers are paid salaries, which the model treats as a price per result, and no person has tested it.",
+    "chunk": "chunks/e04-breaks.md",
+    "review": "reviews/e04-breaks-round1.md",
+    "rounds": 1
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Economics round: the claims and how they fared",
+    "summary": "Four claims are set out with what would show each false: the formula for an expert's pay is proved and not tested on any field, the two tests of whether a career repays its training rest on assumed career terms, US median training time and, against an outside job, US median pay, and the worked example is an illustration with one side grounded. Two of eight advance predictions about the model needed one more hypothesis, and two about published sources missed.",
+    "chunk": "chunks/e05-frame.md",
+    "review": "reviews/e05-frame-round1.md",
+    "rounds": 1
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Economics round: the write-up passed review",
+    "summary": "The second write-up passed review by a second AI model, and no person has checked it. In its computer-checked model an expert's lead over a newcomer sets how many newcomers count as one expert and not what an expert is paid: with a fixed research budget, the same experts and newcomers who could not contribute before, a narrower lead cuts experts' pay only through the newcomers who come in.",
+    "chunk": "economics.md",
+    "review": "reviews/economics-round1.md",
+    "rounds": 1
   }
 ]
