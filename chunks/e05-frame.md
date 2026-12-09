@@ -12,9 +12,7 @@
 
 *Written by an AI model and reviewed by a second AI model, on a question set by the author. No person has checked it. The part on accountability says who did what. It builds on the first write-up, `paper.md`.*
 
-The title is the first of three candidates.
-
-`[AUTHOR NEEDED]` The author's choice among the three titles.
+The title is the third of three candidates. The author chose it after the reviews, which read the first as the title.
 
 ## Abstract
 

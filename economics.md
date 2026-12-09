@@ -1,8 +1,6 @@
-# An expert's lead is an exchange rate, not a wage: what an AI that narrows it does to a researcher's living
+# Where newcomers were shut out, a narrower lead cuts an expert's pay only through entrants
 
 *Written by an AI model and reviewed by a second AI model, on a question set by the author. No person has checked it. The part on accountability says who did what. It builds on the first write-up, `paper.md`.*
-
-`[AUTHOR NEEDED]` The author's choice of title. This is the first of three candidates in the appendix.
 
 ## Abstract
 
@@ -214,7 +212,7 @@ Counterexamples go to the repository's issue page, https://github.com/alutterb/a
 
 ## Accountability
 
-**The author decided** the question, the open problem of the worked example, the kinds of evidence (a small formal model checked in Lean, public data and published estimates, with a notebook), which model writes and which reviews, the pass mark of 90, and the stop after five failed revisions.
+**The author decided** the question, the open problem of the worked example, the kinds of evidence (a small formal model checked in Lean, public data and published estimates, with a notebook), which model writes and which reviews, the pass mark of 90, and the stop after five failed revisions. After the reviews the author chose the title, the third of the researcher model's three candidates in the appendix.
 
 **The researcher model**, Claude Fable 5.2 at maximum effort, did the rest: the predictions, the theorems and their proofs, the searches, the choice of tables and queries, the three scenarios of the worked example, the analysis, the figure and this text, its title included. It followed three procedures from the library of [Kassis26], for scientific writing, citations and figures.
 
@@ -252,6 +250,8 @@ It takes a few seconds on a laptop processor (Intel Core i7-1280P) and needs no 
 1. An expert's lead is an exchange rate, not a wage: what an AI that narrows it does to a researcher's living
 2. Does a narrower lead make research a worse living? It depends on who shares the budget
 3. Where newcomers were shut out, a narrower lead cuts an expert's pay only through entrants
+
+The author chose the third, after the reviews. Every review in `reviews/` read the write-up under the first.
 
 ### The second pair, when no one new comes in
 

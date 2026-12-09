@@ -6,7 +6,7 @@ This repository holds one automated research loop on that question, in two round
 
 **Start with [`paper.md`](paper.md)**, *Does AI help experts or newcomers more? It depends on what it leaves you to do*. Its main finding: the same AI equalizes one pair of people and amplifies another, depending on whether they differ more on the steps it takes or the steps it leaves.
 
-The second round is [`economics.md`](economics.md), *An expert's lead is an exchange rate, not a wage: what an AI that narrows it does to a researcher's living*. It asks what the finding means for researchers' pay and for whether a research career still repays its training. Its main finding: an expert's lead over a newcomer is an exchange rate, not a wage. Where newcomers could not contribute before the AI and the research budget is fixed, a narrower lead cuts an expert's pay only through the newcomers who come in, and it sets how much each of them counts against that budget.
+The second round is [`economics.md`](economics.md), *Where newcomers were shut out, a narrower lead cuts an expert's pay only through entrants*. It asks what the finding means for researchers' pay and for whether a research career still repays its training. Its main finding: an expert's lead over a newcomer is an exchange rate, not a wage. Where newcomers could not contribute before the AI and the research budget is fixed, a narrower lead cuts an expert's pay only through the newcomers who come in, and it sets how much each of them counts against that budget.
 
 | Where | What |
 | --- | --- |
@@ -22,4 +22,4 @@ The second round is [`economics.md`](economics.md), *An expert's lead is an exch
 
 To check the mathematics, run `cd lean && lake exe cache get && lake build`. To recompute the numbers and figures, see the Reproduction part of each write-up.
 
-Two points in `paper.md` wait for the author and are marked `[AUTHOR NEEDED]`: the commitment to the first of the two forecasts, which is still a draft, and the author's own check of any claim. Three wait in `economics.md`: the choice among three titles, the commitment to its forecast, which is a draft, and the author's own check of any claim.
+Two points in `paper.md` wait for the author and are marked `[AUTHOR NEEDED]`: the commitment to the first of the two forecasts, which is still a draft, and the author's own check of any claim. Two wait in `economics.md`: the commitment to its forecast, which is a draft, and the author's own check of any claim.
